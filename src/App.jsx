@@ -1,12 +1,12 @@
 import { useRef } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
 import ServicesPage from './pages/ServicesPage'
 import WorkPage from './pages/WorkPage'
-import AboutPage from './pages/AboutPage'
+import CompanyPage from './pages/CompanyPage'
 import PackagesPage from './pages/PackagesPage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -57,7 +57,8 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/work" element={<WorkPage />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/company" element={<CompanyPage />} />
+          <Route path="/about" element={<Navigate to="/company" replace />} />
           <Route path="/packages" element={<PackagesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<LegalPage key="privacy" doc={privacyPolicy} />} />

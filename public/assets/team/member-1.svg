@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Placeholder photo for team member 1">
+  <defs>
+    <linearGradient id="fig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00ba9c"/>
+      <stop offset="1" stop-color="#0095fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#f0f0f0"/>
+  <rect x="-120" y="40" width="560" height="120" rx="60" fill="#d5e73c" opacity="0.35" transform="rotate(-35 160 100)"/>
+  <circle cx="400" cy="315" r="135" fill="url(#fig)" opacity="0.85"/>
+  <path d="M150 800 C150 600 260 500 400 500 C540 500 650 600 650 800 Z" fill="url(#fig)" opacity="0.85"/>
+  <text x="400" y="80" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="4" fill="#444444" opacity="0.6">PLACEHOLDER</text>
+</svg>

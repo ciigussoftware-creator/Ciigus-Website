@@ -26,8 +26,8 @@ export const pageMeta = {
     title: "Our Work & Projects | Ciigus Software",
     description: "Business systems, e-commerce websites and AI solutions by Ciigus Software, from a construction ERP and LogMaster to AI defect detection and tea clone ID.",
   },
-  "/about": {
-    title: "About Us | Ciigus Software",
+  "/company": {
+    title: "Company | Ciigus Software",
     description: "Ciigus Software is a Sri Lankan team of developers, QA engineers, business analysts and project managers building clean, scalable software.",
   },
   "/packages": {
@@ -471,9 +471,90 @@ export const values = [
 export const navItems = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
+  { href: "/company", label: "Company" },
   { href: "/packages", label: "Packages" },
   { href: "/contact", label: "Contact" },
+];
+
+// Company page (/company). Text starting "[Placeholder]" has no real source in
+// this project yet: replace it before launch. To use a real photo, put the .webp
+// in public/assets/ and change that one path. Stats are computed, not typed.
+export const companyPage = {
+  banner: {
+    title: "Company",
+    desc: footerAbout,
+  },
+  about: {
+    label: "About Us",
+    title: "A versatile team. Ready for anything.",
+    desc: "Ciigus brings together developers, QA engineers, business analysts, and project managers who take on challenges head-on and deliver exactly what our clients expect, every time.",
+  },
+  story: {
+    title: "Our Story",
+    text: "[Placeholder] Tell the Ciigus story here: when and why the company started, and how it has grown since.",
+    image: "/assets/company/story.svg",
+    imageAlt: "[Placeholder] Describe the Our Story photo",
+    statsLabel: "Ciigus in numbers",
+  },
+  stats: [
+    { value: workStats.delivered, label: "Projects delivered" },
+    { value: workStats.industries, label: "Industries served" },
+    { value: workStats.aiBuilt, label: "AI solutions built" },
+    { value: services.length, label: "Services offered" },
+  ],
+  missionVision: {
+    label: "Mission & Vision",
+    title: "What drives us",
+    items: [
+      {
+        title: "Our Mission",
+        text: "We deliver secure, scalable IT solutions that solve real business problems, backed by skilled people, transparent communication, and a commitment to long-term client success.",
+        image: "/assets/company/mission.svg",
+      },
+      {
+        title: "Our Vision",
+        text: "To be a trusted technology partner that empowers businesses to grow with confidence in a digital world.",
+        image: "/assets/company/vision.svg",
+      },
+    ],
+  },
+  team: {
+    label: "Our People",
+    title: "Our Team",
+    desc: "The developers, QA engineers, business analysts and project managers behind every Ciigus project.",
+  },
+  culture: {
+    label: "Our Culture",
+    title: "Life at Ciigus",
+    desc: "[Placeholder] A short line about how the team works together.",
+    // Shown in 16:9 frames, like the Work page screenshots.
+    photos: [
+      { src: "/assets/company/culture-1.svg", alt: "[Placeholder] Culture photo 1" },
+      { src: "/assets/company/culture-2.svg", alt: "[Placeholder] Culture photo 2" },
+      { src: "/assets/company/culture-3.svg", alt: "[Placeholder] Culture photo 3" },
+      { src: "/assets/company/culture-4.svg", alt: "[Placeholder] Culture photo 4" },
+      { src: "/assets/company/culture-5.svg", alt: "[Placeholder] Culture photo 5" },
+      { src: "/assets/company/culture-6.svg", alt: "[Placeholder] Culture photo 6" },
+    ],
+  },
+  cta: {
+    title: "Ready to work with us?",
+    desc: "Tell us about your project and let's figure out the path forward.",
+    label: "Start a Project",
+    to: "/contact",
+  },
+};
+
+// Sample team: replace name, role and photo (a square .webp, e.g. /assets/team/member-1.webp).
+export const team = [
+  { name: "Member 1", role: "Role", photo: "/assets/team/member-1.svg" },
+  { name: "Member 2", role: "Role", photo: "/assets/team/member-2.svg" },
+  { name: "Member 3", role: "Role", photo: "/assets/team/member-3.svg" },
+  { name: "Member 4", role: "Role", photo: "/assets/team/member-4.svg" },
+  { name: "Member 5", role: "Role", photo: "/assets/team/member-5.svg" },
+  { name: "Member 6", role: "Role", photo: "/assets/team/member-6.svg" },
+  { name: "Member 7", role: "Role", photo: "/assets/team/member-7.svg" },
+  { name: "Member 8", role: "Role", photo: "/assets/team/member-8.svg" },
 ];
 
 // Systems offered across the industry packages. A package can rename a system
@@ -829,7 +910,7 @@ export const footerServiceLinks = services.map((s) => ({ label: s.title, to: `/s
 export const footerCompanyLinks = [
   { label: "Home", to: "/" },
   { label: "Work", to: "/work" },
-  { label: "About", to: "/about" },
+  { label: "Company", to: "/company" },
   { label: "Packages", to: "/packages" },
   { label: "Contact", to: "/contact" },
 ];
