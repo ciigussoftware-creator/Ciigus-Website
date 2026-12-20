@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" role="img" aria-label="Placeholder signature">
+  <path d="M30 110 C60 40 90 40 95 95 C100 140 130 60 160 70 C190 80 170 120 200 105 C230 90 250 50 280 80 C300 100 320 110 350 85 C380 60 410 70 450 60" fill="none" stroke="#0d0d0d" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="150" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="3" fill="#444444" opacity="0.6">PLACEHOLDER SIGNATURE</text>
+</svg>

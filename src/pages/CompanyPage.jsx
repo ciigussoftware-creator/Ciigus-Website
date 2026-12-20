@@ -8,11 +8,30 @@ import FadeUp from '../components/FadeUp'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const { banner, about, story, stats, missionVision, culture, cta } = companyPage
+const { banner, about, story, stats, missionVision, founder, culture, careers, cta } = companyPage
 
 // The project-card frame from the Work page
 const frameClasses =
   'bg-surface border border-border rounded-lg overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.3)]'
+
+// Desktop ring: 8 points on an ellipse, clockwise from top left (two top, two
+// per side, two bottom). Each point is the centre of that member's photo.
+const ringPositions = [
+  'lg:left-[36%] lg:top-[9%]',
+  'lg:left-[64%] lg:top-[9%]',
+  'lg:left-[89%] lg:top-[33%]',
+  'lg:left-[89%] lg:top-[67%]',
+  'lg:left-[64%] lg:top-[91%]',
+  'lg:left-[36%] lg:top-[91%]',
+  'lg:left-[11%] lg:top-[67%]',
+  'lg:left-[11%] lg:top-[33%]',
+]
+
+// "8", "5+" or "2024" -> [8, "+"]; anything else (a "[?]" placeholder) is not counted.
+function parseCount(value) {
+  const match = /^(\d+)(\D*)$/.exec(value)
+  return match ? [Number(match[1]), match[2]] : null
+}
 
 export default function CompanyPage() {
   const pageRef = useRef(null)
@@ -41,17 +60,19 @@ export default function CompanyPage() {
         reveal('[data-company-story]', '[data-company-story]')
         reveal('[data-company-stat]', '[data-company-stats]')
         reveal('[data-company-mv]', '[data-company-mv-grid]')
+        reveal('[data-company-founder]', '[data-company-founder-grid]')
         reveal('[data-company-member]', '[data-company-team]')
         reveal('[data-company-photo]', '[data-company-gallery]')
 
-        const counters = gsap.utils.toArray('[data-count]')
+        const counters = gsap.utils.toArray('[data-count]').filter((el) => parseCount(el.dataset.count))
         counters.forEach((el) => {
-          const target = Number(el.dataset.count)
-          const counter = { value: 0 }
-          el.textContent = '0'
+          const [target, suffix] = parseCount(el.dataset.count)
+          // Years count up over the last few years, not from 0
+          const counter = { value: target >= 1000 ? target - 20 : 0 }
+          el.textContent = `${counter.value}${suffix}`
           gsap.to(counter, {
             value: target, duration: 1.4, ease: 'power2.out',
-            onUpdate: () => { el.textContent = Math.round(counter.value) },
+            onUpdate: () => { el.textContent = `${Math.round(counter.value)}${suffix}` },
             scrollTrigger: once('[data-company-stats]'),
           })
         })
@@ -158,28 +179,56 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Our Team: home Services rail cards */}
+      {/* Founder message: Work page frame for the photo, card for the message */}
       <section className="py-20 px-6 md:px-10 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <FadeUp className="mb-12 max-w-2xl">
+        <div data-company-founder-grid className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
+          <div data-company-founder className="mx-auto w-full max-w-md lg:col-span-5">
+            <div className={frameClasses}>
+              <img src={founder.photo} alt={founder.photoAlt} loading="lazy" className="aspect-4/5 w-full object-cover" />
+            </div>
+          </div>
+          <div data-company-founder className="lg:col-span-7">
+            <div className="section-label">{founder.label}</div>
+            <h2 className="section-title">{founder.title}</h2>
+            <figure className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+              <blockquote className="text-[1.05rem] leading-relaxed text-muted">
+                <p>{founder.message}</p>
+              </blockquote>
+              <figcaption className="mt-8">
+                <img src={founder.signature} alt="" loading="lazy" className="h-14 w-auto" />
+                <p className="mt-3 font-head text-[1.02rem] font-bold">{founder.name}</p>
+                <p className="mt-1 text-[0.82rem] text-muted">{founder.role}</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Team: a ring of round photos on desktop, a 2-column grid below lg */}
+      <section className="section-alt py-20 px-6 md:px-10 md:py-24">
+        <div className="mx-auto max-w-5xl lg:relative lg:aspect-16/11 lg:my-10">
+          <FadeUp className="mx-auto mb-12 max-w-md text-center lg:absolute lg:inset-x-0 lg:top-[54%] lg:mb-0 lg:max-w-sm lg:-translate-y-1/2">
             <div className="section-label">{companyPage.team.label}</div>
             <h2 className="section-title">{companyPage.team.title}</h2>
-            <p className="section-sub">{companyPage.team.desc}</p>
+            <p className="section-sub mx-auto">{companyPage.team.desc}</p>
           </FadeUp>
-          <ul data-company-team className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {team.map((member) => (
-              <li key={member.photo} data-company-member>
-                <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg transition-[border-color,box-shadow] duration-300 hover:border-accent2/60 hover:shadow-[0_18px_40px_-24px_rgba(0,186,156,0.6)]">
-                  <div className="aspect-square overflow-hidden bg-surface2">
-                    <img
-                      src={member.photo}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-5">
-                    <h3 className="font-head text-[1.02rem] font-bold leading-snug">{member.name}</h3>
+          <ul data-company-team className="grid grid-cols-2 gap-x-5 gap-y-10 lg:block">
+            {team.map((member, i) => (
+              <li
+                key={member.photo}
+                className={`lg:absolute lg:w-44 lg:-translate-x-1/2 lg:-translate-y-18 ${ringPositions[i]}`}
+              >
+                <div data-company-member>
+                  <div className="group flex flex-col items-center text-center">
+                    <div className="size-28 overflow-hidden rounded-full border-2 border-border bg-surface2 transition-[border-color,box-shadow] duration-300 group-hover:border-accent2/60 group-hover:shadow-[0_18px_40px_-16px_rgba(0,186,156,0.6)] sm:size-32 lg:size-36">
+                      <img
+                        src={member.photo}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full rounded-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+                      />
+                    </div>
+                    <h3 className="mt-4 font-head text-[1.02rem] font-bold leading-snug">{member.name}</h3>
                     <p className="mt-1 text-[0.82rem] text-muted">{member.role}</p>
                   </div>
                 </div>
@@ -190,7 +239,7 @@ export default function CompanyPage() {
       </section>
 
       {/* Our Culture: Work page image frames and grid */}
-      <section className="section-alt py-20 px-6 md:px-10 md:py-24">
+      <section className="py-20 px-6 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-12 max-w-2xl">
             <div className="section-label">{culture.label}</div>
@@ -208,12 +257,18 @@ export default function CompanyPage() {
       </section>
 
       {/* Call to action */}
-      <section className="py-20 px-6 md:px-10 text-center">
+      <section className="section-alt py-20 px-6 md:px-10 text-center">
         <h2 className="section-title mx-auto max-w-2xl">{cta.title}</h2>
         <p className="section-sub mx-auto mb-8">{cta.desc}</p>
         <Link to={cta.to} className="btn-primary">
           {cta.label}
         </Link>
+        <p className="mt-8 text-[0.9rem] text-muted">
+          {careers.text}{' '}
+          <Link to={careers.to} className="link-underline font-medium text-accent2-d">
+            {careers.linkLabel}
+          </Link>
+        </p>
       </section>
     </div>
   )

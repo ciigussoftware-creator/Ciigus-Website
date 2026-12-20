@@ -478,7 +478,7 @@ export const navItems = [
 
 // Company page (/company). Text starting "[Placeholder]" has no real source in
 // this project yet: replace it before launch. To use a real photo, put the .webp
-// in public/assets/ and change that one path. Stats are computed, not typed.
+// in public/assets/ and change that one path.
 export const companyPage = {
   banner: {
     title: "Company",
@@ -491,16 +491,18 @@ export const companyPage = {
   },
   story: {
     title: "Our Story",
-    text: "[Placeholder] Tell the Ciigus story here: when and why the company started, and how it has grown since.",
-    image: "/assets/company/story.svg",
-    imageAlt: "[Placeholder] Describe the Our Story photo",
+    text: "Ciigus Software is a Colombo-based team of developers, QA engineers, business analysts, project managers and UI/UX designers. We've built ERP and inventory systems for construction and plywood businesses, AI that checks plywood sheets for defects and identifies tea clones, and websites and online stores for growing businesses. Now we're also building our own platforms: LogMaster for the timber industry and a payroll system for Sri Lankan businesses.",
+    image: "/assets/company/our-story.webp",
+    imageAlt: "Eight colleagues gather around a desk with laptops and a monitor, discussing a software design, with an architecture diagram on a whiteboard behind them.",
     statsLabel: "Ciigus in numbers",
   },
+  // value is a string: a number with an optional suffix ("8", "5+", "2024") counts
+  // up on scroll. "[?]" marks a placeholder: replace it with the real figure.
   stats: [
-    { value: workStats.delivered, label: "Projects delivered" },
-    { value: workStats.industries, label: "Industries served" },
-    { value: workStats.aiBuilt, label: "AI solutions built" },
-    { value: services.length, label: "Services offered" },
+    { value: "[?]", label: "Year founded" }, // [Placeholder] e.g. "2024"
+    { value: "8", label: "Team size" },
+    { value: "[?]", label: "Countries served" }, // [Placeholder] e.g. "3"
+    { value: "[?]", label: "Years of support provided" }, // [Placeholder] e.g. "5+"
   ],
   missionVision: {
     label: "Mission & Vision",
@@ -508,7 +510,7 @@ export const companyPage = {
     items: [
       {
         title: "Our Mission",
-        text: "We deliver secure, scalable IT solutions that solve real business problems, backed by skilled people, transparent communication, and a commitment to long-term client success.",
+        text: "We replace paper and spreadsheets in Sri Lankan factories, sites and shops with software that pays for itself.",
         image: "/assets/company/mission.svg",
       },
       {
@@ -517,6 +519,18 @@ export const companyPage = {
         image: "/assets/company/vision.svg",
       },
     ],
+  },
+  founder: {
+    label: "Founder's Message",
+    title: "A word from our founder",
+    name: "[Founder name]",
+    role: "[Founder title]",
+    // Portrait, 4:5 (e.g. 800x1000 .webp)
+    photo: "/assets/company/founder.svg",
+    photoAlt: "[Placeholder] Portrait of the founder",
+    // Transparent .png/.svg, about 480x160
+    signature: "/assets/company/founder-signature.svg",
+    message: "[Placeholder] Two or three sentences from the founder: why Ciigus exists, what they care about in the work, and what clients can expect.",
   },
   team: {
     label: "Our People",
@@ -537,6 +551,11 @@ export const companyPage = {
       { src: "/assets/company/culture-6.svg", alt: "[Placeholder] Culture photo 6" },
     ],
   },
+  careers: {
+    text: "[Placeholder] We're growing. Interested in joining Ciigus?",
+    linkLabel: "Get in touch",
+    to: "/contact",
+  },
   cta: {
     title: "Ready to work with us?",
     desc: "Tell us about your project and let's figure out the path forward.",
@@ -545,16 +564,18 @@ export const companyPage = {
   },
 };
 
-// Sample team: replace name, role and photo (a square .webp, e.g. /assets/team/member-1.webp).
+// Placeholder team, shown in a ring on desktop (clockwise from top left).
+// Replace name, role and photo: a square 800x800 .webp with the face centred,
+// since it is cropped to a circle (e.g. /assets/team/member-1.webp).
 export const team = [
-  { name: "Member 1", role: "Role", photo: "/assets/team/member-1.svg" },
-  { name: "Member 2", role: "Role", photo: "/assets/team/member-2.svg" },
-  { name: "Member 3", role: "Role", photo: "/assets/team/member-3.svg" },
-  { name: "Member 4", role: "Role", photo: "/assets/team/member-4.svg" },
-  { name: "Member 5", role: "Role", photo: "/assets/team/member-5.svg" },
-  { name: "Member 6", role: "Role", photo: "/assets/team/member-6.svg" },
-  { name: "Member 7", role: "Role", photo: "/assets/team/member-7.svg" },
-  { name: "Member 8", role: "Role", photo: "/assets/team/member-8.svg" },
+  { name: "[Name 1]", role: "[Role]", photo: "/assets/team/member-1.svg" },
+  { name: "[Name 2]", role: "[Role]", photo: "/assets/team/member-2.svg" },
+  { name: "[Name 3]", role: "[Role]", photo: "/assets/team/member-3.svg" },
+  { name: "[Name 4]", role: "[Role]", photo: "/assets/team/member-4.svg" },
+  { name: "[Name 5]", role: "[Role]", photo: "/assets/team/member-5.svg" },
+  { name: "[Name 6]", role: "[Role]", photo: "/assets/team/member-6.svg" },
+  { name: "[Name 7]", role: "[Role]", photo: "/assets/team/member-7.svg" },
+  { name: "[Name 8]", role: "[Role]", photo: "/assets/team/member-8.svg" },
 ];
 
 // Systems offered across the industry packages. A package can rename a system
