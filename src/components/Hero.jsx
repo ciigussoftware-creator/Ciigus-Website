@@ -84,9 +84,7 @@ export default function Hero() {
         overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
-        backgroundImage: "url('/circuit-bg.jpg')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundColor: '#0a0f1e',
       }}
     >
       <video

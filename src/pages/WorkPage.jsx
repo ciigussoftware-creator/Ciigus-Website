@@ -38,11 +38,13 @@ export default function WorkPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   // The URL is the source of truth: ?category=<slug>, ?service=<service id>
   // (from "See projects" on a service) or ?project=<id> to open its popup.
-  const params = useHydrated() ? searchParams : noParams
+  const hydrated = useHydrated()
+  const params = hydrated ? searchParams : noParams
   const service = services.find((s) => s.id === params.get('service')) ?? null
   const filter = service ? null : categoryBySlug[params.get('category')] ?? workFilterAll
   const filterKey = service ? `service:${service.id}` : filter
   const shownFilterRef = useRef(filterKey)
+  const hydratedRef = useRef(hydrated)
   const projectParam = params.get('project')
   const [activeItem, setActiveItem] = useState(null)
 
@@ -114,6 +116,13 @@ export default function WorkPage() {
   // On a filter change, finish the scroll-in intro (so no card is left hidden)
   // and fade the newly visible cards in, unless the visitor prefers reduced motion.
   useEffect(() => {
+    // A filter from the URL, applied right after hydration, is the starting
+    // state, not a change: show it without the switch animation
+    if (!hydratedRef.current) {
+      hydratedRef.current = hydrated
+      shownFilterRef.current = filterKey
+      return
+    }
     if (shownFilterRef.current === filterKey) return
     shownFilterRef.current = filterKey
     introTweenRef.current?.progress(1)
@@ -128,7 +137,7 @@ export default function WorkPage() {
       )
     })
     return () => mm.revert()
-  }, [filterKey])
+  }, [filterKey, hydrated])
 
   return (
     <>
@@ -163,7 +172,7 @@ export default function WorkPage() {
                     : 'bg-faint border-border text-muted hover:border-accent2/50 hover:text-text'
                 }`}
               >
-                {f} <span className={active ? 'opacity-70' : 'opacity-60'}>({countFor(f)})</span>
+                {f} <span className="font-normal">({countFor(f)})</span>
               </button>
             )
           })}

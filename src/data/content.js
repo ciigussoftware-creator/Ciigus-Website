@@ -58,16 +58,16 @@ export const notFoundMeta = {
 
 // The home page logo strip: the key tools behind our services, not every tool we use.
 export const techStack = [
-  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Node.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-  { name: 'Spring Boot', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-  { name: 'Flutter', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-  { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'Docker', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
+  { name: 'React', logo: '/assets/tech/react.svg' },
+  { name: 'Node.js', logo: '/assets/tech/nodejs.svg' },
+  { name: 'Python', logo: '/assets/tech/python.svg' },
+  { name: 'Spring Boot', logo: '/assets/tech/spring.svg' },
+  { name: 'Flutter', logo: '/assets/tech/flutter.svg' },
+  { name: 'PostgreSQL', logo: '/assets/tech/postgresql.svg' },
+  { name: 'Docker', logo: '/assets/tech/docker.svg' },
   { name: 'AWS', logo: '/assets/tech/aws.svg' },
-  { name: 'TensorFlow', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
-  { name: 'OpenCV', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg' },
+  { name: 'TensorFlow', logo: '/assets/tech/tensorflow.svg' },
+  { name: 'OpenCV', logo: '/assets/tech/opencv.svg' },
 ];
 
 export const heroDesc =
@@ -292,7 +292,8 @@ export const workStatuses = {
 // tech: list of technologies (the popup's Tech Stack section appears once filled).
 // link: live URL (adds a "Visit Live Site" button). image: screenshot path that
 // replaces the designed cover, e.g. "/assets/work/logmaster-01-dashboard.webp"
-// (optimized WebP only; PNG originals stay out of git).
+// (optimized WebP, about 1600px wide; PNG originals stay out of git).
+// thumb: the same screenshot 800px wide, used on cards (optional).
 // services: ids from `services` this project is proof for (drives /work?service=).
 // industry: used for the "industries served" count (delivered projects only).
 // The home page carousel lists delivered projects with a screenshot first.
@@ -309,6 +310,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/construction-erp-01-dashboard.webp",
+    thumb: "/assets/work/construction-erp-01-dashboard-800w.webp",
   },
   {
     id: "plywood-inventory",
@@ -357,6 +359,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/greenhouse-store-01-home.webp",
+    thumb: "/assets/work/greenhouse-store-01-home-800w.webp",
   },
   {
     id: "printer-supplies-ecommerce",
@@ -369,6 +372,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/printer-store-01-home.webp",
+    thumb: "/assets/work/printer-store-01-home-800w.webp",
   },
   {
     id: "plywood-website-seo",
@@ -381,6 +385,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/plywood-website-01-home.webp",
+    thumb: "/assets/work/plywood-website-01-home-800w.webp",
   },
   {
     id: "restaurant-ella",
@@ -393,6 +398,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/restaurant-ella-01-website.webp",
+    thumb: "/assets/work/restaurant-ella-01-website-800w.webp",
   },
   {
     id: "ai-vaccine-verification",
@@ -405,6 +411,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/vaccine-verification-01-result.webp",
+    thumb: "/assets/work/vaccine-verification-01-result-800w.webp",
   },
   {
     id: "plywood-defect-detection",
@@ -429,6 +436,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/cream-bottle-01-detection.webp",
+    thumb: "/assets/work/cream-bottle-01-detection-800w.webp",
   },
   {
     id: "tea-clone-identification",
@@ -1048,7 +1056,7 @@ export const footerLegalLinks = [
 export const privacyPolicy = {
   label: "Legal",
   title: "Privacy Policy",
-  updated: "1 October 2026",
+  updated: "23 December 2026",
   intro:
     "Ciigus Software (\"Ciigus\", \"we\", \"us\") is a software development business based in Sri Lanka. This policy explains what information we collect through this website, how we use it, and the choices you have.",
   sections: [
@@ -1083,7 +1091,7 @@ export const privacyPolicy = {
       heading: "Cookies and analytics",
       body: [
         "This website does not use analytics or advertising cookies, and it does not track you across other websites.",
-        "Like most websites, it loads some resources from third-party providers (for example Google Fonts and the jsDelivr content network), and our hosting provider keeps standard server logs. These providers receive technical information such as your IP address and browser type as part of normal web requests.",
+        "The website does not load content from third-party providers, and our hosting provider keeps standard server logs. Like any web server, it receives technical information such as your IP address and browser type as part of normal web requests.",
       ],
     },
     {

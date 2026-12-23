@@ -20,4 +20,6 @@ function seo() {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), seo()],
+  // scripts/prerender.mjs reads the manifest to preload each page's chunks
+  build: { manifest: true },
 });

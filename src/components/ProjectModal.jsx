@@ -24,6 +24,12 @@ export default function ProjectModal({ item, onClose }) {
     const panel = panelRef.current
     panel.focus({ preventScroll: true })
 
+    // Lock the page behind the popup; pad for the scrollbar so nothing shifts
+    const { overflow, paddingRight } = document.body.style
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth
+    document.body.style.overflow = 'hidden'
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         onCloseRef.current()
@@ -46,6 +52,8 @@ export default function ProjectModal({ item, onClose }) {
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = overflow
+      document.body.style.paddingRight = paddingRight
       opener?.focus?.()
     }
   }, [isOpen])
@@ -85,6 +93,7 @@ export default function ProjectModal({ item, onClose }) {
         className="outline-none relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-border rounded-lg shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
       >
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close project details"
           className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-bg/70 border border-border text-muted hover:text-text hover:border-text/40 transition-colors"

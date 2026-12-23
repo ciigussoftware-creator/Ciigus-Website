@@ -114,7 +114,15 @@ export default function CompanyPage() {
               <p className="section-sub">{story.text}</p>
             </FadeUp>
             <div data-company-story className={frameClasses}>
-              <img src={story.image} alt={story.imageAlt} className="aspect-video w-full object-cover" />
+              <img
+                src={story.image}
+                alt={story.imageAlt}
+                width="1200"
+                height="676"
+                loading="lazy"
+                decoding="async"
+                className="aspect-video w-full object-cover"
+              />
             </div>
           </div>
         </div>

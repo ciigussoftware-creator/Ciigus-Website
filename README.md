@@ -70,7 +70,7 @@ utility (`bg-linear-to-br from-green to-accent`).
 ## Logo
 
 The `<Logo />` component (`src/components/Logo.jsx`) shows the gear + C symbol
-(`src/assets/Ciiguss_withou_text.png`) with an optional "Ciigus" wordmark.
+(`src/assets/logo-mark-96.webp`, a small copy of `Ciiguss_withou_text.png`) with an optional "Ciigus" wordmark.
 It's used in the navbar and the footer.
 
 ## Contact Forms
