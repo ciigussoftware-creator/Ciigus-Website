@@ -1,15 +1,16 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Logo from './Logo'
 import BrandIcon from './BrandIcon'
 import Icon from './Icon'
-import { contact, site, socialLinks, footerServiceLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
+import { contact, site, socialLinks, footerServiceLinks, footerPlatformLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const BUILD_YEAR = new Date().getFullYear()
 const MUTED = '#a8b3cc'
 const WHITE = '#ffffff'
 const FAINT = '#718099'
@@ -71,7 +72,10 @@ function SocialButton({ platform, href, label, brand }) {
 }
 
 export default function Footer() {
-  const year = new Date().getFullYear()
+  // Rendered with the build year; corrected after hydration, so a page built
+  // in December still shows the right year in January without a mismatch.
+  const [year, setYear] = useState(BUILD_YEAR)
+  useEffect(() => setYear(new Date().getFullYear()), [])
   const footerRef = useRef(null)
   const columnsRef = useRef([])
 
@@ -122,6 +126,14 @@ export default function Footer() {
           <div style={{ color: WHITE, fontWeight: 600, marginBottom: '1rem' }}>Services</div>
           <div className="flex flex-col">
             {footerServiceLinks.map((item) => (
+              <FooterLink key={item.label} to={item.to}>
+                {item.label}
+              </FooterLink>
+            ))}
+          </div>
+          <div style={{ color: WHITE, fontWeight: 600, marginTop: '1.5rem', marginBottom: '0.5rem' }}>Platforms</div>
+          <div className="flex flex-col">
+            {footerPlatformLinks.map((item) => (
               <FooterLink key={item.label} to={item.to}>
                 {item.label}
               </FooterLink>

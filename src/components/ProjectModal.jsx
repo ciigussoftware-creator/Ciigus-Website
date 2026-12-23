@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { Link } from 'react-router-dom'
+import { platforms } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 import WorkCover from './WorkCover'
 import StatusBadge from './StatusBadge'
@@ -12,6 +14,7 @@ export default function ProjectModal({ item, onClose }) {
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
   const isOpen = Boolean(item)
+  const platform = item && platforms.find((p) => p.projectId === item.id)
 
   // Callers pass an inline onClose, so read it from a ref; otherwise this would
   // re-run on every parent render and lose the element that opened the modal.
@@ -122,7 +125,7 @@ export default function ProjectModal({ item, onClose }) {
             </div>
           )}
 
-          {(item.link || item.cta) && (
+          {(item.link || item.cta || platform) && (
             <div className="flex flex-col sm:flex-row gap-3">
               {item.link && (
                 <a href={item.link} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1">
@@ -139,6 +142,11 @@ export default function ProjectModal({ item, onClose }) {
                 >
                   {item.cta.label}
                 </a>
+              )}
+              {platform && (
+                <Link to={`/platforms/${platform.id}`} onClick={onClose} className={`${item.link || item.cta ? 'btn-outline' : 'btn-primary'} flex-1 text-center`}>
+                  About {platform.name}
+                </Link>
               )}
             </div>
           )}

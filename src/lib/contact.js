@@ -5,7 +5,7 @@ import {
   industryPackages,
   packageSystems,
   packagesPage,
-  workItems,
+  platforms,
 } from '../data/content'
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
@@ -27,7 +27,7 @@ export function whatsappEnquiryText({ name = '', message = '' }) {
 //   ?service=<service title>   selects that service
 //   ?package=<industry id>     asks for a quote for that package
 //   ?systems=<id>,<id>         asks for a quote for those packageSystems
-//   ?demo=<project id>         asks for a demo (projects with a cta, e.g. logmaster)
+//   ?platform=<platform id>    asks about one of our platforms (e.g. a LogMaster demo)
 export const contactLink = (params) => `/contact?${new URLSearchParams(params)}`
 
 export function enquiryPrefill(searchParams) {
@@ -44,8 +44,8 @@ export function enquiryPrefill(searchParams) {
     .filter(Boolean)
   if (systems.length) prefill.message = packagesPage.buildOwn.selectionMessage(systems)
 
-  const demo = workItems.find((p) => p.id === searchParams.get('demo') && p.cta)
-  if (demo) prefill.message = demo.cta.message
+  const platform = platforms.find((p) => p.id === searchParams.get('platform'))
+  if (platform) prefill.message = platform.enquiryMessage
 
   return prefill
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { shouldReveal } from '../lib/motion'
 import { companyPage, team, roles, site, isPlaceholder } from '../data/content'
 import FadeUp from '../components/FadeUp'
 import CountUp from '../components/CountUp'
@@ -42,6 +43,7 @@ export default function CompanyPage() {
   const heroRef = useRef(null)
 
   useGSAP(() => {
+    if (!shouldReveal(heroRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-company-hero]', { y: 30, opacity: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out' })

@@ -11,7 +11,7 @@ You need [Node.js](https://nodejs.org) 18+ installed.
 ```bash
 npm install      # install dependencies
 npm run dev      # start dev server → http://localhost:5173
-npm run build    # production build → dist/
+npm run build    # production build → dist/ (every page pre-rendered to HTML)
 npm run preview  # preview the production build locally
 ```
 
@@ -21,19 +21,21 @@ npm run preview  # preview the production build locally
 ciigus-website/
 ├── index.html                 ← HTML shell (fonts, favicons, SEO placeholder)
 ├── package.json
-├── vite.config.js             ← Vite + SEO plugin (per-route HTML, sitemap, robots.txt)
-├── vercel.json                ← clean URLs + SPA rewrite
+├── vite.config.js             ← Vite + dev-server meta tags
+├── scripts/prerender.mjs      ← writes each route's HTML, 404.html, sitemap, robots.txt
+├── vercel.json                ← clean URLs, redirects (no SPA rewrite: real 404s)
 ├── .env.example               ← copy to .env and set VITE_WEB3FORMS_KEY
 ├── public/
 │   ├── favicon.ico / favicon.png / apple-touch-icon.png / og-image.jpg
 │   └── assets/                ← service images, work screenshots, hero video, tech logos
 └── src/
-    ├── main.jsx               ← React entry point (BrowserRouter)
+    ├── main.jsx               ← browser entry point (hydrates the pre-rendered HTML)
+    ├── entry-server.jsx       ← build-time entry point used by scripts/prerender.mjs
     ├── App.jsx                ← route table
     ├── index.css              ← Tailwind import, @theme tokens, shared @utility classes
     ├── layouts/RootLayout.jsx ← Navbar, Footer, floating WhatsApp button
-    ├── pages/                 ← one file per route (Home, Services, Work, About,
-    │                            Packages, Contact, Legal, NotFound)
+    ├── pages/                 ← one file per route (Home, Services, ServiceDetail,
+    │                            Platform, Work, Company, Packages, Contact, Legal, NotFound)
     ├── components/            ← page sections and shared UI
     ├── hooks/                 ← useEnquiryForm, usePageMeta
     ├── lib/                   ← contact.js (Web3Forms, WhatsApp), seo.js
@@ -69,7 +71,7 @@ utility (`bg-linear-to-br from-green to-accent`).
 
 The `<Logo />` component (`src/components/Logo.jsx`) shows the gear + C symbol
 (`src/assets/Ciiguss_withou_text.png`) with an optional "Ciigus" wordmark.
-It's used in the navbar, the footer and the intro overlay.
+It's used in the navbar and the footer.
 
 ## Contact Forms
 

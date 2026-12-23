@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { shouldReveal } from '../lib/motion'
 import {
   workItems,
   workCategories,
@@ -70,6 +71,7 @@ export default function WorkPage() {
       : workItems.filter((p) => p.category === filter)
 
   useGSAP(() => {
+    if (!shouldReveal(heroRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-work-hero]', {
@@ -84,6 +86,7 @@ export default function WorkPage() {
   }, { scope: heroRef })
 
   useEffect(() => {
+    if (!shouldReveal(gridRef.current)) return
     const mm = gsap.matchMedia()
     const ctx = gsap.context(() => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {

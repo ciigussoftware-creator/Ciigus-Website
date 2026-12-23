@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { shouldReveal } from '../lib/motion'
 import { services, servicesPage, industryFocus, workItems } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 import ServiceCard from '../components/ServiceCard'
 import StatusBadge from '../components/StatusBadge'
 import BrandIcon from '../components/BrandIcon'
 import CountUp from '../components/CountUp'
+import { gridBackground } from '../lib/backgrounds'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,13 +26,6 @@ const spotlightProjects = industryFocus.items.map((entry) => ({
   project: workItems.find((p) => p.id === entry.projectId),
 }))
 
-const gridBackground = {
-  backgroundImage:
-    'linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px)',
-  backgroundSize: '56px 56px',
-  maskImage: 'radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 75%)',
-  WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 75%)',
-}
 
 export default function ServicesPage() {
   const pageRef = useRef(null)
@@ -38,6 +33,7 @@ export default function ServicesPage() {
   const { hero, grid, spotlight, process, why, finalCta } = servicesPage
 
   useGSAP(() => {
+    if (!shouldReveal(heroRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-svc-hero]', { y: 32, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' })

@@ -85,7 +85,9 @@ export default function ServiceCard({ service, number }) {
             </p>
           )}
           <h3 className={`font-head font-bold leading-tight tracking-[-0.01em] text-white ${size.title}`}>
-            {service.title}
+            <Link to={`/services/${service.id}`} className="underline-offset-4 hover:underline focus-visible:underline">
+              {service.title}
+            </Link>
           </h3>
           <p className={`mt-3 leading-relaxed text-[#c8d1e0] ${size.desc}`}>{service.desc}</p>
 

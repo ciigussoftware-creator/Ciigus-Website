@@ -2,12 +2,14 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { shouldReveal } from '../lib/motion'
 import { navItems, notFound } from '../data/content'
 
 export default function NotFoundPage() {
   const sectionRef = useRef(null)
 
   useGSAP(() => {
+    if (!shouldReveal(sectionRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-notfound]', {

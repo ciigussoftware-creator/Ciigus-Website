@@ -15,7 +15,7 @@ export const site = {
 // prerendered HTML files that link-preview crawlers read.
 export const pageMeta = {
   "/": {
-    title: "Ciigus Software | Web & Mobile App Development in Sri Lanka",
+    title: "Ciigus Software | ERP, AI & Web Development in Sri Lanka",
     description: "Ciigus Software builds ERP & business systems, AI & computer vision, and websites & e-commerce for growing businesses in Sri Lanka and worldwide.",
   },
   "/services": {
@@ -147,6 +147,69 @@ export const services = [
     highlight: true,
   },
 ];
+
+// One page per service at /services/<id>. Every line here restates facts from
+// `services`, `workItems` or `industryPackages`; nothing is new information.
+// systems: packageSystems ids whose packages the page lists.
+export const serviceDetails = {
+  "erp-business-systems": {
+    metaTitle: "ERP & Business Systems in Sri Lanka | Ciigus Software",
+    metaDescription: "ERP, inventory, payroll and HR systems with live dashboards, built by Ciigus Software in Sri Lanka. Delivered for construction and plywood businesses.",
+    systems: ["erp", "inventory", "payroll", "dms"],
+  },
+  "ai-computer-vision": {
+    metaTitle: "AI & Computer Vision Solutions | Ciigus Software",
+    metaDescription: "Computer vision for quality inspection, defect detection, document verification and image identification, trained on your own images. By Ciigus Software.",
+    systems: [],
+  },
+  "websites-ecommerce": {
+    metaTitle: "Websites & E-commerce Development | Ciigus Software",
+    metaDescription: "Business websites and online stores with product catalogues, carts, payments and order management you can run yourself. Built by Ciigus Software.",
+    systems: ["website", "ecommerce"],
+  },
+  "restaurant-hospitality": {
+    metaTitle: "Restaurant Websites & QR Digital Menus | Ciigus Software",
+    metaDescription: "Restaurant websites, QR digital menus you can update anytime, and online ordering systems from Ciigus Software, Sri Lanka.",
+    systems: ["pos"],
+  },
+  "seo-search-visibility": {
+    metaTitle: "SEO Services in Sri Lanka | Ciigus Software",
+    metaDescription: "Technical SEO audits, on-page SEO and site structure that lift your Google rankings for the searches your customers make. By Ciigus Software, Sri Lanka.",
+    systems: ["website", "ecommerce"],
+  },
+  "mobile-desktop-apps": {
+    metaTitle: "Mobile & Desktop App Development | Ciigus Software",
+    metaDescription: "Android and iOS apps for customers and staff, and Windows or macOS software for teams. Designed and built by Ciigus Software in Sri Lanka.",
+    systems: [],
+  },
+  "branding-content-marketing": {
+    metaTitle: "Branding, Content & Marketing | Ciigus Software",
+    metaDescription: "Brand identities, graphic design, social media campaigns and AI-produced promo videos from Ciigus Software, Sri Lanka.",
+    systems: [],
+  },
+  "timber-plywood": {
+    metaTitle: "Software for Timber & Plywood Businesses | Ciigus Software",
+    metaDescription: "Software for timber and plywood businesses: LogMaster for the log yard, inventory, AI defect detection, and websites with SEO. By Ciigus Software.",
+    systems: ["logmaster"],
+  },
+};
+
+export const serviceDetailPage = {
+  breadcrumbLabel: "Breadcrumb",
+  home: "Home",
+  services: "Services",
+  includesTitle: "What it includes",
+  projectsTitle: "Projects behind this service",
+  allProjects: "See these projects on our Work page",
+  packagesTitle: "Packages with these systems",
+  packageLink: "See the package",
+  otherTitle: "Other services",
+  askLabel: "Ask about this",
+  whatsappLabel: "Chat on WhatsApp",
+  whatsappMessage: (title) => `Hi Ciigus Software, I'd like to talk about ${title}.`,
+  ctaTitle: "Tell us how your business works today",
+  ctaDesc: "We'll show you what this could look like for you.",
+};
 
 export const servicesSection = {
   label: "What We Do",
@@ -351,6 +414,43 @@ export const workStats = {
 };
 
 export const projectsForService = (serviceId) => workItems.filter((p) => p.services?.includes(serviceId));
+
+// Our own platforms, one page each at /platforms/<id>. projectId: the workItems
+// entry with its status and description. systemId: the packageSystems entry,
+// so the page lists the packages that include it. features restate the
+// project description and package benefits.
+export const platforms = [
+  {
+    id: "logmaster",
+    projectId: "logmaster",
+    systemId: "logmaster",
+    name: "LogMaster",
+    metaTitle: "LogMaster: Timber Industry Platform | Ciigus Software",
+    metaDescription: "LogMaster is a platform in development for Sri Lankan timber and plywood businesses: log measurement, log tracking, supplier management and billing.",
+    features: ["Log measurement records", "Log tracking", "Supplier management", "Billing"],
+    enquiryLabel: "Request a demo",
+    enquiryMessage: "Hi, I'm interested in a LogMaster demo.",
+  },
+  {
+    id: "payroll",
+    projectId: "payroll",
+    systemId: "payroll",
+    name: "Payroll System",
+    metaTitle: "Payroll System for Sri Lankan Businesses | Ciigus Software",
+    metaDescription: "A payroll system in development for Sri Lankan businesses that runs monthly salaries and works out EPF/ETF and APIT. By Ciigus Software.",
+    features: ["Monthly salary runs", "EPF/ETF calculations", "APIT calculations"],
+    enquiryLabel: "Ask about Payroll",
+    enquiryMessage: "Hi Ciigus Software, I'd like to know more about the Payroll System.",
+  },
+];
+
+export const platformPage = {
+  work: "Work",
+  featuresTitle: "What it does",
+  packagesTitle: "Packages that include it",
+  statusNote: "This platform is still in development. Ask us where it is up to.",
+  whatsappLabel: "Chat on WhatsApp",
+};
 
 export const stats = [
   { val: String(workStats.delivered), lbl: "Projects Delivered" },
@@ -961,7 +1061,18 @@ export const termsOfService = {
   ],
 };
 
-export const footerServiceLinks = services.map((s) => ({ label: s.title, to: `/services#${s.id}` }));
+export const footerServiceLinks = services.map((s) => ({ label: s.title, to: `/services/${s.id}` }));
+
+export const footerPlatformLinks = platforms.map((p) => ({ label: p.name, to: `/platforms/${p.id}` }));
+
+// Pages generated from data: one per service and per platform
+for (const service of services) {
+  const { metaTitle, metaDescription } = serviceDetails[service.id];
+  pageMeta[`/services/${service.id}`] = { title: metaTitle, description: metaDescription };
+}
+for (const platform of platforms) {
+  pageMeta[`/platforms/${platform.id}`] = { title: platform.metaTitle, description: platform.metaDescription };
+}
 
 export const footerCompanyLinks = [
   { label: "Home", to: "/" },

@@ -1,6 +1,28 @@
-import { notFoundMeta, pageMeta, site } from '../data/content.js'
+import { notFoundMeta, pageMeta, platformPage, platforms, serviceDetailPage, services, site, workItems } from '../data/content.js'
 
 export const indexedRoutes = Object.keys(pageMeta)
+
+// Visible breadcrumbs (and their BreadcrumbList data) for the generated pages.
+export function breadcrumbsFor(path) {
+  const [, section, id] = path.split('/')
+  const service = section === 'services' && services.find((s) => s.id === id)
+  if (service) {
+    return [
+      { label: serviceDetailPage.home, to: '/' },
+      { label: serviceDetailPage.services, to: '/services' },
+      { label: service.title, to: path },
+    ]
+  }
+  const platform = section === 'platforms' && platforms.find((p) => p.id === id)
+  if (platform) {
+    return [
+      { label: serviceDetailPage.home, to: '/' },
+      { label: platformPage.work, to: '/work' },
+      { label: workItems.find((w) => w.id === platform.projectId).title, to: path },
+    ]
+  }
+  return null
+}
 
 export function metaFor(rawPath) {
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath
@@ -36,7 +58,7 @@ export function metaTags(path) {
     { tag: 'meta', key: 'name', id: 'twitter:description', content: m.description },
     { tag: 'meta', key: 'name', id: 'twitter:image', content: m.image },
     { tag: 'meta', key: 'name', id: 'twitter:image:alt', content: m.imageAlt },
-    { tag: 'link', key: 'rel', id: 'canonical', content: m.url },
+    ...(m.noindex ? [] : [{ tag: 'link', key: 'rel', id: 'canonical', content: m.url }]),
   ]
 }
 
