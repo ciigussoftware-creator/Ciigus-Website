@@ -36,7 +36,7 @@ export const pageMeta = {
   },
   "/contact": {
     title: "Contact Us | Ciigus Software",
-    description: "Tell us about your project. Email ciigussoftware@gmail.com or WhatsApp 078 261 2328. We typically respond within 24 hours.",
+    description: "Tell us about your project. Email ciigussoftware@gmail.com or WhatsApp +94 78 261 2328. We typically respond within 24 hours.",
   },
   "/privacy": {
     title: "Privacy Policy | Ciigus Software",
@@ -53,43 +53,30 @@ export const notFoundMeta = {
   description: "The page you're looking for doesn't exist or has moved.",
 };
 
+// The home page logo strip: the key tools behind our services, not every tool we use.
 export const techStack = [
   { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
   { name: 'Node.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'TypeScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
   { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+  { name: 'Spring Boot', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
+  { name: 'Flutter', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
   { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
   { name: 'Docker', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-  { name: 'Tailwind CSS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-  { name: 'Flutter', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-  { name: 'Firebase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' },
-  { name: 'Spring Boot', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-  { name: 'MySQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-  { name: 'Java', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-  { name: 'MongoDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-  { name: 'Figma', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
-  { name: 'GitHub', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', invert: true },
   { name: 'AWS', logo: '/assets/tech/aws.svg' },
-  { name: 'Vercel', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg', invert: true },
-  { name: 'ClickUp', logo: '/assets/tech/clickup.svg' },
   { name: 'TensorFlow', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
-  { name: 'PyTorch', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg' },
-  { name: 'scikit-learn', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg' },
-  { name: 'Pandas', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg' },
-  { name: 'NumPy', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg' },
   { name: 'OpenCV', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg' },
 ];
 
 export const heroDesc =
-  "From ERP & business systems to AI & computer vision and websites & e-commerce, Ciigus builds software for businesses ready to grow.";
+  "Custom ERP, AI inspection and e-commerce for growing businesses in Sri Lanka and worldwide. Designed, built and supported by one team.";
 
 export const footerAbout =
   "A Sri Lanka-based software company building ERP & business systems, AI & computer vision, and websites & e-commerce for clients worldwide.";
 
 // The single source for service names: the footer, contact form, Packages
 // page and both services sections all read from this list.
-// workCategory links "See projects" to /work?category=…; projectsLink overrides it.
+// "See projects" links to /work?service=<id>, which lists the workItems tagged
+// with this id in their `services`; projectsLink overrides it.
 export const services = [
   {
     id: "erp-business-systems",
@@ -97,7 +84,6 @@ export const services = [
     desc: "Replace spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports to run on. We've delivered ERP and inventory systems for construction and plywood businesses.",
     features: ["ERP", "Inventory", "Payroll & HR", "Dashboards & reports"],
     proof: "Construction ERP, Plywood Inventory System, LogMaster, Payroll System",
-    workCategory: "Business Systems",
     image: "/assets/Services/business-dashboard-analytics-software.webp",
     featured: true,
   },
@@ -107,7 +93,6 @@ export const services = [
     desc: "Cameras and AI that check what people check by hand: defects on a production line, certificates in a stack, products on a conveyor. Each model is trained on your own images, so it recognises your products, not a demo set.",
     features: ["Quality inspection", "Defect detection", "Document verification", "Image identification"],
     proof: "Plywood Defect Detection, Vaccine Verification, Tea Clone Identification, Cream Bottle Side Identification",
-    workCategory: "AI Solutions",
     image: "/assets/Services/ai-computer-vision-quality-inspection.webp",
     featured: true,
   },
@@ -117,7 +102,6 @@ export const services = [
     desc: "Business websites and online stores with product catalogues, carts, payments and order management you can run yourself.",
     features: ["Online stores", "Product catalogues", "Payments", "Order management"],
     proof: "Greenhouse store, Printer Supplies store, Plywood company website",
-    workCategory: "E-commerce & Web",
     image: "/assets/Services/websites-ecommerce-online-store.webp",
   },
   {
@@ -126,7 +110,6 @@ export const services = [
     desc: "Restaurant websites, QR digital menus you can update anytime, and ordering systems that cut printing costs and keep prices current.",
     features: ["Restaurant websites", "QR digital menus", "Online ordering"],
     proof: "Ella restaurant website + QR menu",
-    workCategory: "E-commerce & Web",
     image: "/assets/Services/restaurant-digital-menu-ordering-system.webp",
   },
   {
@@ -135,7 +118,6 @@ export const services = [
     desc: "Technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make.",
     features: ["On-page SEO", "Technical audits", "Google rankings"],
     proof: "Plywood company website + SEO",
-    workCategory: "E-commerce & Web",
     image: "/assets/Services/seo-search-visibility-service-sri-lanka.webp",
   },
   {
@@ -143,6 +125,7 @@ export const services = [
     title: "Mobile & Desktop Applications",
     desc: "Android and iOS apps for your customers and staff, and Windows or macOS software for teams that work on their own machines.",
     features: ["Android", "iOS", "Windows", "macOS"],
+    proof: "Customers and staff on Android and iOS, and teams on Windows or macOS",
     image: "/assets/Services/ciigus-mobile-app-development-android-ios.webp",
   },
   {
@@ -174,16 +157,23 @@ export const servicesSection = {
   pause: "Pause scrolling",
   play: "Resume scrolling",
 };
+// icon: a key of Icon's shapes
 export const journeySteps = [
-  { id: 1, emoji: '💡', title: 'Client Idea', desc: 'You bring the vision.' },
-  { id: 2, emoji: '🔍', title: 'Discovery & Requirements', desc: 'We learn your goals and map out exactly what to build.' },
-  { id: 3, emoji: '🗺️', title: 'Planning', desc: 'Roadmap, architecture, and sprint plan defined.' },
-  { id: 4, emoji: '🎨', title: 'Design', desc: 'Wireframes and UI mockups approved by you.' },
-  { id: 5, emoji: '💻', title: 'Development', desc: 'Frontend, backend, and APIs built by our team.' },
-  { id: 6, emoji: '🧪', title: 'Testing & QA', desc: 'Every feature tested before it ships.' },
-  { id: 7, emoji: '🚀', title: 'Deployment', desc: 'Live on production with zero-downtime release.' },
-  { id: 8, emoji: '🛠️', title: 'Maintenance & Support', desc: 'We stay with you after launch.' },
+  { id: 1, icon: "idea", title: "Client Idea", desc: "You bring the vision." },
+  { id: 2, icon: "search", title: "Discovery & Requirements", desc: "We learn your goals and map out exactly what to build." },
+  { id: 3, icon: "map", title: "Planning", desc: "Roadmap, architecture, and sprint plan defined." },
+  { id: 4, icon: "design", title: "Design", desc: "Wireframes and UI mockups approved by you." },
+  { id: 5, icon: "code", title: "Development", desc: "Frontend, backend, and APIs built by our team." },
+  { id: 6, icon: "test", title: "Testing & QA", desc: "Every feature tested before it ships." },
+  { id: 7, icon: "rocket", title: "Deployment", desc: "Released to production and checked live." },
+  { id: 8, icon: "support", title: "Maintenance & Support", desc: "We stay with you after launch." },
 ];
+
+export const journeySection = {
+  label: "The Journey",
+  titleLines: ["From idea", "to product."],
+  desc: "Every project at Ciigus follows the same path, from the first conversation to a live, supported product.",
+};
 
 export const workCategories = ["Business Systems", "E-commerce & Web", "AI Solutions"];
 
@@ -198,11 +188,14 @@ export const workStatuses = {
 // link: live URL (adds a "Visit Live Site" button). image: screenshot path that
 // replaces the designed cover, e.g. "/assets/work/logmaster-01-dashboard.webp"
 // (optimized WebP only; PNG originals stay out of git).
-// featured: shown first in the home page carousel. industry: used for the
-// "industries served" count. No client names.
+// services: ids from `services` this project is proof for (drives /work?service=).
+// industry: used for the "industries served" count (delivered projects only).
+// The home page carousel lists delivered projects with a screenshot first.
+// No client names.
 export const workItems = [
   {
     id: "construction-erp",
+    services: ["erp-business-systems"],
     industry: "Construction",
     title: "Construction ERP System",
     category: "Business Systems",
@@ -211,10 +204,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/construction-erp-01-dashboard.webp",
-    featured: false,
   },
   {
     id: "plywood-inventory",
+    services: ["erp-business-systems", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "Plywood Inventory Management System",
     category: "Business Systems",
@@ -223,10 +216,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
-    featured: false,
   },
   {
     id: "logmaster",
+    services: ["erp-business-systems", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "LogMaster — Timber Industry Platform",
     category: "Business Systems",
@@ -235,11 +228,11 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
-    featured: true,
     cta: { label: "Request a demo", message: "Hi, I'm interested in a LogMaster demo." },
   },
   {
     id: "payroll",
+    services: ["erp-business-systems"],
     title: "Payroll Management System",
     category: "Business Systems",
     status: "in-development",
@@ -247,10 +240,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
-    featured: false,
   },
   {
     id: "greenhouse-ecommerce",
+    services: ["websites-ecommerce"],
     industry: "Agriculture",
     title: "Greenhouse E-commerce Website",
     category: "E-commerce & Web",
@@ -259,10 +252,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/greenhouse-store-01-home.webp",
-    featured: false,
   },
   {
     id: "printer-supplies-ecommerce",
+    services: ["websites-ecommerce"],
     industry: "Retail",
     title: "Printer Supplies E-commerce Website",
     category: "E-commerce & Web",
@@ -271,10 +264,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/printer-store-01-home.webp",
-    featured: false,
   },
   {
     id: "plywood-website-seo",
+    services: ["websites-ecommerce", "seo-search-visibility", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "Plywood Company Website + SEO",
     category: "E-commerce & Web",
@@ -283,10 +276,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/plywood-website-01-home.webp",
-    featured: false,
   },
   {
     id: "restaurant-ella",
+    services: ["restaurant-hospitality", "branding-content-marketing"],
     industry: "Hospitality",
     title: "Restaurant Website + QR Digital Menu — Ella",
     category: "E-commerce & Web",
@@ -295,10 +288,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/restaurant-ella-01-website.webp",
-    featured: false,
   },
   {
     id: "ai-vaccine-verification",
+    services: ["ai-computer-vision"],
     industry: "Healthcare",
     title: "AI Vaccine Verification System",
     category: "AI Solutions",
@@ -307,10 +300,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/vaccine-verification-01-result.webp",
-    featured: true,
   },
   {
     id: "plywood-defect-detection",
+    services: ["ai-computer-vision", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "AI Plywood Sheet Defect Detection",
     category: "AI Solutions",
@@ -319,10 +312,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
-    featured: true,
   },
   {
     id: "cream-bottle-side-identification",
+    services: ["ai-computer-vision"],
     industry: "Manufacturing",
     title: "Cream Bottle Side Identification System",
     category: "AI Solutions",
@@ -331,10 +324,10 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/cream-bottle-01-detection.webp",
-    featured: false,
   },
   {
     id: "tea-clone-identification",
+    services: ["ai-computer-vision"],
     industry: "Agriculture",
     title: "AI Tea Clone Identification System",
     category: "AI Solutions",
@@ -343,24 +336,36 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
-    featured: true,
   },
 ];
 
-const deliveredProjects = workItems.filter((p) => p.status !== "in-development");
+export const isDelivered = (project) => project.status === "completed" || project.status === "live";
+const deliveredProjects = workItems.filter(isDelivered);
 
 export const workStats = {
   delivered: deliveredProjects.length,
   aiBuilt: deliveredProjects.filter((p) => p.category === "AI Solutions").length,
-  industries: new Set(workItems.map((p) => p.industry).filter(Boolean)).size,
+  // Only industries with a Completed or Live project count as served
+  industries: new Set(deliveredProjects.map((p) => p.industry).filter(Boolean)).size,
   inDevelopment: workItems.length - deliveredProjects.length,
 };
+
+export const projectsForService = (serviceId) => workItems.filter((p) => p.services?.includes(serviceId));
 
 export const stats = [
   { val: String(workStats.delivered), lbl: "Projects Delivered" },
   { val: String(workStats.inDevelopment), lbl: "In Development" },
-  { val: "100%", lbl: "Client Focused" },
+  { val: String(workStats.industries), lbl: "Industries Served" },
 ];
+
+export const homeWork = {
+  label: "Recent Work",
+  titleLines: ["Products we've built", "and are building."],
+  desc: "Delivered client projects, and our own platforms for the timber and payroll sectors in development.",
+  prev: "Previous projects",
+  next: "Next projects",
+  viewAll: "View all work",
+};
 
 export const workCategorySlugs = {
   "Business Systems": "business-systems",
@@ -401,6 +406,7 @@ export const servicesPage = {
     desc: "Each card shows the projects behind the service. Ask about any of them and we'll tell you how it would work for you.",
   },
   card: { builtFor: "Built for", seeProjects: "See projects", askAbout: "Ask about this", highlightLabel: "Industry focus" },
+  workFilter: { label: "Showing projects for", clear: "Show all projects" },
   spotlight: {
     label: "Industry spotlight",
     title: industryFocus.title,
@@ -445,28 +451,35 @@ export const roles = [
   "UI/UX Designers",
 ];
 
+// icon: a key of Icon's shapes
 export const values = [
   {
-    icon: "🏗️",
+    icon: "layers",
     title: "Clean Architecture",
     desc: "We build systems designed to last — scalable, maintainable, and easy to extend as your business grows.",
   },
   {
-    icon: "🎨",
+    icon: "layout",
     title: "UI/UX Quality",
     desc: "Great software feels as good as it works. We invest in interfaces that users actually enjoy.",
   },
   {
-    icon: "⚡",
+    icon: "zap",
     title: "Agile Workflows",
     desc: "We ship iteratively, communicate clearly, and adapt fast — keeping clients in the loop every step of the way.",
   },
   {
-    icon: "🚀",
+    icon: "trending",
     title: "Long-Term Thinking",
     desc: "From commissioned projects today to SaaS platforms tomorrow — we build with the future in mind.",
   },
 ];
+
+export const homeAbout = {
+  label: "About Ciigus",
+  titleLines: ["A versatile team.", "Ready for anything."],
+  desc: `Ciigus brings together developers, QA engineers, business analysts and project managers. Together we've delivered ${workStats.delivered} projects across ${workStats.industries} industries.`,
+};
 
 export const navItems = [
   { href: "/services", label: "Services" },
@@ -476,9 +489,14 @@ export const navItems = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Company page (/company). Text starting "[Placeholder]" has no real source in
-// this project yet: replace it before launch. To use a real photo, put the .webp
-// in public/assets/ and change that one path.
+// Company page (/company). Text in [square brackets] and the placeholder artwork
+// files below have no real source yet, so the page hides them (isPlaceholder).
+// Replace a value with the real text, or a path with a real photo (.webp in
+// public/assets/), and that stat, person or section appears automatically.
+const placeholderArtwork = /\/assets\/(company|team)\/(mission|vision|founder|founder-signature|culture-\d+|member-\d+)\.svg$/;
+export const isPlaceholder = (value) =>
+  typeof value === "string" && (/\[[^\]]*\]/.test(value) || placeholderArtwork.test(value));
+
 export const companyPage = {
   banner: {
     title: "Company",
@@ -487,7 +505,7 @@ export const companyPage = {
   about: {
     label: "About Us",
     title: "A versatile team. Ready for anything.",
-    desc: "Ciigus brings together developers, QA engineers, business analysts, and project managers who take on challenges head-on and deliver exactly what our clients expect, every time.",
+    desc: homeAbout.desc,
   },
   story: {
     title: "Our Story",
@@ -678,6 +696,7 @@ export const packagesPage = {
   includedLabel: "What's included",
   includedCount: (n) => `${n} ${n === 1 ? "system" : "systems"} included`,
   quoteLabel: "Request a Quote",
+  formLabel: "Request via contact form",
   quoteMessage: (packageName) => `Hi Ciigus Software, I'd like a quote for the ${packageName} package.`,
   showcaseLabel: "From our work",
   seeLabel: "See it in action",
@@ -693,6 +712,7 @@ export const packagesPage = {
     selectedCount: (n) => (n === 0 ? "No systems selected yet" : `${n} ${n === 1 ? "system" : "systems"} selected`),
     clearLabel: "Clear selection",
     ctaLabel: "Get a quote on WhatsApp",
+    formLabel: "Send via contact form",
     ctaMessage: "Hi Ciigus Software, I'd like to build a custom package of systems.",
     selectionMessage: (names) =>
       `Hi Ciigus Software, I'd like a quote for these systems:\n${names.map((name) => `- ${name}`).join("\n")}`,
@@ -749,9 +769,24 @@ export const packagesPage = {
 export const contact = {
   email: "ciigussoftware@gmail.com",
   whatsapp: "94782612328", // wa.me format: country code + number, no "+", spaces or leading 0
-  whatsappDisplay: "078 261 2328",
+  whatsappDisplay: "+94 78 261 2328",
   location: "Colombo, Sri Lanka",
   responseTime: "We typically respond within 24 hours",
+};
+
+export const homeContact = {
+  label: "Get In Touch",
+  titleLines: ["Let's build something", "great together."],
+  desc: "Tell us about your project. Whether you have a clear brief or just an idea, we'll help you figure out the path forward.",
+};
+
+export const contactPageCopy = {
+  title: "Contact Us",
+  sub: "Have a project in mind? We'd love to hear from you.",
+  label: "Get In Touch",
+  heading: "Let's build something great together.",
+  desc: "Tell us about your project, and we'll figure out the path forward.",
+  officeHoursLabel: "Office Hours",
 };
 
 export const floatingWhatsApp = {
@@ -767,6 +802,11 @@ export const enquiryForm = {
   sendingLabel: "Sending…",
   whatsappLabel: "Send via WhatsApp",
   success: "Thanks! Your message has been sent. We'll get back to you soon.",
+  successTitle: "Message sent",
+  nextStepsLabel: "What happens next",
+  sendAnother: "Send another message",
+  reassurance: "We typically respond within 24 hours. Your details are only used to reply to your enquiry.",
+  privacyLabel: "Privacy Policy",
   error: "Sorry, your message couldn't be sent. Please try again in a moment.",
   errorFallback: "Or message us on WhatsApp",
   whatsappIntro: "Hi Ciigus!",
@@ -790,14 +830,10 @@ export const footerLegalLinks = [
   { label: "Terms of Service", to: "/terms" },
 ];
 
-const legalReviewNote =
-  "This page is a general template provided for convenience. It is not legal advice and should be reviewed by a qualified professional before you rely on it.";
-
 export const privacyPolicy = {
   label: "Legal",
   title: "Privacy Policy",
   updated: "1 October 2026",
-  reviewNote: legalReviewNote,
   intro:
     "Ciigus Software (\"Ciigus\", \"we\", \"us\") is a software development business based in Sri Lanka. This policy explains what information we collect through this website, how we use it, and the choices you have.",
   sections: [
@@ -863,7 +899,6 @@ export const termsOfService = {
   label: "Legal",
   title: "Terms of Service",
   updated: "1 October 2026",
-  reviewNote: legalReviewNote,
   intro:
     "These terms apply to your use of the Ciigus Software website. By using the website, you agree to them. If you don't agree, please don't use the website.",
   sections: [

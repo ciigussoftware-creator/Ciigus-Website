@@ -1,47 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { stats, heroDesc } from '../data/content'
-
-function CounterStat({ value }) {
-  const ref = useRef(null)
-  const num = parseInt(value, 10)
-  const suffix = value.replace(/[0-9]/g, '')
-
-  useEffect(() => {
-    const el = ref.current
-    const counter = { val: 0 }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = num + suffix
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        gsap.to(counter, {
-          val: num,
-          duration: 1.5,
-          ease: 'power2.out',
-          onUpdate: () => { el.textContent = Math.round(counter.val) + suffix },
-        })
-        observer.disconnect()
-      },
-      { threshold: 0.4 }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [num, suffix])
-
-  return (
-    <div ref={ref} className="font-head text-2xl sm:text-3xl font-bold text-white">
-      {`0${suffix}`}
-    </div>
-  )
-}
+import CountUp from './CountUp'
 
 // navigator.connection is Chromium-only; other browsers always autoplay.
 // Don't treat '3g' as slow: Chrome derives it mostly from round-trip time, so
@@ -166,8 +128,11 @@ export default function Hero() {
           <div data-hero="stats" className="flex md:hidden gap-8 mt-6">
             {stats.map((s) => (
               <div key={s.lbl} className="text-center">
-                <CounterStat value={s.val} />
-                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">{s.lbl}</div>
+                <CountUp value={s.val} className="block font-head text-2xl sm:text-3xl font-bold text-white" />
+                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">
+                  <span className="sr-only">{s.val} </span>
+                  {s.lbl}
+                </div>
               </div>
             ))}
           </div>
@@ -177,8 +142,11 @@ export default function Hero() {
           <div className="flex h-full w-full flex-col items-center justify-center gap-8">
             {stats.map((s) => (
               <div key={s.lbl} className="text-center">
-                <CounterStat value={s.val} />
-                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">{s.lbl}</div>
+                <CountUp value={s.val} className="block font-head text-2xl sm:text-3xl font-bold text-white" />
+                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">
+                  <span className="sr-only">{s.val} </span>
+                  {s.lbl}
+                </div>
               </div>
             ))}
           </div>

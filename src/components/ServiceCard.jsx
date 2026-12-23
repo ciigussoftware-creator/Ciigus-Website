@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { servicesPage, workCategorySlugs } from '../data/content'
+import { projectsForService, servicesPage } from '../data/content'
 
 // The photo only fills the top of the card and fades to solid navy before
 // the text can start (number + spacer), so text contrast never depends on the image.
@@ -24,11 +24,10 @@ const sizes = {
   },
 }
 
-// Services without delivered projects (no workCategory/projectsLink) only get "Ask about this".
+// Services with no tagged projects (and no projectsLink) only get "Ask about this".
 function projectsLinkFor(service) {
   if (service.projectsLink) return service.projectsLink
-  if (service.workCategory) return `/work?category=${workCategorySlugs[service.workCategory]}`
-  return null
+  return projectsForService(service.id).length ? `/work?service=${service.id}` : null
 }
 
 const askLinkFor = (service) => `/contact?service=${encodeURIComponent(service.title)}`

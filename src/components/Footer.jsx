@@ -4,7 +4,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Logo from './Logo'
 import BrandIcon from './BrandIcon'
-import { contact, socialLinks, footerServiceLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
+import Icon from './Icon'
+import { contact, site, socialLinks, footerServiceLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -149,10 +150,11 @@ export default function Footer() {
               WhatsApp: {contact.whatsappDisplay}
             </ContactLink>
             <div className="flex items-start gap-2" style={{ color: MUTED, fontSize: '0.875rem' }}>
-              <span>📍</span> {contact.location}
+              <Icon name="pin" className="mt-[3px] h-4 w-4 shrink-0" />
+              {contact.location}
             </div>
             <div className="flex items-start gap-2" style={{ color: MUTED, fontSize: '0.875rem' }}>
-              <span>🕐</span>
+              <Icon name="clock" className="mt-[3px] h-4 w-4 shrink-0" />
               <div>
                 {officeHours.map((oh) => (
                   <div key={oh.day}>{oh.day}: {oh.hours}</div>
@@ -165,7 +167,7 @@ export default function Footer() {
 
       <div className="max-w-6xl mx-auto flex justify-between items-center flex-wrap gap-4 border-t border-[#1e2d45] mt-12 pt-6 max-md:flex-col max-md:text-center">
         <div style={{ color: FAINT, fontSize: '0.875rem' }}>
-          © {year} Ciigus · Modern Digital Solutions · Sri Lanka
+          © {year} {site.name}. All rights reserved.
         </div>
         <nav aria-label="Legal" className="flex items-center gap-3" style={{ fontSize: '0.875rem' }}>
           {footerLegalLinks.map((item, i) => (

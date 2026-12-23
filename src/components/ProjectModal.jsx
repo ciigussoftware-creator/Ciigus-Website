@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { whatsappUrl } from '../lib/contact'
 import WorkCover from './WorkCover'
 import StatusBadge from './StatusBadge'
+import Icon from './Icon'
 
 export default function ProjectModal({ item, onClose }) {
   const overlayRef = useRef(null)
@@ -85,7 +86,7 @@ export default function ProjectModal({ item, onClose }) {
           aria-label="Close project details"
           className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-bg/70 border border-border text-muted hover:text-text hover:border-text/40 transition-colors"
         >
-          ✕
+          <Icon name="close" className="w-4 h-4" />
         </button>
 
         <div className={item.image ? '' : 'aspect-video overflow-hidden'}>
@@ -93,7 +94,7 @@ export default function ProjectModal({ item, onClose }) {
         </div>
 
         <div className="p-6 sm:p-8">
-          <div className={`inline-block text-[0.7rem] uppercase tracking-[0.08em] text-accent2 bg-accent2/10 py-[0.2rem] px-[0.6rem] rounded-[4px] mb-3 font-medium ${item.image ? '' : 'sr-only'}`}>
+          <div className={`inline-block text-[0.7rem] uppercase tracking-[0.08em] text-accent2-d bg-accent2/10 py-[0.2rem] px-[0.6rem] rounded-[4px] mb-3 font-medium ${item.image ? '' : 'sr-only'}`}>
             {item.category}
           </div>
 
@@ -125,7 +126,8 @@ export default function ProjectModal({ item, onClose }) {
             <div className="flex flex-col sm:flex-row gap-3">
               {item.link && (
                 <a href={item.link} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1">
-                  Visit Live Site ↗
+                  Visit Live Site
+                  <Icon name="external" className="ml-1.5 inline-block h-4 w-4 align-[-3px]" />
                 </a>
               )}
               {item.cta && (

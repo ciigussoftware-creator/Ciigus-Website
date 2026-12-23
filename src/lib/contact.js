@@ -1,4 +1,12 @@
-import { contact, enquiryForm } from '../data/content'
+import {
+  contact,
+  contactServices,
+  enquiryForm,
+  industryPackages,
+  packageSystems,
+  packagesPage,
+  workItems,
+} from '../data/content'
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -13,6 +21,33 @@ export function whatsappEnquiryText({ name = '', message = '' }) {
     ? `${enquiryForm.whatsappIntro} I'm ${name.trim()}.`
     : enquiryForm.whatsappIntro
   return `${greeting}\n\n${message.trim() || enquiryForm.whatsappDefault}`
+}
+
+// Contact page links that pre-fill the form:
+//   ?service=<service title>   selects that service
+//   ?package=<industry id>     asks for a quote for that package
+//   ?systems=<id>,<id>         asks for a quote for those packageSystems
+//   ?demo=<project id>         asks for a demo (projects with a cta, e.g. logmaster)
+export const contactLink = (params) => `/contact?${new URLSearchParams(params)}`
+
+export function enquiryPrefill(searchParams) {
+  const prefill = {}
+  const service = searchParams.get('service')
+  if (contactServices.includes(service)) prefill.service = service
+
+  const pkg = industryPackages.find((p) => p.id === searchParams.get('package'))
+  if (pkg) prefill.message = packagesPage.quoteMessage(pkg.name)
+
+  const systems = (searchParams.get('systems') ?? '')
+    .split(',')
+    .map((id) => packageSystems[id]?.name)
+    .filter(Boolean)
+  if (systems.length) prefill.message = packagesPage.buildOwn.selectionMessage(systems)
+
+  const demo = workItems.find((p) => p.id === searchParams.get('demo') && p.cta)
+  if (demo) prefill.message = demo.cta.message
+
+  return prefill
 }
 
 export function validateEnquiry(values, requiredFields) {

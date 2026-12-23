@@ -1,170 +1,98 @@
-import { useRef, useEffect, useState } from 'react'
-import gsap from 'gsap'
-import { workItems } from '../data/content'
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { homeWork, isDelivered, workItems } from '../data/content'
+import FadeUp from './FadeUp'
+import Icon from './Icon'
 import ProjectModal from './ProjectModal'
 import WorkCover from './WorkCover'
 import ProjectCardFooter from './ProjectCardFooter'
 
-const projects = [...workItems.filter((p) => p.featured), ...workItems.filter((p) => !p.featured)]
+// Delivered projects with a real screenshot first, then other delivered
+// projects, then platforms still in development.
+const rank = (p) => (isDelivered(p) ? (p.image ? 0 : 1) : 2)
+const projects = [...workItems].sort((a, b) => rank(a) - rank(b))
+
+const arrowClasses =
+  'flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg text-text transition-colors duration-200 hover:border-accent2 hover:text-accent2-d disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:text-text cursor-pointer'
 
 export default function Work() {
-  const sectionRef = useRef(null)
-  const cardRef = useRef(null)
-  const directionRef = useRef('next')
-  const touchStartXRef = useRef(0)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const trackRef = useRef(null)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
   const [activeItem, setActiveItem] = useState(null)
 
   useEffect(() => {
-    if (!cardRef.current) return
-    gsap.killTweensOf(cardRef.current)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    gsap.fromTo(
-      cardRef.current,
-      { x: directionRef.current === 'next' ? '100%' : '-100%' },
-      { x: 0, duration: 0.35, ease: 'power2.out' }
-    )
-  }, [currentIndex])
+    const track = trackRef.current
+    const update = () => {
+      setAtStart(track.scrollLeft <= 4)
+      setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4)
+    }
+    update()
+    track.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      track.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
-  const goTo = (index, direction) => {
-    if (index < 0 || index >= projects.length || index === currentIndex) return
-    directionRef.current = direction
-    setCurrentIndex(index)
-  }
-
-  const handlePrev = () => goTo(currentIndex - 1, 'prev')
-  const handleNext = () => goTo(currentIndex + 1, 'next')
-  const handleNavClick = (i) => goTo(i, i > currentIndex ? 'next' : 'prev')
-
-  const handleTouchStart = (e) => {
-    touchStartXRef.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = (e) => {
-    const delta = e.changedTouches[0].clientX - touchStartXRef.current
-    if (delta < -40) handleNext()
-    else if (delta > 40) handlePrev()
-  }
-
-  const getCardStyle = (offset) => {
-    if (offset === 0) return { transform: 'translateX(0) scale(1)', zIndex: 10, opacity: 1 }
-    if (offset === 1) return { transform: 'translateX(8%) scale(0.96)', zIndex: 9, opacity: 0.7, pointerEvents: 'none' }
-    if (offset === 2) return { transform: 'translateX(14%) scale(0.92)', zIndex: 8, opacity: 0.5, pointerEvents: 'none' }
-    if (offset === -1) return { transform: 'translateX(-8%) scale(0.96)', zIndex: 9, opacity: 0.7, pointerEvents: 'none' }
-    return { transform: 'translateX(0) scale(0.9)', zIndex: 0, opacity: 0, pointerEvents: 'none' }
+  // Moves by one card, so the arrows behave the same at 1, 2 or 3 cards per view.
+  const step = (direction) => {
+    const track = trackRef.current
+    const card = track.firstElementChild
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: smooth ? 'smooth' : 'auto' })
   }
 
   return (
-    <section id="work" className="relative overflow-hidden min-h-screen" ref={sectionRef}>
-      <div className="relative min-h-screen w-full flex flex-col px-4 md:px-10 pt-24 md:pt-28 pb-10 md:pb-12">
-        {/* mobile: compact header, small fixed gap above the card */}
-        <div className="md:hidden shrink-0 max-w-xl text-left mb-3">
-          <div data-work-header className="section-label !text-[0.72rem] !mb-2">Recent Work</div>
-          <h2 data-work-header className="section-title !text-[clamp(1.5rem,5vw,2rem)] !mb-1.5">
-            Products we've built<br />and are building.
+    <section id="work" className="py-20 md:py-24">
+      <FadeUp className="mx-auto mb-10 flex max-w-7xl flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between md:px-10">
+        <div className="max-w-xl">
+          <div className="section-label">{homeWork.label}</div>
+          <h2 className="section-title">
+            {homeWork.titleLines[0]}<br />{homeWork.titleLines[1]}
           </h2>
-          <p data-work-header className="section-sub !max-w-none text-[0.78rem]">
-            From live client projects to industry-changing platforms currently in
-            development.
-          </p>
+          <p className="section-sub">{homeWork.desc}</p>
         </div>
-
-        {/* desktop: header stays above the card */}
-        <div className="hidden md:block shrink-0 max-w-xl text-left mb-3">
-          <div data-work-header className="section-label !text-[0.68rem] !mb-2">Recent Work</div>
-          <h2 data-work-header className="section-title !text-[clamp(1.6rem,2.8vw,2.4rem)] !mb-2">
-            Products we've built<br />and are building.
-          </h2>
-          <p data-work-header className="section-sub !max-w-none text-[0.78rem]">
-            From live client projects to industry-changing platforms currently in
-            development.
-          </p>
+        <div className="flex items-center gap-3">
+          <Link to="/work" className="btn-outline">
+            {homeWork.viewAll}
+          </Link>
+          <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label={homeWork.prev} className={arrowClasses}>
+            <Icon name="chevronLeft" className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label={homeWork.next} className={arrowClasses}>
+            <Icon name="chevronRight" className="h-5 w-5" />
+          </button>
         </div>
+      </FadeUp>
 
-        <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center gap-4">
-          <div className="w-full max-w-[900px] flex flex-col items-center gap-6 px-4 md:px-0">
-            <div className="flex items-center justify-center w-full mt-6">
-              <div
-                className="relative grid w-[calc(100%-2rem)] md:w-full max-w-[640px] mx-4 md:mx-0"
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
-              >
-                {projects.map((cardItem, i) => {
-                const offset = i - currentIndex
-                return (
-                  <div
-                    key={cardItem.id}
-                    ref={(el) => {
-                      if (i === currentIndex) cardRef.current = el
-                    }}
-                    inert={offset === 0 ? undefined : ''}
-                    style={getCardStyle(offset)}
-                    className={`col-start-1 row-start-1 bg-surface border border-border rounded-lg overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] flex flex-col ${
-                      offset === 0 ? '' : 'transition-[transform,opacity] duration-300'
-                    }`}
-                  >
-                    <div className="aspect-video shrink-0 overflow-hidden">
-                      <WorkCover item={cardItem} size="md" />
-                    </div>
-                    <div className="p-4 md:p-5 flex flex-col flex-1">
-                      <h3 className={`font-head font-bold text-base sm:text-lg md:text-xl mb-1.5 md:mb-2 shrink-0 ${cardItem.image ? '' : 'sr-only'}`}>
-                        {cardItem.title}
-                      </h3>
-                      <p className="text-[0.75rem] sm:text-[0.82rem] md:text-[0.92rem] text-muted leading-relaxed overflow-hidden line-clamp-4">
-                        {cardItem.desc}
-                      </p>
-                      <ProjectCardFooter
-                        item={cardItem}
-                        onView={() => setActiveItem(cardItem)}
-                        className="mt-auto pt-3 sm:pt-4"
-                      />
-                    </div>
-                  </div>
-                )
-              })}
-
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  disabled={currentIndex === 0}
-                  className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-25 z-20 text-4xl text-muted hover:text-accent2 transition-colors duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
-                  aria-label="Previous project"
-                >
-                  ‹
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={currentIndex === projects.length - 1}
-                  className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-25 z-20 text-4xl text-muted hover:text-accent2 transition-colors duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
-                  aria-label="Next project"
-                >
-                  ›
-                </button>
-              </div>
-            </div>
-
-            <div className="text-muted text-sm">
-              {String(currentIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-            </div>
-          </div>
-
-          <div className="flex md:hidden items-center justify-center gap-2 shrink-0">
-            {projects.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => handleNavClick(i)}
-                aria-label={`Go to project ${i + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === currentIndex ? 'w-6 bg-accent2' : 'w-2 bg-border'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+      <FadeUp delay={0.1} className="mx-auto max-w-7xl md:px-10">
+        <ul
+          ref={trackRef}
+          aria-label={homeWork.label}
+          className="no-scrollbar flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto px-6 pt-2 pb-8 md:scroll-px-0 md:px-0"
+        >
+          {projects.map((item) => (
+            <li
+              key={item.id}
+              className="relative flex shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
+            >
+              <article className="flex w-full flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[0_20px_40px_-24px_rgba(0,0,0,0.45)]">
+                <div className="aspect-video shrink-0 overflow-hidden">
+                  <WorkCover item={item} />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className={`font-head font-bold text-lg mb-2 ${item.image ? '' : 'sr-only'}`}>{item.title}</h3>
+                  <p className="text-[0.85rem] leading-relaxed text-muted line-clamp-4 mb-4">{item.desc}</p>
+                  <ProjectCardFooter item={item} onView={() => setActiveItem(item)} className="mt-auto pt-4" />
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </FadeUp>
 
       <ProjectModal item={activeItem} onClose={() => setActiveItem(null)} />
     </section>

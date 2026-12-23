@@ -8,6 +8,7 @@ import { whatsappUrl } from '../lib/contact'
 import ServiceCard from '../components/ServiceCard'
 import StatusBadge from '../components/StatusBadge'
 import BrandIcon from '../components/BrandIcon'
+import CountUp from '../components/CountUp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -76,23 +77,10 @@ export default function ServicesPage() {
           y: 32, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out',
           scrollTrigger: once('[data-why]'),
         })
-        const counters = gsap.utils.toArray('[data-count]')
-        counters.forEach((el) => {
-          const target = Number(el.dataset.count)
-          const counter = { value: 0 }
-          el.textContent = '0'
-          gsap.to(counter, {
-            value: target, duration: 1.4, ease: 'power2.out',
-            onUpdate: () => { el.textContent = Math.round(counter.value) },
-            scrollTrigger: once('[data-why]'),
-          })
-        })
         gsap.from('[data-final-cta]', {
           y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
           scrollTrigger: once('[data-final-cta]', 'top 85%'),
         })
-
-        return () => counters.forEach((el) => { el.textContent = el.dataset.count })
       })
     }, pageRef)
 
@@ -296,13 +284,10 @@ export default function ServicesPage() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {why.points.map((point) => (
               <div key={point.label} data-why-point className="border-t border-white/15 pt-6">
-                <p
-                  aria-hidden="true"
-                  data-count={point.value}
+                <CountUp
+                  value={point.value}
                   className="inline-block bg-linear-to-r from-green via-accent2 to-accent bg-clip-text font-head text-[clamp(3rem,7vw,4.75rem)] font-bold leading-none tracking-[-0.04em] text-transparent"
-                >
-                  {point.value}
-                </p>
+                />
                 <h3 className="mt-3 font-head text-[1rem] font-bold text-white">
                   <span className="sr-only">{point.value} </span>
                   {point.label}
