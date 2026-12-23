@@ -14,5 +14,5 @@ export function render(url) {
   )
 }
 
-export { headHtml, indexedRoutes } from './lib/seo.js'
+export { headHtml, indexedRoutes, llmsTxt, robotsTxt } from './lib/seo.js'
 export { site } from './data/content.js'

@@ -6,6 +6,9 @@
 
 export const site = {
   name: "Ciigus Software",
+  logo: "/logo-full.png",
+  // Named so the intent is explicit; every other crawler is allowed by "*" too
+  crawlers: ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"],
   url: "https://www.ciigus.com", // canonical production domain (ciigus.com redirects here)
   ogImage: "/og-image.jpg",
   ogImageAlt: "Ciigus Software — We build software that moves businesses forward.",
@@ -149,45 +152,83 @@ export const services = [
 ];
 
 // One page per service at /services/<id>. Every line here restates facts from
-// `services`, `workItems` or `industryPackages`; nothing is new information.
+// `services`, `workItems`, `industryPackages` or the Packages FAQ; nothing is
+// new information. faqName: how questions refer to it mid-sentence.
+// answer: the 2-3 sentence direct answer at the top (what it is, who it is
+// for, where we work). faqs: service-specific questions;
+// serviceFaqs() adds the projects question and the shared ones below.
 // systems: packageSystems ids whose packages the page lists.
 export const serviceDetails = {
   "erp-business-systems": {
+    faqName: "ERP and business systems",
+    answer: "Ciigus Software builds ERP and business systems that replace spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports. They are for growing businesses, and we have delivered them for construction and plywood companies. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [],
     metaTitle: "ERP & Business Systems in Sri Lanka | Ciigus Software",
     metaDescription: "ERP, inventory, payroll and HR systems with live dashboards, built by Ciigus Software in Sri Lanka. Delivered for construction and plywood businesses.",
     systems: ["erp", "inventory", "payroll", "dms"],
   },
   "ai-computer-vision": {
+    faqName: "AI and computer vision systems",
+    answer: "Ciigus Software builds AI and computer vision systems that check what people check by hand: defects on a production line, certificates in a stack, products on a conveyor. They are for manufacturers and other businesses with manual inspection, and we have built them for plywood, healthcare, tea and production-line work. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Does the AI recognise my own products?", a: "Yes. Each model is trained on your own images, so it recognises your products, not a demo set." },
+    ],
     metaTitle: "AI & Computer Vision Solutions | Ciigus Software",
     metaDescription: "Computer vision for quality inspection, defect detection, document verification and image identification, trained on your own images. By Ciigus Software.",
     systems: [],
   },
   "websites-ecommerce": {
+    faqName: "websites and online stores",
+    answer: "Ciigus Software builds business websites and online stores with product catalogues, carts, payments and order management you can run yourself. They are for businesses that want to sell or get enquiries online, and we have built stores for a greenhouse business and a printer supplies shop. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Can I run the online store myself?", a: "Yes. The stores we build come with product catalogues, carts, payments and order management you can run yourself." },
+    ],
     metaTitle: "Websites & E-commerce Development | Ciigus Software",
     metaDescription: "Business websites and online stores with product catalogues, carts, payments and order management you can run yourself. Built by Ciigus Software.",
     systems: ["website", "ecommerce"],
   },
   "restaurant-hospitality": {
+    faqName: "restaurant systems",
+    answer: "Ciigus Software builds restaurant websites, QR digital menus you can update anytime, and online ordering systems. They are for restaurants and hospitality businesses that want to cut printing costs and keep prices current, like the restaurant in Ella whose website and QR menu we delivered. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Can I change the QR menu myself?", a: "Yes. A QR digital menu can be updated anytime, so prices stay current without reprinting." },
+    ],
     metaTitle: "Restaurant Websites & QR Digital Menus | Ciigus Software",
     metaDescription: "Restaurant websites, QR digital menus you can update anytime, and online ordering systems from Ciigus Software, Sri Lanka.",
     systems: ["pos"],
   },
   "seo-search-visibility": {
+    faqName: "SEO",
+    answer: "Ciigus Software provides SEO: technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make. It is for businesses whose customers look for them on Google, and we have done it for a plywood company website. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [],
     metaTitle: "SEO Services in Sri Lanka | Ciigus Software",
     metaDescription: "Technical SEO audits, on-page SEO and site structure that lift your Google rankings for the searches your customers make. By Ciigus Software, Sri Lanka.",
     systems: ["website", "ecommerce"],
   },
   "mobile-desktop-apps": {
+    faqName: "mobile and desktop apps",
+    answer: "Ciigus Software builds Android and iOS apps for your customers and staff, and Windows or macOS software for teams that work on their own machines. It is for businesses that need software their customers or staff use on a phone or a computer. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Which platforms do you build for?", a: "Android and iOS for mobile apps, and Windows and macOS for desktop software." },
+    ],
     metaTitle: "Mobile & Desktop App Development | Ciigus Software",
     metaDescription: "Android and iOS apps for customers and staff, and Windows or macOS software for teams. Designed and built by Ciigus Software in Sri Lanka.",
     systems: [],
   },
   "branding-content-marketing": {
+    faqName: "branding and marketing",
+    answer: "Ciigus Software creates brand identities, graphic design, social media campaigns and AI-produced promo videos, so your launch looks as strong as the product behind it. It is for businesses launching or refreshing a product, and we did the branding for a restaurant in Ella. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [],
     metaTitle: "Branding, Content & Marketing | Ciigus Software",
     metaDescription: "Brand identities, graphic design, social media campaigns and AI-produced promo videos from Ciigus Software, Sri Lanka.",
     systems: [],
   },
   "timber-plywood": {
+    faqName: "timber and plywood software",
+    answer: "Ciigus Software builds software for every stage of a timber and plywood business: LogMaster for the log yard, inventory for the factory, AI defect detection on the line, and a website that brings in enquiries. It is for timber and plywood companies in Sri Lanka, where we are based.",
+    faqs: [
+      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
+    ],
     metaTitle: "Software for Timber & Plywood Businesses | Ciigus Software",
     metaDescription: "Software for timber and plywood businesses: LogMaster for the log yard, inventory, AI defect detection, and websites with SEO. By Ciigus Software.",
     systems: ["logmaster"],
@@ -198,12 +239,13 @@ export const serviceDetailPage = {
   breadcrumbLabel: "Breadcrumb",
   home: "Home",
   services: "Services",
-  includesTitle: "What it includes",
-  projectsTitle: "Projects behind this service",
+  includesTitle: (title) => `What does ${title} include?`,
+  projectsTitle: "Which projects show this work?",
   allProjects: "See these projects on our Work page",
-  packagesTitle: "Packages with these systems",
+  packagesTitle: "Which packages include these systems?",
   packageLink: "See the package",
-  otherTitle: "Other services",
+  faqTitle: "Frequently asked questions",
+  otherTitle: "What else does Ciigus build?",
   askLabel: "Ask about this",
   whatsappLabel: "Chat on WhatsApp",
   whatsappMessage: (title) => `Hi Ciigus Software, I'd like to talk about ${title}.`,
@@ -425,8 +467,14 @@ export const platforms = [
     projectId: "logmaster",
     systemId: "logmaster",
     name: "LogMaster",
+    faqName: "LogMaster",
     metaTitle: "LogMaster: Timber Industry Platform | Ciigus Software",
     metaDescription: "LogMaster is a platform in development for Sri Lankan timber and plywood businesses: log measurement, log tracking, supplier management and billing.",
+    answer: "LogMaster is a platform Ciigus Software is building for Sri Lankan timber and plywood businesses. It replaces pen-and-paper with digital workflows for log measurement, log tracking, supplier management and billing. It is in development, and you can ask us for a demo.",
+    faqs: [
+      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
+      { q: "Who is LogMaster for?", a: "Timber and plywood businesses in Sri Lanka that track logs, suppliers and billing on paper today." },
+    ],
     features: ["Log measurement records", "Log tracking", "Supplier management", "Billing"],
     enquiryLabel: "Request a demo",
     enquiryMessage: "Hi, I'm interested in a LogMaster demo.",
@@ -436,8 +484,14 @@ export const platforms = [
     projectId: "payroll",
     systemId: "payroll",
     name: "Payroll System",
+    faqName: "the Payroll System",
     metaTitle: "Payroll System for Sri Lankan Businesses | Ciigus Software",
     metaDescription: "A payroll system in development for Sri Lankan businesses that runs monthly salaries and works out EPF/ETF and APIT. By Ciigus Software.",
+    answer: "The Payroll System is a platform Ciigus Software is building for Sri Lankan businesses. It runs monthly salaries and works out EPF/ETF and APIT for you. It is in development; ask us where it is up to.",
+    faqs: [
+      { q: "Is the Payroll System available now?", a: "The Payroll System is in development. Ask us where it is up to." },
+      { q: "Does it work out EPF/ETF and APIT?", a: "Yes. It is built to automate salary, EPF/ETF and APIT calculations for Sri Lankan businesses." },
+    ],
     features: ["Monthly salary runs", "EPF/ETF calculations", "APIT calculations"],
     enquiryLabel: "Ask about Payroll",
     enquiryMessage: "Hi Ciigus Software, I'd like to know more about the Payroll System.",
@@ -446,8 +500,10 @@ export const platforms = [
 
 export const platformPage = {
   work: "Work",
-  featuresTitle: "What it does",
-  packagesTitle: "Packages that include it",
+  featuresTitle: (name) => `What does ${name} do?`,
+  packagesTitle: (name) => `Where can I get ${name}?`,
+  servicesTitle: "Which services is it part of?",
+  modalLink: (name) => `About ${name}`,
   statusNote: "This platform is still in development. Ask us where it is up to.",
   whatsappLabel: "Chat on WhatsApp",
 };
@@ -866,6 +922,65 @@ export const packagesPage = {
   },
 };
 
+// Questions every service and platform page answers. Each answer restates the
+// Packages FAQ, the "How we work" steps or the footer description.
+export const sharedFaqs = {
+  price: (name) => ({
+    q: `How is pricing worked out for ${name}?`,
+    a: "Every business is different, so we quote after a free consultation. Message us on WhatsApp or send an enquiry through the contact page.",
+  }),
+  process: {
+    q: "How does a project with Ciigus work?",
+    a: "We learn how your business runs today and agree a clear scope, timeline and quote. Then we design screens you can click through and approve, build in short sprints with regular demos, test every feature before launch, and stay on for fixes and improvements.",
+  },
+  support: {
+    q: "Do you provide training and support?",
+    a: "Yes. We train your staff during setup and stay available for support after you go live.",
+  },
+  location: {
+    q: "Where is Ciigus Software based?",
+    a: "We are based in Colombo, Sri Lanka, and build software for clients in Sri Lanka and worldwide.",
+  },
+};
+
+const listTitles = (items) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+// The FAQs shown on a service page (and in its FAQPage structured data)
+export function serviceFaqs(service) {
+  const { faqName, faqs } = serviceDetails[service.id];
+  const projects = projectsForService(service.id);
+  const delivered = projects.filter(isDelivered).map((p) => p.title);
+  const building = projects.filter((p) => !isDelivered(p)).map((p) => p.title);
+  const built = [];
+  if (delivered.length) built.push(`Delivered: ${listTitles(delivered)}.`);
+  if (building.length) built.push(`In development: ${listTitles(building)}.`);
+  return [
+    ...faqs,
+    ...(delivered.length ? [{ q: `Has Ciigus delivered ${faqName} before?`, a: `Yes. ${built.join(" ")}` }] : []),
+    sharedFaqs.price(faqName),
+    sharedFaqs.process,
+    sharedFaqs.support,
+    sharedFaqs.location,
+  ];
+}
+
+// The FAQs shown on a platform page
+export function platformFaqs(platform) {
+  const packages = industryPackages.filter((pkg) => pkg.systems.some((sys) => sys.id === platform.systemId));
+  return [
+    ...platform.faqs,
+    ...(packages.length
+      ? [{
+          q: `Which packages include ${platform.faqName}?`,
+          a: `The ${listTitles(packages.map((pkg) => `${pkg.name} package`))}. Every package can be customised, and you can also buy a single system.`,
+        }]
+      : []),
+    sharedFaqs.price(platform.faqName),
+    sharedFaqs.location,
+  ];
+}
+
 export const contact = {
   email: "ciigussoftware@gmail.com",
   whatsapp: "94782612328", // wa.me format: country code + number, no "+", spaces or leading 0
@@ -1098,8 +1213,10 @@ export const notFound = {
   secondaryCta: { label: "Contact Us", to: "/contact" },
 };
 
+// days/opens/closes feed the LocalBusiness opening hours; keep them in step
+// with the text. A day with no opens/closes is closed.
 export const officeHours = [
-  { day: "Monday – Friday", hours: "9:00 AM – 6:00 PM (Sri Lanka Time)" },
-  { day: "Saturday", hours: "10:00 AM – 2:00 PM" },
-  { day: "Sunday", hours: "Closed" },
+  { day: "Monday – Friday", hours: "9:00 AM – 6:00 PM (Sri Lanka Time)", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+  { day: "Saturday", hours: "10:00 AM – 2:00 PM", days: ["Saturday"], opens: "10:00", closes: "14:00" },
+  { day: "Sunday", hours: "Closed", days: ["Sunday"] },
 ];

@@ -5,6 +5,7 @@ import {
   projectsForService,
   serviceDetailPage as copy,
   serviceDetails,
+  serviceFaqs,
   services,
   servicesPage,
 } from '../data/content'
@@ -13,6 +14,7 @@ import BrandIcon from '../components/BrandIcon'
 import CtaBand from '../components/CtaBand'
 import DetailHero from '../components/DetailHero'
 import FadeUp from '../components/FadeUp'
+import FaqList from '../components/FaqList'
 import Icon from '../components/Icon'
 import PackageIcon from '../components/PackageIcon'
 import ProjectCardFooter from '../components/ProjectCardFooter'
@@ -44,7 +46,8 @@ export default function ServiceDetailPage() {
         title={service.title}
         image={service.image}
       >
-        <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-[#c8d1e0]">{service.desc}</p>
+        {/* The direct answer: what it is, who it is for, where we work */}
+        <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-[#c8d1e0]">{details.answer}</p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Link to={askLinkFor(service)} className="btn-primary">
             {copy.askLabel}
@@ -64,7 +67,7 @@ export default function ServiceDetailPage() {
       <section className="px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-10 max-w-2xl">
-            <h2 className="section-title">{copy.includesTitle}</h2>
+            <h2 className="section-title">{copy.includesTitle(service.title)}</h2>
           </FadeUp>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.features.map((feature) => (
@@ -141,7 +144,9 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      <section className="section-alt px-6 py-16 md:px-10">
+      <FaqList title={copy.faqTitle} items={serviceFaqs(service)} />
+
+      <section className="px-6 py-16 md:px-10">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-6 font-head text-xl font-bold">{copy.otherTitle}</h2>
           <ul className="flex flex-wrap gap-3">
@@ -149,7 +154,7 @@ export default function ServiceDetailPage() {
               <li key={s.id}>
                 <Link
                   to={`/services/${s.id}`}
-                  className="inline-block rounded-full border border-border bg-bg py-2 px-4 text-[0.88rem] text-muted transition-colors duration-200 hover:border-accent2 hover:text-text"
+                  className="inline-block rounded-full border border-border bg-surface py-2 px-4 text-[0.88rem] text-muted transition-colors duration-200 hover:border-accent2 hover:text-text"
                 >
                   {s.title}
                 </Link>

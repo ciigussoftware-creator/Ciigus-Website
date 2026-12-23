@@ -38,6 +38,8 @@ npm run preview        # serves dist/, but not like Vercel: unknown URLs get ind
 `npm run build` runs the client build, a server build of `src/entry-server.jsx`, then `scripts/prerender.mjs`, which renders every `pageMeta` route to `dist/<route>.html` with its full text and meta tags, plus `404.html`, `sitemap.xml` and `robots.txt`. `src/main.jsx` hydrates that HTML. `vercel.json` `cleanUrls` serves the files and Vercel returns `404.html` with a 404 status for anything else, so don't add a catch-all rewrite.
 - Components must render the same HTML on the server and in the browser. Don't read `window`, `navigator`, `matchMedia`, the date or the URL query during render; read them in an effect. For the query string use `useHydrated()` (see `WorkPage`, `PackagesPage`); for form pre-fill pass `prefill` to `useEnquiryForm`.
 - Text must be in the HTML: never hide content until JavaScript runs.
+- `seo.js` also builds each page's JSON-LD (`structuredData`: Organization, LocalBusiness, Service, BreadcrumbList, FAQPage), `robots.txt` and `/llms.txt`, all from `content.js`. Structured data must only describe what the page shows: FAQ answers come from the same `serviceFaqs`/`platformFaqs` lists the page renders. The LocalBusiness address is only "Colombo, LK"; don't add a street address, coordinates, ratings or reviews.
+- `drafts/blog/` holds unpublished Markdown drafts. Nothing there is routed or built.
 
 ## Structure
 - `src/pages/` one file per route; `src/components/` sections and shared UI (one default-exported function per file)

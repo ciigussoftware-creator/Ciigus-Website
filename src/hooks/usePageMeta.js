@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { metaFor, metaTags } from '../lib/seo'
+import { jsonLdText, metaFor, metaTags, structuredData } from '../lib/seo'
 
 export default function usePageMeta(path) {
   useEffect(() => {
@@ -16,6 +16,21 @@ export default function usePageMeta(path) {
         document.head.appendChild(el)
       }
       el.setAttribute(attr, content)
+    }
+
+    // Structured data for the page now shown (a data block, never executed)
+    const data = structuredData(path)
+    let ld = document.head.querySelector('script[type="application/ld+json"][data-seo]')
+    if (!data) {
+      ld?.remove()
+    } else {
+      if (!ld) {
+        ld = document.createElement('script')
+        ld.type = 'application/ld+json'
+        ld.setAttribute('data-seo', '')
+        document.head.appendChild(ld)
+      }
+      ld.textContent = jsonLdText(data)
     }
   }, [path])
 }

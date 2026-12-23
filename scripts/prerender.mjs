@@ -1,6 +1,6 @@
 // Runs after the client build and the server build (see "build" in package.json).
 // Renders every route in pageMeta, plus the 404 page, into its own HTML file
-// with the full page text and that page's meta tags, so search engines, AI
+// with the full page text, its meta tags and structured data, so search engines, AI
 // crawlers and link previews get complete HTML without running JavaScript.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url'
 const root = process.cwd()
 const dist = path.join(root, 'dist')
 const serverDir = path.join(root, 'dist-server')
-const { render, headHtml, indexedRoutes, site } = await import(
+const { render, headHtml, indexedRoutes, llmsTxt, robotsTxt, site } = await import(
   pathToFileURL(path.join(serverDir, 'entry-server.js')).href
 )
 
@@ -45,7 +45,8 @@ fs.writeFileSync(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 )
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`)
+fs.writeFileSync(path.join(dist, 'robots.txt'), robotsTxt())
+fs.writeFileSync(path.join(dist, 'llms.txt'), llmsTxt())
 
 fs.rmSync(serverDir, { recursive: true, force: true })
-console.log(`Pre-rendered ${indexedRoutes.length} routes and 404.html`)
+console.log(`Pre-rendered ${indexedRoutes.length} routes and 404.html; wrote sitemap.xml, robots.txt, llms.txt`)

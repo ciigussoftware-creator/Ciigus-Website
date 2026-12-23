@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { Link } from 'react-router-dom'
-import { platforms } from '../data/content'
+import { platformPage, platforms } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 import WorkCover from './WorkCover'
 import StatusBadge from './StatusBadge'
@@ -145,7 +145,7 @@ export default function ProjectModal({ item, onClose }) {
               )}
               {platform && (
                 <Link to={`/platforms/${platform.id}`} onClick={onClose} className={`${item.link || item.cta ? 'btn-outline' : 'btn-primary'} flex-1 text-center`}>
-                  About {platform.name}
+                  {platformPage.modalLink(platform.name)}
                 </Link>
               )}
             </div>

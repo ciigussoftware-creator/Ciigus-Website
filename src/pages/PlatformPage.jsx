@@ -2,6 +2,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import {
   industryPackages,
   packageSystems,
+  platformFaqs,
   platformPage as copy,
   platforms,
   services,
@@ -14,6 +15,7 @@ import BrandIcon from '../components/BrandIcon'
 import CtaBand from '../components/CtaBand'
 import DetailHero from '../components/DetailHero'
 import FadeUp from '../components/FadeUp'
+import FaqList from '../components/FaqList'
 import Icon from '../components/Icon'
 import PackageIcon from '../components/PackageIcon'
 import StatusBadge from '../components/StatusBadge'
@@ -39,7 +41,8 @@ export default function PlatformPage() {
         <div className="mt-6">
           <StatusBadge status={project.status} />
         </div>
-        <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-[#c8d1e0]">{project.desc}</p>
+        {/* The direct answer: what it is, who it is for, where it stands */}
+        <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-[#c8d1e0]">{platform.answer}</p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Link to={enquiryLink} className="btn-primary">
             {platform.enquiryLabel}
@@ -59,7 +62,7 @@ export default function PlatformPage() {
       <section className="px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-10 max-w-2xl">
-            <h2 className="section-title">{copy.featuresTitle}</h2>
+            <h2 className="section-title">{copy.featuresTitle(platform.faqName)}</h2>
           </FadeUp>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {platform.features.map((feature) => (
@@ -84,7 +87,7 @@ export default function PlatformPage() {
         <section className="section-alt px-6 py-20 md:px-10 md:py-24">
           <div className="mx-auto max-w-7xl">
             <FadeUp className="mb-10 max-w-2xl">
-              <h2 className="section-title">{copy.packagesTitle}</h2>
+              <h2 className="section-title">{copy.packagesTitle(platform.faqName)}</h2>
             </FadeUp>
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {packages.map(({ pkg, entry }) => (
@@ -110,7 +113,7 @@ export default function PlatformPage() {
       {relatedServices.length > 0 && (
         <section className="px-6 py-16 md:px-10">
           <div className="mx-auto max-w-7xl">
-            <h2 className="mb-6 font-head text-xl font-bold">{serviceDetailPage.services}</h2>
+            <h2 className="mb-6 font-head text-xl font-bold">{copy.servicesTitle}</h2>
             <ul className="flex flex-wrap gap-3">
               {relatedServices.map((s) => (
                 <li key={s.id}>
@@ -126,6 +129,8 @@ export default function PlatformPage() {
           </div>
         </section>
       )}
+
+      <FaqList title={serviceDetailPage.faqTitle} items={platformFaqs(platform)} />
 
       <CtaBand
         title={serviceDetailPage.ctaTitle}
