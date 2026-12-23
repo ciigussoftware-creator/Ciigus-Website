@@ -296,7 +296,7 @@ export const workStatuses = {
 // thumb: the same screenshot 800px wide, used on cards (optional).
 // services: ids from `services` this project is proof for (drives /work?service=).
 // industry: used for the "industries served" count (delivered projects only).
-// The home page carousel lists delivered projects with a screenshot first.
+// featured: shown first in the home page Recent Work carousel.
 // No client names.
 export const workItems = [
   {
@@ -311,6 +311,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/construction-erp-01-dashboard.webp",
     thumb: "/assets/work/construction-erp-01-dashboard-800w.webp",
+    featured: false,
   },
   {
     id: "plywood-inventory",
@@ -323,6 +324,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
+    featured: false,
   },
   {
     id: "logmaster",
@@ -335,6 +337,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
+    featured: true,
     cta: { label: "Request a demo", message: "Hi, I'm interested in a LogMaster demo." },
   },
   {
@@ -347,6 +350,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
+    featured: false,
   },
   {
     id: "greenhouse-ecommerce",
@@ -360,6 +364,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/greenhouse-store-01-home.webp",
     thumb: "/assets/work/greenhouse-store-01-home-800w.webp",
+    featured: false,
   },
   {
     id: "printer-supplies-ecommerce",
@@ -373,6 +378,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/printer-store-01-home.webp",
     thumb: "/assets/work/printer-store-01-home-800w.webp",
+    featured: false,
   },
   {
     id: "plywood-website-seo",
@@ -386,6 +392,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/plywood-website-01-home.webp",
     thumb: "/assets/work/plywood-website-01-home-800w.webp",
+    featured: false,
   },
   {
     id: "restaurant-ella",
@@ -399,6 +406,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/restaurant-ella-01-website.webp",
     thumb: "/assets/work/restaurant-ella-01-website-800w.webp",
+    featured: false,
   },
   {
     id: "ai-vaccine-verification",
@@ -412,6 +420,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/vaccine-verification-01-result.webp",
     thumb: "/assets/work/vaccine-verification-01-result-800w.webp",
+    featured: true,
   },
   {
     id: "plywood-defect-detection",
@@ -424,6 +433,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
+    featured: true,
   },
   {
     id: "cream-bottle-side-identification",
@@ -437,6 +447,7 @@ export const workItems = [
     link: "",
     image: "/assets/work/cream-bottle-01-detection.webp",
     thumb: "/assets/work/cream-bottle-01-detection-800w.webp",
+    featured: false,
   },
   {
     id: "tea-clone-identification",
@@ -449,6 +460,7 @@ export const workItems = [
     tech: [],
     link: "",
     image: "",
+    featured: true,
   },
 ];
 
@@ -521,15 +533,6 @@ export const stats = [
   { val: String(workStats.inDevelopment), lbl: "In Development" },
   { val: String(workStats.industries), lbl: "Industries Served" },
 ];
-
-export const homeWork = {
-  label: "Recent Work",
-  titleLines: ["Products we've built", "and are building."],
-  desc: "Delivered client projects, and our own platforms for the timber and payroll sectors in development.",
-  prev: "Previous projects",
-  next: "Next projects",
-  viewAll: "View all work",
-};
 
 export const workCategorySlugs = {
   "Business Systems": "business-systems",
