@@ -1,14 +1,16 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Logo from './Logo'
 import BrandIcon from './BrandIcon'
-import { contact, socialLinks, footerServiceLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
+import Icon from './Icon'
+import { contact, site, socialLinks, footerServiceLinks, footerPlatformLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const BUILD_YEAR = new Date().getFullYear()
 const MUTED = '#a8b3cc'
 const WHITE = '#ffffff'
 const FAINT = '#718099'
@@ -70,7 +72,10 @@ function SocialButton({ platform, href, label, brand }) {
 }
 
 export default function Footer() {
-  const year = new Date().getFullYear()
+  // Rendered with the build year; corrected after hydration, so a page built
+  // in December still shows the right year in January without a mismatch.
+  const [year, setYear] = useState(BUILD_YEAR)
+  useEffect(() => setYear(new Date().getFullYear()), [])
   const footerRef = useRef(null)
   const columnsRef = useRef([])
 
@@ -126,6 +131,14 @@ export default function Footer() {
               </FooterLink>
             ))}
           </div>
+          <div style={{ color: WHITE, fontWeight: 600, marginTop: '1.5rem', marginBottom: '0.5rem' }}>Platforms</div>
+          <div className="flex flex-col">
+            {footerPlatformLinks.map((item) => (
+              <FooterLink key={item.label} to={item.to}>
+                {item.label}
+              </FooterLink>
+            ))}
+          </div>
         </div>
 
         <div ref={(el) => (columnsRef.current[2] = el)}>
@@ -149,10 +162,11 @@ export default function Footer() {
               WhatsApp: {contact.whatsappDisplay}
             </ContactLink>
             <div className="flex items-start gap-2" style={{ color: MUTED, fontSize: '0.875rem' }}>
-              <span>📍</span> {contact.location}
+              <Icon name="pin" className="mt-[3px] h-4 w-4 shrink-0" />
+              {contact.location}
             </div>
             <div className="flex items-start gap-2" style={{ color: MUTED, fontSize: '0.875rem' }}>
-              <span>🕐</span>
+              <Icon name="clock" className="mt-[3px] h-4 w-4 shrink-0" />
               <div>
                 {officeHours.map((oh) => (
                   <div key={oh.day}>{oh.day}: {oh.hours}</div>
@@ -165,7 +179,7 @@ export default function Footer() {
 
       <div className="max-w-6xl mx-auto flex justify-between items-center flex-wrap gap-4 border-t border-[#1e2d45] mt-12 pt-6 max-md:flex-col max-md:text-center">
         <div style={{ color: FAINT, fontSize: '0.875rem' }}>
-          © {year} Ciigus · Modern Digital Solutions · Sri Lanka
+          © {year} {site.name}. All rights reserved.
         </div>
         <nav aria-label="Legal" className="flex items-center gap-3" style={{ fontSize: '0.875rem' }}>
           {footerLegalLinks.map((item, i) => (

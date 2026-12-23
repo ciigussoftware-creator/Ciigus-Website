@@ -104,7 +104,7 @@ export default function Work() {
                     }`}
                   >
                     <div className="aspect-video shrink-0 overflow-hidden">
-                      <WorkCover item={cardItem} size="md" />
+                      <WorkCover item={cardItem} size="md" sizes="(min-width: 768px) 640px, calc(100vw - 4rem)" />
                     </div>
                     <div className="p-4 md:p-5 flex flex-col flex-1">
                       <h3 className={`font-head font-bold text-base sm:text-lg md:text-xl mb-1.5 md:mb-2 shrink-0 ${cardItem.image ? '' : 'sr-only'}`}>

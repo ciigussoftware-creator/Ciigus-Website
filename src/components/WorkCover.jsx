@@ -15,12 +15,19 @@ const titleSizes = {
 // screenshot with no other changes. Screenshots are never cropped: they use
 // object-contain over a blurred copy of themselves (same file, one download).
 // `natural` lets the image keep its own aspect ratio (used in the popup).
-export default function WorkCover({ item, size = 'sm', natural = false }) {
+// `sizes` overrides the displayed width used to pick the 800px or full image.
+export default function WorkCover({ item, size = 'sm', natural = false, sizes }) {
   if (item.image) {
+    // Both images get the same srcSet and sizes, so the browser downloads one file
+    const source = {
+      src: item.thumb ?? item.image,
+      srcSet: item.thumb ? `${item.thumb} 800w, ${item.image} 1600w` : undefined,
+      sizes: sizes ?? (natural ? '(min-width: 704px) 672px, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 85vw'),
+    }
     return (
       <div className={`relative isolate overflow-hidden bg-[#0a0f1e] ${natural ? '' : 'h-full w-full'}`}>
         <img
-          src={item.image}
+          {...source}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -28,7 +35,7 @@ export default function WorkCover({ item, size = 'sm', natural = false }) {
           className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
         />
         <img
-          src={item.image}
+          {...source}
           alt={`Screenshot of ${item.title}`}
           loading="lazy"
           decoding="async"

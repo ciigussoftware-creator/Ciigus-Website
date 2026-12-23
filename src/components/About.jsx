@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { roles, values } from "../data/content";
+import { homeAbout, roles, values } from "../data/content";
 import FadeUp from "./FadeUp";
 import ValueCard from "./ValueCard";
 
@@ -46,17 +46,13 @@ export default function About() {
   return (
     <section className="section-alt py-24 px-10 md:py-16 md:px-5" id="about">
       <FadeUp>
-        <div className="section-label">About Ciigus</div>
+        <div className="section-label">{homeAbout.label}</div>
         <h2 className="section-title">
-          A versatile team.
+          {homeAbout.titleLines[0]}
           <br />
-          Ready for anything.
+          {homeAbout.titleLines[1]}
         </h2>
-        <p className="section-sub">
-          Ciigus brings together developers, QA engineers, business analysts,
-          and project managers - who take on challenges head-on and deliver
-          exactly what our clients expect, every time.
-        </p>
+        <p className="section-sub">{homeAbout.desc}</p>
       </FadeUp>
 
       <FadeUp delay={0.15} className="flex flex-wrap gap-[0.6rem] mt-8 mb-12">

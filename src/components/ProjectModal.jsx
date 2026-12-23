@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { Link } from 'react-router-dom'
+import { platformPage, platforms } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 import WorkCover from './WorkCover'
 import StatusBadge from './StatusBadge'
+import Icon from './Icon'
 
 export default function ProjectModal({ item, onClose }) {
   const overlayRef = useRef(null)
@@ -11,6 +14,7 @@ export default function ProjectModal({ item, onClose }) {
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
   const isOpen = Boolean(item)
+  const platform = item && platforms.find((p) => p.projectId === item.id)
 
   // Callers pass an inline onClose, so read it from a ref; otherwise this would
   // re-run on every parent render and lose the element that opened the modal.
@@ -19,6 +23,12 @@ export default function ProjectModal({ item, onClose }) {
     const opener = document.activeElement
     const panel = panelRef.current
     panel.focus({ preventScroll: true })
+
+    // Lock the page behind the popup; pad for the scrollbar so nothing shifts
+    const { overflow, paddingRight } = document.body.style
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth
+    document.body.style.overflow = 'hidden'
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -42,6 +52,8 @@ export default function ProjectModal({ item, onClose }) {
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = overflow
+      document.body.style.paddingRight = paddingRight
       opener?.focus?.()
     }
   }, [isOpen])
@@ -81,11 +93,12 @@ export default function ProjectModal({ item, onClose }) {
         className="outline-none relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-border rounded-lg shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
       >
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close project details"
           className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-bg/70 border border-border text-muted hover:text-text hover:border-text/40 transition-colors"
         >
-          ✕
+          <Icon name="close" className="w-4 h-4" />
         </button>
 
         <div className={item.image ? '' : 'aspect-video overflow-hidden'}>
@@ -93,7 +106,7 @@ export default function ProjectModal({ item, onClose }) {
         </div>
 
         <div className="p-6 sm:p-8">
-          <div className={`inline-block text-[0.7rem] uppercase tracking-[0.08em] text-accent2 bg-accent2/10 py-[0.2rem] px-[0.6rem] rounded-[4px] mb-3 font-medium ${item.image ? '' : 'sr-only'}`}>
+          <div className={`inline-block text-[0.7rem] uppercase tracking-[0.08em] text-accent2-d bg-accent2/10 py-[0.2rem] px-[0.6rem] rounded-[4px] mb-3 font-medium ${item.image ? '' : 'sr-only'}`}>
             {item.category}
           </div>
 
@@ -121,11 +134,12 @@ export default function ProjectModal({ item, onClose }) {
             </div>
           )}
 
-          {(item.link || item.cta) && (
+          {(item.link || item.cta || platform) && (
             <div className="flex flex-col sm:flex-row gap-3">
               {item.link && (
                 <a href={item.link} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1">
-                  Visit Live Site ↗
+                  Visit Live Site
+                  <Icon name="external" className="ml-1.5 inline-block h-4 w-4 align-[-3px]" />
                 </a>
               )}
               {item.cta && (
@@ -137,6 +151,11 @@ export default function ProjectModal({ item, onClose }) {
                 >
                   {item.cta.label}
                 </a>
+              )}
+              {platform && (
+                <Link to={`/platforms/${platform.id}`} onClick={onClose} className={`${item.link || item.cta ? 'btn-outline' : 'btn-primary'} flex-1 text-center`}>
+                  {platformPage.modalLink(platform.name)}
+                </Link>
               )}
             </div>
           )}

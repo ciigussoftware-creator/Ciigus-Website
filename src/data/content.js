@@ -6,6 +6,9 @@
 
 export const site = {
   name: "Ciigus Software",
+  logo: "/logo-full.png",
+  // Named so the intent is explicit; every other crawler is allowed by "*" too
+  crawlers: ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"],
   url: "https://www.ciigus.com", // canonical production domain (ciigus.com redirects here)
   ogImage: "/og-image.jpg",
   ogImageAlt: "Ciigus Software — We build software that moves businesses forward.",
@@ -15,7 +18,7 @@ export const site = {
 // prerendered HTML files that link-preview crawlers read.
 export const pageMeta = {
   "/": {
-    title: "Ciigus Software | Web & Mobile App Development in Sri Lanka",
+    title: "Ciigus Software | ERP, AI & Web Development in Sri Lanka",
     description: "Ciigus Software builds ERP & business systems, AI & computer vision, and websites & e-commerce for growing businesses in Sri Lanka and worldwide.",
   },
   "/services": {
@@ -36,7 +39,7 @@ export const pageMeta = {
   },
   "/contact": {
     title: "Contact Us | Ciigus Software",
-    description: "Tell us about your project. Email ciigussoftware@gmail.com or WhatsApp 078 261 2328. We typically respond within 24 hours.",
+    description: "Tell us about your project. Email ciigussoftware@gmail.com or WhatsApp +94 78 261 2328. We typically respond within 24 hours.",
   },
   "/privacy": {
     title: "Privacy Policy | Ciigus Software",
@@ -53,43 +56,30 @@ export const notFoundMeta = {
   description: "The page you're looking for doesn't exist or has moved.",
 };
 
+// The home page logo strip: the key tools behind our services, not every tool we use.
 export const techStack = [
-  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Node.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'TypeScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-  { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-  { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'Docker', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-  { name: 'Tailwind CSS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-  { name: 'Flutter', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-  { name: 'Firebase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' },
-  { name: 'Spring Boot', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-  { name: 'MySQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-  { name: 'Java', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-  { name: 'MongoDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-  { name: 'Figma', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
-  { name: 'GitHub', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', invert: true },
+  { name: 'React', logo: '/assets/tech/react.svg' },
+  { name: 'Node.js', logo: '/assets/tech/nodejs.svg' },
+  { name: 'Python', logo: '/assets/tech/python.svg' },
+  { name: 'Spring Boot', logo: '/assets/tech/spring.svg' },
+  { name: 'Flutter', logo: '/assets/tech/flutter.svg' },
+  { name: 'PostgreSQL', logo: '/assets/tech/postgresql.svg' },
+  { name: 'Docker', logo: '/assets/tech/docker.svg' },
   { name: 'AWS', logo: '/assets/tech/aws.svg' },
-  { name: 'Vercel', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg', invert: true },
-  { name: 'ClickUp', logo: '/assets/tech/clickup.svg' },
-  { name: 'TensorFlow', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
-  { name: 'PyTorch', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg' },
-  { name: 'scikit-learn', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg' },
-  { name: 'Pandas', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg' },
-  { name: 'NumPy', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg' },
-  { name: 'OpenCV', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg' },
+  { name: 'TensorFlow', logo: '/assets/tech/tensorflow.svg' },
+  { name: 'OpenCV', logo: '/assets/tech/opencv.svg' },
 ];
 
 export const heroDesc =
-  "From ERP & business systems to AI & computer vision and websites & e-commerce, Ciigus builds software for businesses ready to grow.";
+  "Custom ERP, AI inspection and e-commerce for growing businesses in Sri Lanka and worldwide. Designed, built and supported by one team.";
 
 export const footerAbout =
   "A Sri Lanka-based software company building ERP & business systems, AI & computer vision, and websites & e-commerce for clients worldwide.";
 
 // The single source for service names: the footer, contact form, Packages
 // page and both services sections all read from this list.
-// workCategory links "See projects" to /work?category=…; projectsLink overrides it.
+// "See projects" links to /work?service=<id>, which lists the workItems tagged
+// with this id in their `services`; projectsLink overrides it.
 export const services = [
   {
     id: "erp-business-systems",
@@ -97,7 +87,6 @@ export const services = [
     desc: "Replace spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports to run on. We've delivered ERP and inventory systems for construction and plywood businesses.",
     features: ["ERP", "Inventory", "Payroll & HR", "Dashboards & reports"],
     proof: "Construction ERP, Plywood Inventory System, LogMaster, Payroll System",
-    workCategory: "Business Systems",
     image: "/assets/Services/business-dashboard-analytics-software.webp",
     featured: true,
   },
@@ -107,7 +96,6 @@ export const services = [
     desc: "Cameras and AI that check what people check by hand: defects on a production line, certificates in a stack, products on a conveyor. Each model is trained on your own images, so it recognises your products, not a demo set.",
     features: ["Quality inspection", "Defect detection", "Document verification", "Image identification"],
     proof: "Plywood Defect Detection, Vaccine Verification, Tea Clone Identification, Cream Bottle Side Identification",
-    workCategory: "AI Solutions",
     image: "/assets/Services/ai-computer-vision-quality-inspection.webp",
     featured: true,
   },
@@ -117,7 +105,6 @@ export const services = [
     desc: "Business websites and online stores with product catalogues, carts, payments and order management you can run yourself.",
     features: ["Online stores", "Product catalogues", "Payments", "Order management"],
     proof: "Greenhouse store, Printer Supplies store, Plywood company website",
-    workCategory: "E-commerce & Web",
     image: "/assets/Services/websites-ecommerce-online-store.webp",
   },
   {
@@ -126,7 +113,6 @@ export const services = [
     desc: "Restaurant websites, QR digital menus you can update anytime, and ordering systems that cut printing costs and keep prices current.",
     features: ["Restaurant websites", "QR digital menus", "Online ordering"],
     proof: "Ella restaurant website + QR menu",
-    workCategory: "E-commerce & Web",
     image: "/assets/Services/restaurant-digital-menu-ordering-system.webp",
   },
   {
@@ -135,7 +121,6 @@ export const services = [
     desc: "Technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make.",
     features: ["On-page SEO", "Technical audits", "Google rankings"],
     proof: "Plywood company website + SEO",
-    workCategory: "E-commerce & Web",
     image: "/assets/Services/seo-search-visibility-service-sri-lanka.webp",
   },
   {
@@ -143,6 +128,7 @@ export const services = [
     title: "Mobile & Desktop Applications",
     desc: "Android and iOS apps for your customers and staff, and Windows or macOS software for teams that work on their own machines.",
     features: ["Android", "iOS", "Windows", "macOS"],
+    proof: "Customers and staff on Android and iOS, and teams on Windows or macOS",
     image: "/assets/Services/ciigus-mobile-app-development-android-ios.webp",
   },
   {
@@ -165,6 +151,108 @@ export const services = [
   },
 ];
 
+// One page per service at /services/<id>. Every line here restates facts from
+// `services`, `workItems`, `industryPackages` or the Packages FAQ; nothing is
+// new information. faqName: how questions refer to it mid-sentence.
+// answer: the 2-3 sentence direct answer at the top (what it is, who it is
+// for, where we work). faqs: service-specific questions;
+// serviceFaqs() adds the projects question and the shared ones below.
+// systems: packageSystems ids whose packages the page lists.
+export const serviceDetails = {
+  "erp-business-systems": {
+    faqName: "ERP and business systems",
+    answer: "Ciigus Software builds ERP and business systems that replace spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports. They are for growing businesses, and we have delivered them for construction and plywood companies. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [],
+    metaTitle: "ERP & Business Systems in Sri Lanka | Ciigus Software",
+    metaDescription: "ERP, inventory, payroll and HR systems with live dashboards, built by Ciigus Software in Sri Lanka. Delivered for construction and plywood businesses.",
+    systems: ["erp", "inventory", "payroll", "dms"],
+  },
+  "ai-computer-vision": {
+    faqName: "AI and computer vision systems",
+    answer: "Ciigus Software builds AI and computer vision systems that check what people check by hand: defects on a production line, certificates in a stack, products on a conveyor. They are for manufacturers and other businesses with manual inspection, and we have built them for plywood, healthcare, tea and production-line work. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Does the AI recognise my own products?", a: "Yes. Each model is trained on your own images, so it recognises your products, not a demo set." },
+    ],
+    metaTitle: "AI & Computer Vision Solutions | Ciigus Software",
+    metaDescription: "Computer vision for quality inspection, defect detection, document verification and image identification, trained on your own images. By Ciigus Software.",
+    systems: [],
+  },
+  "websites-ecommerce": {
+    faqName: "websites and online stores",
+    answer: "Ciigus Software builds business websites and online stores with product catalogues, carts, payments and order management you can run yourself. They are for businesses that want to sell or get enquiries online, and we have built stores for a greenhouse business and a printer supplies shop. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Can I run the online store myself?", a: "Yes. The stores we build come with product catalogues, carts, payments and order management you can run yourself." },
+    ],
+    metaTitle: "Websites & E-commerce Development | Ciigus Software",
+    metaDescription: "Business websites and online stores with product catalogues, carts, payments and order management you can run yourself. Built by Ciigus Software.",
+    systems: ["website", "ecommerce"],
+  },
+  "restaurant-hospitality": {
+    faqName: "restaurant systems",
+    answer: "Ciigus Software builds restaurant websites, QR digital menus you can update anytime, and online ordering systems. They are for restaurants and hospitality businesses that want to cut printing costs and keep prices current, like the restaurant in Ella whose website and QR menu we delivered. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Can I change the QR menu myself?", a: "Yes. A QR digital menu can be updated anytime, so prices stay current without reprinting." },
+    ],
+    metaTitle: "Restaurant Websites & QR Digital Menus | Ciigus Software",
+    metaDescription: "Restaurant websites, QR digital menus you can update anytime, and online ordering systems from Ciigus Software, Sri Lanka.",
+    systems: ["pos"],
+  },
+  "seo-search-visibility": {
+    faqName: "SEO",
+    answer: "Ciigus Software provides SEO: technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make. It is for businesses whose customers look for them on Google, and we have done it for a plywood company website. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [],
+    metaTitle: "SEO Services in Sri Lanka | Ciigus Software",
+    metaDescription: "Technical SEO audits, on-page SEO and site structure that lift your Google rankings for the searches your customers make. By Ciigus Software, Sri Lanka.",
+    systems: ["website", "ecommerce"],
+  },
+  "mobile-desktop-apps": {
+    faqName: "mobile and desktop apps",
+    answer: "Ciigus Software builds Android and iOS apps for your customers and staff, and Windows or macOS software for teams that work on their own machines. It is for businesses that need software their customers or staff use on a phone or a computer. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [
+      { q: "Which platforms do you build for?", a: "Android and iOS for mobile apps, and Windows and macOS for desktop software." },
+    ],
+    metaTitle: "Mobile & Desktop App Development | Ciigus Software",
+    metaDescription: "Android and iOS apps for customers and staff, and Windows or macOS software for teams. Designed and built by Ciigus Software in Sri Lanka.",
+    systems: [],
+  },
+  "branding-content-marketing": {
+    faqName: "branding and marketing",
+    answer: "Ciigus Software creates brand identities, graphic design, social media campaigns and AI-produced promo videos, so your launch looks as strong as the product behind it. It is for businesses launching or refreshing a product, and we did the branding for a restaurant in Ella. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    faqs: [],
+    metaTitle: "Branding, Content & Marketing | Ciigus Software",
+    metaDescription: "Brand identities, graphic design, social media campaigns and AI-produced promo videos from Ciigus Software, Sri Lanka.",
+    systems: [],
+  },
+  "timber-plywood": {
+    faqName: "timber and plywood software",
+    answer: "Ciigus Software builds software for every stage of a timber and plywood business: LogMaster for the log yard, inventory for the factory, AI defect detection on the line, and a website that brings in enquiries. It is for timber and plywood companies in Sri Lanka, where we are based.",
+    faqs: [
+      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
+    ],
+    metaTitle: "Software for Timber & Plywood Businesses | Ciigus Software",
+    metaDescription: "Software for timber and plywood businesses: LogMaster for the log yard, inventory, AI defect detection, and websites with SEO. By Ciigus Software.",
+    systems: ["logmaster"],
+  },
+};
+
+export const serviceDetailPage = {
+  breadcrumbLabel: "Breadcrumb",
+  home: "Home",
+  services: "Services",
+  includesTitle: (title) => `What does ${title} include?`,
+  projectsTitle: "Which projects show this work?",
+  allProjects: "See these projects on our Work page",
+  packagesTitle: "Which packages include these systems?",
+  packageLink: "See the package",
+  faqTitle: "Frequently asked questions",
+  otherTitle: "What else does Ciigus build?",
+  askLabel: "Ask about this",
+  whatsappLabel: "Chat on WhatsApp",
+  whatsappMessage: (title) => `Hi Ciigus Software, I'd like to talk about ${title}.`,
+  ctaTitle: "Tell us how your business works today",
+  ctaDesc: "We'll show you what this could look like for you.",
+};
+
 export const servicesSection = {
   label: "What We Do",
   titleLines: ["Everything your business", "needs, built right."],
@@ -174,16 +262,23 @@ export const servicesSection = {
   pause: "Pause scrolling",
   play: "Resume scrolling",
 };
+// icon: a key of Icon's shapes
 export const journeySteps = [
-  { id: 1, emoji: '💡', title: 'Client Idea', desc: 'You bring the vision.' },
-  { id: 2, emoji: '🔍', title: 'Discovery & Requirements', desc: 'We learn your goals and map out exactly what to build.' },
-  { id: 3, emoji: '🗺️', title: 'Planning', desc: 'Roadmap, architecture, and sprint plan defined.' },
-  { id: 4, emoji: '🎨', title: 'Design', desc: 'Wireframes and UI mockups approved by you.' },
-  { id: 5, emoji: '💻', title: 'Development', desc: 'Frontend, backend, and APIs built by our team.' },
-  { id: 6, emoji: '🧪', title: 'Testing & QA', desc: 'Every feature tested before it ships.' },
-  { id: 7, emoji: '🚀', title: 'Deployment', desc: 'Live on production with zero-downtime release.' },
-  { id: 8, emoji: '🛠️', title: 'Maintenance & Support', desc: 'We stay with you after launch.' },
+  { id: 1, icon: "idea", title: "Client Idea", desc: "You bring the vision." },
+  { id: 2, icon: "search", title: "Discovery & Requirements", desc: "We learn your goals and map out exactly what to build." },
+  { id: 3, icon: "map", title: "Planning", desc: "Roadmap, architecture, and sprint plan defined." },
+  { id: 4, icon: "design", title: "Design", desc: "Wireframes and UI mockups approved by you." },
+  { id: 5, icon: "code", title: "Development", desc: "Frontend, backend, and APIs built by our team." },
+  { id: 6, icon: "test", title: "Testing & QA", desc: "Every feature tested before it ships." },
+  { id: 7, icon: "rocket", title: "Deployment", desc: "Released to production and checked live." },
+  { id: 8, icon: "support", title: "Maintenance & Support", desc: "We stay with you after launch." },
 ];
+
+export const journeySection = {
+  label: "The Journey",
+  titleLines: ["From idea", "to product."],
+  desc: "Every project at Ciigus follows the same path, from the first conversation to a live, supported product.",
+};
 
 export const workCategories = ["Business Systems", "E-commerce & Web", "AI Solutions"];
 
@@ -197,12 +292,16 @@ export const workStatuses = {
 // tech: list of technologies (the popup's Tech Stack section appears once filled).
 // link: live URL (adds a "Visit Live Site" button). image: screenshot path that
 // replaces the designed cover, e.g. "/assets/work/logmaster-01-dashboard.webp"
-// (optimized WebP only; PNG originals stay out of git).
-// featured: shown first in the home page carousel. industry: used for the
-// "industries served" count. No client names.
+// (optimized WebP, about 1600px wide; PNG originals stay out of git).
+// thumb: the same screenshot 800px wide, used on cards (optional).
+// services: ids from `services` this project is proof for (drives /work?service=).
+// industry: used for the "industries served" count (delivered projects only).
+// featured: shown first in the home page Recent Work carousel.
+// No client names.
 export const workItems = [
   {
     id: "construction-erp",
+    services: ["erp-business-systems"],
     industry: "Construction",
     title: "Construction ERP System",
     category: "Business Systems",
@@ -211,10 +310,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/construction-erp-01-dashboard.webp",
+    thumb: "/assets/work/construction-erp-01-dashboard-800w.webp",
     featured: false,
   },
   {
     id: "plywood-inventory",
+    services: ["erp-business-systems", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "Plywood Inventory Management System",
     category: "Business Systems",
@@ -227,6 +328,7 @@ export const workItems = [
   },
   {
     id: "logmaster",
+    services: ["erp-business-systems", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "LogMaster — Timber Industry Platform",
     category: "Business Systems",
@@ -240,6 +342,7 @@ export const workItems = [
   },
   {
     id: "payroll",
+    services: ["erp-business-systems"],
     title: "Payroll Management System",
     category: "Business Systems",
     status: "in-development",
@@ -251,6 +354,7 @@ export const workItems = [
   },
   {
     id: "greenhouse-ecommerce",
+    services: ["websites-ecommerce"],
     industry: "Agriculture",
     title: "Greenhouse E-commerce Website",
     category: "E-commerce & Web",
@@ -259,10 +363,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/greenhouse-store-01-home.webp",
+    thumb: "/assets/work/greenhouse-store-01-home-800w.webp",
     featured: false,
   },
   {
     id: "printer-supplies-ecommerce",
+    services: ["websites-ecommerce"],
     industry: "Retail",
     title: "Printer Supplies E-commerce Website",
     category: "E-commerce & Web",
@@ -271,10 +377,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/printer-store-01-home.webp",
+    thumb: "/assets/work/printer-store-01-home-800w.webp",
     featured: false,
   },
   {
     id: "plywood-website-seo",
+    services: ["websites-ecommerce", "seo-search-visibility", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "Plywood Company Website + SEO",
     category: "E-commerce & Web",
@@ -283,10 +391,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/plywood-website-01-home.webp",
+    thumb: "/assets/work/plywood-website-01-home-800w.webp",
     featured: false,
   },
   {
     id: "restaurant-ella",
+    services: ["restaurant-hospitality", "branding-content-marketing"],
     industry: "Hospitality",
     title: "Restaurant Website + QR Digital Menu — Ella",
     category: "E-commerce & Web",
@@ -295,10 +405,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/restaurant-ella-01-website.webp",
+    thumb: "/assets/work/restaurant-ella-01-website-800w.webp",
     featured: false,
   },
   {
     id: "ai-vaccine-verification",
+    services: ["ai-computer-vision"],
     industry: "Healthcare",
     title: "AI Vaccine Verification System",
     category: "AI Solutions",
@@ -307,10 +419,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/vaccine-verification-01-result.webp",
+    thumb: "/assets/work/vaccine-verification-01-result-800w.webp",
     featured: true,
   },
   {
     id: "plywood-defect-detection",
+    services: ["ai-computer-vision", "timber-plywood"],
     industry: "Timber & Plywood",
     title: "AI Plywood Sheet Defect Detection",
     category: "AI Solutions",
@@ -323,6 +437,7 @@ export const workItems = [
   },
   {
     id: "cream-bottle-side-identification",
+    services: ["ai-computer-vision"],
     industry: "Manufacturing",
     title: "Cream Bottle Side Identification System",
     category: "AI Solutions",
@@ -331,10 +446,12 @@ export const workItems = [
     tech: [],
     link: "",
     image: "/assets/work/cream-bottle-01-detection.webp",
+    thumb: "/assets/work/cream-bottle-01-detection-800w.webp",
     featured: false,
   },
   {
     id: "tea-clone-identification",
+    services: ["ai-computer-vision"],
     industry: "Agriculture",
     title: "AI Tea Clone Identification System",
     category: "AI Solutions",
@@ -347,19 +464,74 @@ export const workItems = [
   },
 ];
 
-const deliveredProjects = workItems.filter((p) => p.status !== "in-development");
+export const isDelivered = (project) => project.status === "completed" || project.status === "live";
+const deliveredProjects = workItems.filter(isDelivered);
 
 export const workStats = {
   delivered: deliveredProjects.length,
   aiBuilt: deliveredProjects.filter((p) => p.category === "AI Solutions").length,
-  industries: new Set(workItems.map((p) => p.industry).filter(Boolean)).size,
+  // Only industries with a Completed or Live project count as served
+  industries: new Set(deliveredProjects.map((p) => p.industry).filter(Boolean)).size,
   inDevelopment: workItems.length - deliveredProjects.length,
+};
+
+export const projectsForService = (serviceId) => workItems.filter((p) => p.services?.includes(serviceId));
+
+// Our own platforms, one page each at /platforms/<id>. projectId: the workItems
+// entry with its status and description. systemId: the packageSystems entry,
+// so the page lists the packages that include it. features restate the
+// project description and package benefits.
+export const platforms = [
+  {
+    id: "logmaster",
+    projectId: "logmaster",
+    systemId: "logmaster",
+    name: "LogMaster",
+    faqName: "LogMaster",
+    metaTitle: "LogMaster: Timber Industry Platform | Ciigus Software",
+    metaDescription: "LogMaster is a platform in development for Sri Lankan timber and plywood businesses: log measurement, log tracking, supplier management and billing.",
+    answer: "LogMaster is a platform Ciigus Software is building for Sri Lankan timber and plywood businesses. It replaces pen-and-paper with digital workflows for log measurement, log tracking, supplier management and billing. It is in development, and you can ask us for a demo.",
+    faqs: [
+      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
+      { q: "Who is LogMaster for?", a: "Timber and plywood businesses in Sri Lanka that track logs, suppliers and billing on paper today." },
+    ],
+    features: ["Log measurement records", "Log tracking", "Supplier management", "Billing"],
+    enquiryLabel: "Request a demo",
+    enquiryMessage: "Hi, I'm interested in a LogMaster demo.",
+  },
+  {
+    id: "payroll",
+    projectId: "payroll",
+    systemId: "payroll",
+    name: "Payroll System",
+    faqName: "the Payroll System",
+    metaTitle: "Payroll System for Sri Lankan Businesses | Ciigus Software",
+    metaDescription: "A payroll system in development for Sri Lankan businesses that runs monthly salaries and works out EPF/ETF and APIT. By Ciigus Software.",
+    answer: "The Payroll System is a platform Ciigus Software is building for Sri Lankan businesses. It runs monthly salaries and works out EPF/ETF and APIT for you. It is in development; ask us where it is up to.",
+    faqs: [
+      { q: "Is the Payroll System available now?", a: "The Payroll System is in development. Ask us where it is up to." },
+      { q: "Does it work out EPF/ETF and APIT?", a: "Yes. It is built to automate salary, EPF/ETF and APIT calculations for Sri Lankan businesses." },
+    ],
+    features: ["Monthly salary runs", "EPF/ETF calculations", "APIT calculations"],
+    enquiryLabel: "Ask about Payroll",
+    enquiryMessage: "Hi Ciigus Software, I'd like to know more about the Payroll System.",
+  },
+];
+
+export const platformPage = {
+  work: "Work",
+  featuresTitle: (name) => `What does ${name} do?`,
+  packagesTitle: (name) => `Where can I get ${name}?`,
+  servicesTitle: "Which services is it part of?",
+  modalLink: (name) => `About ${name}`,
+  statusNote: "This platform is still in development. Ask us where it is up to.",
+  whatsappLabel: "Chat on WhatsApp",
 };
 
 export const stats = [
   { val: String(workStats.delivered), lbl: "Projects Delivered" },
   { val: String(workStats.inDevelopment), lbl: "In Development" },
-  { val: "100%", lbl: "Client Focused" },
+  { val: String(workStats.industries), lbl: "Industries Served" },
 ];
 
 export const workCategorySlugs = {
@@ -401,6 +573,7 @@ export const servicesPage = {
     desc: "Each card shows the projects behind the service. Ask about any of them and we'll tell you how it would work for you.",
   },
   card: { builtFor: "Built for", seeProjects: "See projects", askAbout: "Ask about this", highlightLabel: "Industry focus" },
+  workFilter: { label: "Showing projects for", clear: "Show all projects" },
   spotlight: {
     label: "Industry spotlight",
     title: industryFocus.title,
@@ -445,28 +618,35 @@ export const roles = [
   "UI/UX Designers",
 ];
 
+// icon: a key of Icon's shapes
 export const values = [
   {
-    icon: "🏗️",
+    icon: "layers",
     title: "Clean Architecture",
     desc: "We build systems designed to last — scalable, maintainable, and easy to extend as your business grows.",
   },
   {
-    icon: "🎨",
+    icon: "layout",
     title: "UI/UX Quality",
     desc: "Great software feels as good as it works. We invest in interfaces that users actually enjoy.",
   },
   {
-    icon: "⚡",
+    icon: "zap",
     title: "Agile Workflows",
     desc: "We ship iteratively, communicate clearly, and adapt fast — keeping clients in the loop every step of the way.",
   },
   {
-    icon: "🚀",
+    icon: "trending",
     title: "Long-Term Thinking",
     desc: "From commissioned projects today to SaaS platforms tomorrow — we build with the future in mind.",
   },
 ];
+
+export const homeAbout = {
+  label: "About Ciigus",
+  titleLines: ["A versatile team.", "Ready for anything."],
+  desc: `Ciigus brings together developers, QA engineers, business analysts and project managers. Together we've delivered ${workStats.delivered} projects across ${workStats.industries} industries.`,
+};
 
 export const navItems = [
   { href: "/services", label: "Services" },
@@ -678,6 +858,7 @@ export const packagesPage = {
   includedLabel: "What's included",
   includedCount: (n) => `${n} ${n === 1 ? "system" : "systems"} included`,
   quoteLabel: "Request a Quote",
+  formLabel: "Request via contact form",
   quoteMessage: (packageName) => `Hi Ciigus Software, I'd like a quote for the ${packageName} package.`,
   showcaseLabel: "From our work",
   seeLabel: "See it in action",
@@ -693,6 +874,7 @@ export const packagesPage = {
     selectedCount: (n) => (n === 0 ? "No systems selected yet" : `${n} ${n === 1 ? "system" : "systems"} selected`),
     clearLabel: "Clear selection",
     ctaLabel: "Get a quote on WhatsApp",
+    formLabel: "Send via contact form",
     ctaMessage: "Hi Ciigus Software, I'd like to build a custom package of systems.",
     selectionMessage: (names) =>
       `Hi Ciigus Software, I'd like a quote for these systems:\n${names.map((name) => `- ${name}`).join("\n")}`,
@@ -746,12 +928,86 @@ export const packagesPage = {
   },
 };
 
+// Questions every service and platform page answers. Each answer restates the
+// Packages FAQ, the "How we work" steps or the footer description.
+export const sharedFaqs = {
+  price: (name) => ({
+    q: `How is pricing worked out for ${name}?`,
+    a: "Every business is different, so we quote after a free consultation. Message us on WhatsApp or send an enquiry through the contact page.",
+  }),
+  process: {
+    q: "How does a project with Ciigus work?",
+    a: "We learn how your business runs today and agree a clear scope, timeline and quote. Then we design screens you can click through and approve, build in short sprints with regular demos, test every feature before launch, and stay on for fixes and improvements.",
+  },
+  support: {
+    q: "Do you provide training and support?",
+    a: "Yes. We train your staff during setup and stay available for support after you go live.",
+  },
+  location: {
+    q: "Where is Ciigus Software based?",
+    a: "We are based in Colombo, Sri Lanka, and build software for clients in Sri Lanka and worldwide.",
+  },
+};
+
+const listTitles = (items) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+// The FAQs shown on a service page (and in its FAQPage structured data)
+export function serviceFaqs(service) {
+  const { faqName, faqs } = serviceDetails[service.id];
+  const projects = projectsForService(service.id);
+  const delivered = projects.filter(isDelivered).map((p) => p.title);
+  const building = projects.filter((p) => !isDelivered(p)).map((p) => p.title);
+  const built = [];
+  if (delivered.length) built.push(`Delivered: ${listTitles(delivered)}.`);
+  if (building.length) built.push(`In development: ${listTitles(building)}.`);
+  return [
+    ...faqs,
+    ...(delivered.length ? [{ q: `Has Ciigus delivered ${faqName} before?`, a: `Yes. ${built.join(" ")}` }] : []),
+    sharedFaqs.price(faqName),
+    sharedFaqs.process,
+    sharedFaqs.support,
+    sharedFaqs.location,
+  ];
+}
+
+// The FAQs shown on a platform page
+export function platformFaqs(platform) {
+  const packages = industryPackages.filter((pkg) => pkg.systems.some((sys) => sys.id === platform.systemId));
+  return [
+    ...platform.faqs,
+    ...(packages.length
+      ? [{
+          q: `Which packages include ${platform.faqName}?`,
+          a: `The ${listTitles(packages.map((pkg) => `${pkg.name} package`))}. Every package can be customised, and you can also buy a single system.`,
+        }]
+      : []),
+    sharedFaqs.price(platform.faqName),
+    sharedFaqs.location,
+  ];
+}
+
 export const contact = {
   email: "ciigussoftware@gmail.com",
   whatsapp: "94782612328", // wa.me format: country code + number, no "+", spaces or leading 0
-  whatsappDisplay: "078 261 2328",
+  whatsappDisplay: "+94 78 261 2328",
   location: "Colombo, Sri Lanka",
   responseTime: "We typically respond within 24 hours",
+};
+
+export const homeContact = {
+  label: "Get In Touch",
+  titleLines: ["Let's build something", "great together."],
+  desc: "Tell us about your project. Whether you have a clear brief or just an idea, we'll help you figure out the path forward.",
+};
+
+export const contactPageCopy = {
+  title: "Contact Us",
+  sub: "Have a project in mind? We'd love to hear from you.",
+  label: "Get In Touch",
+  heading: "Let's build something great together.",
+  desc: "Tell us about your project, and we'll figure out the path forward.",
+  officeHoursLabel: "Office Hours",
 };
 
 export const floatingWhatsApp = {
@@ -767,6 +1023,11 @@ export const enquiryForm = {
   sendingLabel: "Sending…",
   whatsappLabel: "Send via WhatsApp",
   success: "Thanks! Your message has been sent. We'll get back to you soon.",
+  successTitle: "Message sent",
+  nextStepsLabel: "What happens next",
+  sendAnother: "Send another message",
+  reassurance: "We typically respond within 24 hours. Your details are only used to reply to your enquiry.",
+  privacyLabel: "Privacy Policy",
   error: "Sorry, your message couldn't be sent. Please try again in a moment.",
   errorFallback: "Or message us on WhatsApp",
   whatsappIntro: "Hi Ciigus!",
@@ -790,14 +1051,10 @@ export const footerLegalLinks = [
   { label: "Terms of Service", to: "/terms" },
 ];
 
-const legalReviewNote =
-  "This page is a general template provided for convenience. It is not legal advice and should be reviewed by a qualified professional before you rely on it.";
-
 export const privacyPolicy = {
   label: "Legal",
   title: "Privacy Policy",
-  updated: "1 October 2026",
-  reviewNote: legalReviewNote,
+  updated: "23 December 2026",
   intro:
     "Ciigus Software (\"Ciigus\", \"we\", \"us\") is a software development business based in Sri Lanka. This policy explains what information we collect through this website, how we use it, and the choices you have.",
   sections: [
@@ -832,7 +1089,7 @@ export const privacyPolicy = {
       heading: "Cookies and analytics",
       body: [
         "This website does not use analytics or advertising cookies, and it does not track you across other websites.",
-        "Like most websites, it loads some resources from third-party providers (for example Google Fonts and the jsDelivr content network), and our hosting provider keeps standard server logs. These providers receive technical information such as your IP address and browser type as part of normal web requests.",
+        "The website does not load content from third-party providers, and our hosting provider keeps standard server logs. Like any web server, it receives technical information such as your IP address and browser type as part of normal web requests.",
       ],
     },
     {
@@ -863,7 +1120,6 @@ export const termsOfService = {
   label: "Legal",
   title: "Terms of Service",
   updated: "1 October 2026",
-  reviewNote: legalReviewNote,
   intro:
     "These terms apply to your use of the Ciigus Software website. By using the website, you agree to them. If you don't agree, please don't use the website.",
   sections: [
@@ -926,7 +1182,18 @@ export const termsOfService = {
   ],
 };
 
-export const footerServiceLinks = services.map((s) => ({ label: s.title, to: `/services#${s.id}` }));
+export const footerServiceLinks = services.map((s) => ({ label: s.title, to: `/services/${s.id}` }));
+
+export const footerPlatformLinks = platforms.map((p) => ({ label: p.name, to: `/platforms/${p.id}` }));
+
+// Pages generated from data: one per service and per platform
+for (const service of services) {
+  const { metaTitle, metaDescription } = serviceDetails[service.id];
+  pageMeta[`/services/${service.id}`] = { title: metaTitle, description: metaDescription };
+}
+for (const platform of platforms) {
+  pageMeta[`/platforms/${platform.id}`] = { title: platform.metaTitle, description: platform.metaDescription };
+}
 
 export const footerCompanyLinks = [
   { label: "Home", to: "/" },
@@ -952,8 +1219,10 @@ export const notFound = {
   secondaryCta: { label: "Contact Us", to: "/contact" },
 };
 
+// days/opens/closes feed the LocalBusiness opening hours; keep them in step
+// with the text. A day with no opens/closes is closed.
 export const officeHours = [
-  { day: "Monday – Friday", hours: "9:00 AM – 6:00 PM (Sri Lanka Time)" },
-  { day: "Saturday", hours: "10:00 AM – 2:00 PM" },
-  { day: "Sunday", hours: "Closed" },
+  { day: "Monday – Friday", hours: "9:00 AM – 6:00 PM (Sri Lanka Time)", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+  { day: "Saturday", hours: "10:00 AM – 2:00 PM", days: ["Saturday"], opens: "10:00", closes: "14:00" },
+  { day: "Sunday", hours: "Closed", days: ["Sunday"] },
 ];

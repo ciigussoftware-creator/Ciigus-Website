@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
+import Icon from './Icon'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -89,8 +90,11 @@ export default function ValueCard({ icon, title, desc, accentColor, cardRef }) {
             className="absolute -inset-2.5 rounded-full blur-md pointer-events-none"
             style={{ background: `radial-gradient(circle, ${accentColor}, transparent 70%)`, opacity: 0.15 }}
           />
-          <div ref={iconRef} className="relative text-[1.4rem]">
-            {icon}
+          <div
+            ref={iconRef}
+            className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-accent2/10 text-accent2-d"
+          >
+            <Icon name={icon} className="h-5 w-5" />
           </div>
         </div>
 

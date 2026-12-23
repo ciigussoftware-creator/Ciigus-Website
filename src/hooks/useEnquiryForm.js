@@ -1,12 +1,21 @@
 import { useId, useState } from 'react'
 import { sendEnquiry, validateEnquiry } from '../lib/contact'
+import useIsomorphicLayoutEffect from './useIsomorphicLayoutEffect'
 
-export default function useEnquiryForm({ initialValues, requiredFields, source }) {
+// prefill (e.g. from the URL) is applied after the first render, so a
+// pre-rendered page and its hydration start from the same empty form.
+export default function useEnquiryForm({ initialValues, requiredFields, source, prefill }) {
   const uid = useId()
   const blank = Object.fromEntries(Object.keys(initialValues).map((key) => [key, '']))
   const [values, setValues] = useState({ ...initialValues, botcheck: false })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+
+  const prefillKey = JSON.stringify(prefill ?? {})
+  useIsomorphicLayoutEffect(() => {
+    const next = JSON.parse(prefillKey)
+    if (Object.keys(next).length) setValues((v) => ({ ...v, ...next }))
+  }, [prefillKey])
 
   const idFor = (name) => `${uid}-${name}`
   const errorIdFor = (name) => `${uid}-${name}-error`
@@ -60,5 +69,7 @@ export default function useEnquiryForm({ initialValues, requiredFields, source }
     className: 'hidden',
   }
 
-  return { values, errors, status, field, idFor, errorIdFor, honeypot, handleSubmit }
+  const reset = () => setStatus('idle')
+
+  return { values, errors, status, field, idFor, errorIdFor, honeypot, handleSubmit, reset }
 }

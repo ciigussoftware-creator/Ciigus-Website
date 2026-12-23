@@ -2,12 +2,14 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { shouldReveal } from '../lib/motion'
 import { navItems, notFound } from '../data/content'
 
 export default function NotFoundPage() {
   const sectionRef = useRef(null)
 
   useGSAP(() => {
+    if (!shouldReveal(sectionRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-notfound]', {
@@ -28,7 +30,7 @@ export default function NotFoundPage() {
     >
       <div
         data-notfound
-        className="font-head font-extrabold leading-none tracking-[-4px] text-[clamp(6rem,22vw,11rem)] mb-2 bg-clip-text text-transparent animate-gradient-wave"
+        className="font-head font-extrabold leading-none tracking-[-4px] text-[clamp(6rem,22vw,11rem)] mb-2 bg-clip-text text-transparent motion-safe:animate-gradient-wave"
         style={{
           backgroundImage: 'linear-gradient(90deg, #d5e73c, #00ba9c, #0095fc, #00ba9c, #d5e73c)',
           backgroundSize: '300% 100%',

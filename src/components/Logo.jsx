@@ -1,6 +1,6 @@
-import markLogo from '../assets/logo-mark.png'
 import fullLogo from '../assets/logo-full.png'
-import withoutTextLogo from '../assets/Ciiguss_withou_text.png'
+// 96px tall (2x the largest size used), from Ciiguss_withou_text.png
+import markLogo from '../assets/logo-mark-96.webp'
 /*
   Logo component.
   - variant="mark"  → just the gear + C symbol (default), optional wordmark text
@@ -23,8 +23,10 @@ export default function Logo({ variant = 'mark', size = 36, showText = true }) {
   return (
     <span className="inline-flex items-center gap-1">
       <img
-        src={withoutTextLogo}
+        src={markLogo}
         alt="Ciigus Software"
+        width={Math.round((size * 86) / 96)}
+        height={size}
         className="w-auto block object-contain"
         style={{ height: size }}
       />

@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
 import { enquiryForm } from '../data/content'
 import { whatsappEnquiryText, whatsappUrl } from '../lib/contact'
 
+// Success is shown by EnquirySuccess, which replaces the whole form.
 export default function EnquiryActions({ status, name = '', message = '' }) {
   const sending = status === 'sending'
   const whatsappHref = whatsappUrl(whatsappEnquiryText({ name, message }))
@@ -32,17 +34,21 @@ export default function EnquiryActions({ status, name = '', message = '' }) {
         </a>
       </div>
 
-      <div aria-live="polite" className="text-[0.88rem] text-center">
-        {status === 'success' && <p className="text-emerald-700">{enquiryForm.success}</p>}
-      </div>
+      <p className="text-[0.8rem] text-center text-muted">
+        {enquiryForm.reassurance}{' '}
+        <Link to="/privacy" className="underline underline-offset-2 hover:text-text">
+          {enquiryForm.privacyLabel}
+        </Link>
+      </p>
+
       {status === 'error' && (
-        <p role="alert" className="text-[0.88rem] text-center text-red-600">
+        <p role="alert" className="text-[0.88rem] text-center text-red-700">
           {enquiryForm.error}{' '}
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline underline-offset-2 hover:text-red-700"
+            className="font-semibold underline underline-offset-2 hover:text-red-800"
           >
             {enquiryForm.errorFallback}
           </a>

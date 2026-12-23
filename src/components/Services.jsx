@@ -9,8 +9,6 @@ gsap.registerPlugin(ScrollTrigger)
 const SPEED = 36 // px per second
 const RESUME_AFTER_TOUCH_MS = 2500
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function Services() {
   const sectionRef = useRef(null)
@@ -19,7 +17,12 @@ export default function Services() {
   const loopStartRef = useRef(null)
   const holdRef = useRef({ hover: false, touch: false, focus: false })
   const touchTimerRef = useRef(null)
-  const [autoScroll] = useState(() => !prefersReducedMotion())
+  // Decided after hydration: the pre-rendered HTML has one set of cards, and the
+  // second set (for the seamless loop) is only added when motion is allowed.
+  const [autoScroll, setAutoScroll] = useState(false)
+  useEffect(() => {
+    setAutoScroll(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
   const [paused, setPaused] = useState(false)
   const pausedRef = useRef(paused)
   pausedRef.current = paused
@@ -144,7 +147,7 @@ export default function Services() {
             <Link
               key={`${service.id}-${isCopy ? 'copy' : 'main'}`}
               ref={i === services.length ? loopStartRef : undefined}
-              to={`/services#${service.id}`}
+              to={`/services/${service.id}`}
               aria-hidden={isCopy || undefined}
               tabIndex={isCopy ? -1 : undefined}
               className="group flex w-72 shrink-0 flex-col overflow-hidden rounded-2xl border border-border bg-bg transition-[border-color,box-shadow] duration-300 hover:border-accent2/60 hover:shadow-[0_18px_40px_-24px_rgba(0,186,156,0.6)] focus-visible:border-accent2"

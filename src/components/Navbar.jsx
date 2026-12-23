@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import { navItems } from '../data/content'
@@ -7,8 +7,21 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  const menuButtonRef = useRef(null)
 
   const closeMenu = () => setMenuOpen(false)
+
+  // Escape closes the menu and returns focus to the button that opened it
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -68,9 +81,12 @@ export default function Navbar() {
         </Link>
 
         <button
+          ref={menuButtonRef}
+          type="button"
           className="flex md:hidden flex-col gap-1.25 bg-transparent border-none cursor-pointer p-1"
-          aria-label="Open menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMenuOpen((o) => !o)}
         >
           <span
@@ -92,6 +108,7 @@ export default function Navbar() {
       </nav>
 
       <div
+        id="mobile-menu"
         // React 18 has no boolean `inert` prop; an empty string sets the attribute
         inert={menuOpen ? undefined : ''}
         style={{
