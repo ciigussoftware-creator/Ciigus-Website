@@ -653,14 +653,9 @@ export const navItems = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Company page (/company). Text in [square brackets] and the placeholder artwork
-// files below have no real source yet, so the page hides them (isPlaceholder).
-// Replace a value with the real text, or a path with a real photo (.webp in
-// public/assets/), and that stat, person or section appears automatically.
-const placeholderArtwork = /\/assets\/(company|team)\/(mission|vision|founder|founder-signature|culture-\d+|member-\d+)\.svg$/;
-export const isPlaceholder = (value) =>
-  typeof value === "string" && (/\[[^\]]*\]/.test(value) || placeholderArtwork.test(value));
-
+// Company page (/company). Text starting "[Placeholder]" has no real source in
+// this project yet: replace it before launch. To use a real photo, put the .webp
+// in public/assets/ and change that one path.
 export const companyPage = {
   banner: {
     title: "Company",
@@ -669,7 +664,7 @@ export const companyPage = {
   about: {
     label: "About Us",
     title: "A versatile team. Ready for anything.",
-    desc: homeAbout.desc,
+    desc: "Ciigus brings together developers, QA engineers, business analysts, and project managers who take on challenges head-on and deliver exactly what our clients expect, every time.",
   },
   story: {
     title: "Our Story",

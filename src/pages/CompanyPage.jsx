@@ -3,10 +3,8 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { shouldReveal } from '../lib/motion'
-import { companyPage, team, roles, site, isPlaceholder } from '../data/content'
+import { companyPage, team, roles, site } from '../data/content'
 import FadeUp from '../components/FadeUp'
-import CountUp from '../components/CountUp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -29,21 +27,17 @@ const ringPositions = [
   'lg:left-[11%] lg:top-[33%]',
 ]
 
-// Placeholders (see isPlaceholder in content.js) never reach the page: each stat,
-// person, photo or section appears once its real content is filled in.
-const filled = (...values) => values.every((value) => !isPlaceholder(value))
-const shownStats = stats.filter((stat) => filled(stat.value, stat.label))
-const shownTeam = team.filter((member) => filled(member.name, member.role, member.photo))
-const shownPhotos = culture.photos.filter((photo) => filled(photo.src, photo.alt))
-const showFounder = filled(founder.name, founder.role, founder.message, founder.photo, founder.photoAlt)
-const statColumns = ['', 'grid-cols-1 max-w-xs', 'grid-cols-2 max-w-2xl', 'grid-cols-2 lg:grid-cols-3', 'grid-cols-2 lg:grid-cols-4']
+// "8", "5+" or "2024" -> [8, "+"]; anything else (a "[?]" placeholder) is not counted.
+function parseCount(value) {
+  const match = /^(\d+)(\D*)$/.exec(value)
+  return match ? [Number(match[1]), match[2]] : null
+}
 
 export default function CompanyPage() {
   const pageRef = useRef(null)
   const heroRef = useRef(null)
 
   useGSAP(() => {
-    if (!shouldReveal(heroRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-company-hero]', { y: 30, opacity: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out' })
@@ -57,13 +51,11 @@ export default function CompanyPage() {
     const ctx = gsap.context(() => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const once = (trigger) => ({ trigger, start: 'top 80%', toggleActions: 'play none none none' })
-        const reveal = (targets, trigger) => {
-          if (!pageRef.current.querySelector(trigger)) return
+        const reveal = (targets, trigger) =>
           gsap.from(targets, {
             y: 48, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
             scrollTrigger: once(trigger),
           })
-        }
 
         reveal('[data-company-story]', '[data-company-story]')
         reveal('[data-company-stat]', '[data-company-stats]')
@@ -71,6 +63,21 @@ export default function CompanyPage() {
         reveal('[data-company-founder]', '[data-company-founder-grid]')
         reveal('[data-company-member]', '[data-company-team]')
         reveal('[data-company-photo]', '[data-company-gallery]')
+
+        const counters = gsap.utils.toArray('[data-count]').filter((el) => parseCount(el.dataset.count))
+        counters.forEach((el) => {
+          const [target, suffix] = parseCount(el.dataset.count)
+          // Years count up over the last few years, not from 0
+          const counter = { value: target >= 1000 ? target - 20 : 0 }
+          el.textContent = `${counter.value}${suffix}`
+          gsap.to(counter, {
+            value: target, duration: 1.4, ease: 'power2.out',
+            onUpdate: () => { el.textContent = `${Math.round(counter.value)}${suffix}` },
+            scrollTrigger: once('[data-company-stats]'),
+          })
+        })
+
+        return () => counters.forEach((el) => { el.textContent = el.dataset.count })
       })
     }, pageRef)
 
@@ -114,22 +121,13 @@ export default function CompanyPage() {
               <p className="section-sub">{story.text}</p>
             </FadeUp>
             <div data-company-story className={frameClasses}>
-              <img
-                src={story.image}
-                alt={story.imageAlt}
-                width="1200"
-                height="676"
-                loading="lazy"
-                decoding="async"
-                className="aspect-video w-full object-cover"
-              />
+              <img src={story.image} alt={story.imageAlt} className="aspect-video w-full object-cover" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Stats: light embossed cards on the dark band from the Services page */}
-      {shownStats.length > 0 && (
       <section data-company-stats className="relative isolate overflow-hidden bg-[#0a0f1e] px-6 py-20 md:px-10 md:py-24">
         <div
           aria-hidden="true"
@@ -137,15 +135,18 @@ export default function CompanyPage() {
         />
         <div className="mx-auto max-w-7xl">
           <p className="mb-12 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-accent2">{story.statsLabel}</p>
-          <div className={`grid gap-4 sm:gap-6 ${statColumns[shownStats.length]}`}>
-            {shownStats.map((stat) => (
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {stats.map((stat) => (
               <div key={stat.label} data-company-stat>
                 {/* Embossed card: white top-left highlight, dark bottom-right shadow (deepened for the navy band) */}
                 <div className="h-full rounded-2xl border border-border bg-surface p-5 shadow-[-6px_-6px_14px_rgba(255,255,255,1),8px_8px_22px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,1)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 sm:p-8">
-                  <CountUp
-                    value={stat.value}
+                  <p
+                    aria-hidden="true"
+                    data-count={stat.value}
                     className="inline-block bg-linear-to-r from-green via-accent2 to-accent bg-clip-text font-head text-[clamp(3rem,7vw,4.75rem)] font-bold leading-none tracking-[-0.04em] text-transparent"
-                  />
+                  >
+                    {stat.value}
+                  </p>
                   <h3 className="mt-3 font-head text-[1rem] font-bold text-text">
                     <span className="sr-only">{stat.value} </span>
                     {stat.label}
@@ -156,7 +157,6 @@ export default function CompanyPage() {
           </div>
         </div>
       </section>
-      )}
 
       {/* Mission & Vision: Work page project cards */}
       <section className="section-alt py-20 px-6 md:px-10 md:py-24">
@@ -168,9 +168,7 @@ export default function CompanyPage() {
           <div data-company-mv-grid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {missionVision.items.map((item) => (
               <article key={item.title} data-company-mv className={`${frameClasses} flex flex-col`}>
-                {filled(item.image) && (
-                  <img src={item.image} alt="" loading="lazy" className="aspect-video w-full shrink-0 object-cover" />
-                )}
+                <img src={item.image} alt="" loading="lazy" className="aspect-video w-full shrink-0 object-cover" />
                 <div className="p-6">
                   <h3 className="font-head font-bold text-lg mb-2">{item.title}</h3>
                   <p className="text-[0.9rem] text-muted leading-relaxed">{item.text}</p>
@@ -182,7 +180,6 @@ export default function CompanyPage() {
       </section>
 
       {/* Founder message: Work page frame for the photo, card for the message */}
-      {showFounder && (
       <section className="py-20 px-6 md:px-10 md:py-24">
         <div data-company-founder-grid className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
           <div data-company-founder className="mx-auto w-full max-w-md lg:col-span-5">
@@ -198,9 +195,7 @@ export default function CompanyPage() {
                 <p>{founder.message}</p>
               </blockquote>
               <figcaption className="mt-8">
-                {filled(founder.signature) && (
-                  <img src={founder.signature} alt="" loading="lazy" className="h-14 w-auto" />
-                )}
+                <img src={founder.signature} alt="" loading="lazy" className="h-14 w-auto" />
                 <p className="mt-3 font-head text-[1.02rem] font-bold">{founder.name}</p>
                 <p className="mt-1 text-[0.82rem] text-muted">{founder.role}</p>
               </figcaption>
@@ -208,10 +203,8 @@ export default function CompanyPage() {
           </div>
         </div>
       </section>
-      )}
 
       {/* Our Team: a ring of round photos on desktop, a 2-column grid below lg */}
-      {shownTeam.length > 0 && (
       <section className="section-alt py-20 px-6 md:px-10 md:py-24">
         <div className="mx-auto max-w-5xl lg:relative lg:aspect-16/11 lg:my-10">
           <FadeUp className="mx-auto mb-12 max-w-md text-center lg:absolute lg:inset-x-0 lg:top-[54%] lg:mb-0 lg:max-w-sm lg:-translate-y-1/2">
@@ -220,7 +213,7 @@ export default function CompanyPage() {
             <p className="section-sub mx-auto">{companyPage.team.desc}</p>
           </FadeUp>
           <ul data-company-team className="grid grid-cols-2 gap-x-5 gap-y-10 lg:block">
-            {shownTeam.map((member, i) => (
+            {team.map((member, i) => (
               <li
                 key={member.photo}
                 className={`lg:absolute lg:w-44 lg:-translate-x-1/2 lg:-translate-y-18 ${ringPositions[i]}`}
@@ -244,19 +237,17 @@ export default function CompanyPage() {
           </ul>
         </div>
       </section>
-      )}
 
       {/* Our Culture: Work page image frames and grid */}
-      {shownPhotos.length > 0 && (
       <section className="py-20 px-6 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-12 max-w-2xl">
             <div className="section-label">{culture.label}</div>
             <h2 className="section-title">{culture.title}</h2>
-            {filled(culture.desc) && <p className="section-sub">{culture.desc}</p>}
+            <p className="section-sub">{culture.desc}</p>
           </FadeUp>
           <div data-company-gallery className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {shownPhotos.map((photo) => (
+            {culture.photos.map((photo) => (
               <div key={photo.src} data-company-photo className={frameClasses}>
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-video w-full object-cover" />
               </div>
@@ -264,7 +255,6 @@ export default function CompanyPage() {
           </div>
         </div>
       </section>
-      )}
 
       {/* Call to action */}
       <section className="section-alt py-20 px-6 md:px-10 text-center">
@@ -273,14 +263,12 @@ export default function CompanyPage() {
         <Link to={cta.to} className="btn-primary">
           {cta.label}
         </Link>
-        {filled(careers.text) && (
-          <p className="mt-8 text-[0.9rem] text-muted">
-            {careers.text}{' '}
-            <Link to={careers.to} className="link-underline font-medium text-accent2-d">
-              {careers.linkLabel}
-            </Link>
-          </p>
-        )}
+        <p className="mt-8 text-[0.9rem] text-muted">
+          {careers.text}{' '}
+          <Link to={careers.to} className="link-underline font-medium text-accent2-d">
+            {careers.linkLabel}
+          </Link>
+        </p>
       </section>
     </div>
   )
