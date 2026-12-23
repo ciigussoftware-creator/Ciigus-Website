@@ -1,53 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { stats, heroDesc } from '../data/content'
+import CountUp from './CountUp'
+import { shouldReveal } from '../lib/motion'
 
-function CounterStat({ value }) {
-  const ref = useRef(null)
-  const num = parseInt(value, 10)
-  const suffix = value.replace(/[0-9]/g, '')
+const VIDEO_SRC = '/assets/Video/Ciigus_hero.mp4'
 
-  useEffect(() => {
-    const el = ref.current
-    const counter = { val: 0 }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = num + suffix
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        gsap.to(counter, {
-          val: num,
-          duration: 1.5,
-          ease: 'power2.out',
-          onUpdate: () => { el.textContent = Math.round(counter.val) + suffix },
-        })
-        observer.disconnect()
-      },
-      { threshold: 0.4 }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [num, suffix])
-
-  return (
-    <div ref={ref} className="font-head text-2xl sm:text-3xl font-bold text-white">
-      {`0${suffix}`}
-    </div>
-  )
-}
-
-// navigator.connection is Chromium-only; other browsers always autoplay.
+// navigator.connection is Chromium-only; other browsers always play.
 // Don't treat '3g' as slow: Chrome derives it mostly from round-trip time, so
 // ordinary broadband with ~300ms international RTT (common in Sri Lanka)
 // reports '3g' and the video would never play.
-function shouldAutoplayVideo() {
+function shouldPlayVideo() {
+  if (!window.matchMedia('(min-width: 768px)').matches) return false
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   const conn = navigator.connection
   if (!conn) return true
   return !conn.saveData && !['slow-2g', '2g'].includes(conn.effectiveType)
@@ -55,23 +22,41 @@ function shouldAutoplayVideo() {
 
 export default function Hero() {
   const sectionRef = useRef(null)
-  const [autoplayVideo] = useState(shouldAutoplayVideo)
+  const videoRef = useRef(null)
 
+  // Phones and reduced motion keep the poster. On desktop the video only starts
+  // downloading once the page has loaded, so it never competes with the content.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!shouldPlayVideo()) return
+    let idle
+    const start = () => {
+      idle = (window.requestIdleCallback ?? setTimeout)(() => {
+        video.src = VIDEO_SRC
+        video.play().catch(() => {})
+      })
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      ;(window.cancelIdleCallback ?? clearTimeout)(idle)
+    }
+  }, [])
+
+  // The headline never fades in: it is the main content. The rest animates
+  // in only on in-app navigation, not over the pre-rendered page.
   useGSAP(() => {
+    if (!shouldReveal(sectionRef.current)) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } })
 
-      tl.from('[data-hero="heading"]', {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-      })
-      .from('[data-hero="desc"]', {
+      tl.from('[data-hero="desc"]', {
         y: 30,
         opacity: 0,
         duration: 0.7,
-      }, '-=0.45')
+      })
       // Animate the wrapper, not the buttons: btn-primary/btn-outline carry a
       // CSS `transition-all` that makes GSAP record opacity ~0 as the end value.
       .from('[data-hero="cta"]', {
@@ -99,23 +84,21 @@ export default function Hero() {
         overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
-        backgroundImage: "url('/circuit-bg.jpg')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundColor: '#0a0f1e',
       }}
     >
       <video
-        autoPlay={autoplayVideo}
-        preload={autoplayVideo ? 'auto' : 'none'}
+        ref={videoRef}
+        preload="none"
         poster="/assets/Video/Ciigus_hero_poster.webp"
         muted
         loop
         playsInline
+        aria-hidden="true"
+        tabIndex={-1}
         className="absolute inset-0 w-full h-full object-cover"
         style={{ zIndex: 0 }}
-      >
-        <source src="/assets/Video/Ciigus_hero.mp4" type="video/mp4" />
-      </video>
+      />
 
       <div
         className="hidden md:block"
@@ -138,10 +121,10 @@ export default function Hero() {
 
       <div style={{ position: 'relative', zIndex: 2, width: '100%', paddingTop: '200px', paddingBottom: '80px' }} className="flex items-center">
         <div className="relative z-10 flex flex-col justify-center pb-6 px-6 md:pb-8 md:px-[1.2rem] pb-24 md:pb-20 ml-3 md:w-[55%] min-w-0">
-          <h1 data-hero="heading" className="font-head text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-[-2px] md:tracking-[-1px] max-w-205 mb-4 -mt-2 ml-3">
+          <h1 className="font-head text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-[-2px] md:tracking-[-1px] max-w-205 mb-4 -mt-2 ml-3">
             We build software<br />
             that moves <span
-              className="bg-clip-text text-transparent animate-gradient-wave"
+              className="bg-clip-text text-transparent motion-safe:animate-gradient-wave"
               style={{
                 backgroundImage: 'linear-gradient(90deg, #d5e73c, #00ba9c, #0095fc, #00ba9c, #d5e73c)',
                 backgroundSize: '300% 100%',
@@ -166,8 +149,11 @@ export default function Hero() {
           <div data-hero="stats" className="flex md:hidden gap-8 mt-6">
             {stats.map((s) => (
               <div key={s.lbl} className="text-center">
-                <CounterStat value={s.val} />
-                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">{s.lbl}</div>
+                <CountUp value={s.val} className="block font-head text-2xl sm:text-3xl font-bold text-white" />
+                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">
+                  <span className="sr-only">{s.val} </span>
+                  {s.lbl}
+                </div>
               </div>
             ))}
           </div>
@@ -177,8 +163,11 @@ export default function Hero() {
           <div className="flex h-full w-full flex-col items-center justify-center gap-8">
             {stats.map((s) => (
               <div key={s.lbl} className="text-center">
-                <CounterStat value={s.val} />
-                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">{s.lbl}</div>
+                <CountUp value={s.val} className="block font-head text-2xl sm:text-3xl font-bold text-white" />
+                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">
+                  <span className="sr-only">{s.val} </span>
+                  {s.lbl}
+                </div>
               </div>
             ))}
           </div>

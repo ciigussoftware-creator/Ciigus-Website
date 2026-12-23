@@ -4,7 +4,9 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { industryPackages, packageSystems, packagesPage, workItems } from '../data/content'
-import { whatsappUrl } from '../lib/contact'
+import { contactLink, whatsappUrl } from '../lib/contact'
+import useHydrated from '../hooks/useHydrated'
+import useIsomorphicLayoutEffect from '../hooks/useIsomorphicLayoutEffect'
 import FadeUp from '../components/FadeUp'
 import PackageIcon from '../components/PackageIcon'
 import BrandIcon from '../components/BrandIcon'
@@ -27,12 +29,23 @@ export default function PackagesPage() {
   const highlightRef = useRef(null)
   const tabsRef = useRef([])
   const [searchParams, setSearchParams] = useSearchParams()
-  const requested = searchParams.get('industry')
-  const [activeId, setActiveId] = useState(isIndustry(requested) ? requested : industryPackages[0].id)
+  // ?industry= is read after hydration: the pre-rendered page shows the first tab
+  const hydrated = useHydrated()
+  const requested = hydrated ? searchParams.get('industry') : null
+  const [activeId, setActiveId] = useState(industryPackages[0].id)
   const [activeProject, setActiveProject] = useState(null)
   const [selected, setSelected] = useState([])
   const shownIdRef = useRef(activeId)
   const highlightPlacedRef = useRef(false)
+  useIsomorphicLayoutEffect(() => {
+    // Tab clicks update ?industry= too; they are already the active tab here
+    if (!isIndustry(requested) || requested === activeId) return
+    // Show the requested tab as the starting state, without the switch animation
+    shownIdRef.current = requested
+    highlightPlacedRef.current = false
+    setActiveId(requested)
+  }, [requested])
+
   const activeIndex = industryPackages.findIndex((p) => p.id === activeId)
   const activeIndexRef = useRef(activeIndex)
   activeIndexRef.current = activeIndex
@@ -235,7 +248,7 @@ export default function PackagesPage() {
                   {active.name} package
                 </h2>
                 <p className="mt-4 text-[0.98rem] leading-relaxed text-[#c8d1e0]">{active.pitch}</p>
-                <div className="mt-7">
+                <div className="mt-7 flex flex-wrap gap-3">
                   <a
                     href={whatsappUrl(packagesPage.quoteMessage(active.name))}
                     target="_blank"
@@ -245,6 +258,9 @@ export default function PackagesPage() {
                     <BrandIcon name="whatsapp" className="mr-2 inline-block h-5 w-5 align-[-4px]" />
                     {packagesPage.quoteLabel}
                   </a>
+                  <Link to={contactLink({ package: active.id })} className="btn-outline-light">
+                    {packagesPage.formLabel}
+                  </Link>
                 </div>
 
                 {project ? (
@@ -389,15 +405,23 @@ export default function PackagesPage() {
                   {buildOwn.clearLabel}
                 </button>
               </div>
-              <a
-                href={whatsappUrl(buildMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                <BrandIcon name="whatsapp" className="mr-2 inline-block h-5 w-5 align-[-4px]" />
-                {buildOwn.ctaLabel}
-              </a>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={whatsappUrl(buildMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <BrandIcon name="whatsapp" className="mr-2 inline-block h-5 w-5 align-[-4px]" />
+                  {buildOwn.ctaLabel}
+                </a>
+                <Link
+                  to={selected.length ? contactLink({ systems: selected.join(',') }) : '/contact'}
+                  className="btn-outline"
+                >
+                  {buildOwn.formLabel}
+                </Link>
+              </div>
             </div>
           </div>
         </div>

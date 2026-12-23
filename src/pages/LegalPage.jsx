@@ -18,16 +18,6 @@ export default function LegalPage({ doc }) {
 
       <section className="pb-24 px-6 md:px-10">
         <article className="max-w-3xl mx-auto">
-          {doc.reviewNote && (
-            <div
-              role="note"
-              className="mb-10 rounded-lg border border-amber-300 bg-amber-50 px-5 py-4 text-[0.88rem] leading-relaxed text-amber-900"
-            >
-              <strong className="font-semibold">Template notice: </strong>
-              {doc.reviewNote}
-            </div>
-          )}
-
           <p className={`${paragraphClasses} mb-10`}>{doc.intro}</p>
 
           {doc.sections.map((section, i) => (

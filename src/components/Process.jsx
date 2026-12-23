@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { journeySteps } from '../data/content'
+import { journeySection, journeySteps } from '../data/content'
+import Icon from './Icon'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -306,7 +307,9 @@ export default function Process() {
                             }
                       }
                     />
-                    <div className="text-xl mb-1">{step.emoji}</div>
+                    <div className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-accent2/10 text-accent2-d">
+                      <Icon name={step.icon} className="h-[18px] w-[18px]" />
+                    </div>
                     <div className="font-head font-bold mb-0.5">{step.title}</div>
                     <div className="text-muted text-xs leading-relaxed">{step.desc}</div>
                   </div>
@@ -410,15 +413,11 @@ export default function Process() {
 
         {/* Right: section text */}
         <div ref={headerRef} className="md:sticky md:top-40 self-start z-10">
-          <div className="section-label">The Journey</div>
+          <div className="section-label">{journeySection.label}</div>
           <h2 className="section-title">
-            From idea<br />to product.
+            {journeySection.titleLines[0]}<br />{journeySection.titleLines[1]}
           </h2>
-          <p className="section-sub">
-            Every project at Ciigus follows a proven path — from the first
-            conversation to a live, supported product. No guesswork, no
-            surprises.
-          </p>
+          <p className="section-sub">{journeySection.desc}</p>
         </div>
       </div>
     </section>
