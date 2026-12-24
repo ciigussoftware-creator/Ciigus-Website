@@ -30,19 +30,19 @@ function Calendar({ value, label, index, turning, onDone }) {
   }, [turning, pages.length, onDone])
 
   return (
-    <li className="flex w-[min(92px,calc((100%-2rem)/3))] flex-col items-center md:w-[108px]">
-      <div className="relative aspect-[108/116] w-full [container-type:inline-size] [perspective:600px]">
-        {/* The grey paper edge shows ~5px below the paper */}
-        <div className="absolute inset-x-0 bottom-0 h-[8%] rounded-b-[4px] bg-[#9aa5b5]" />
-        <div className="absolute inset-x-0 top-0 bottom-[4.3%] rounded-[4px] bg-[#eceff3]" />
-        <div className="absolute inset-x-0 top-0 bottom-[4.3%] flex items-center justify-center pt-[8%]">
-          {/* pt-[8%] sits the number slightly below centre, as in the design.
+    <li className="flex w-[min(84px,calc((100%-2rem)/3))] flex-col items-center md:w-[108px]">
+      {/* Phones 84x72 paper, 768px+ 108x96, plus a paper edge 4% of the height */}
+      <div className="relative aspect-[84/75] w-full [container-type:inline-size] [perspective:600px] md:aspect-[108/100]">
+        <div className="absolute inset-x-0 bottom-0 h-[8%] rounded-b-[4px] bg-[#263350]" />
+        <div className="absolute inset-x-0 top-0 bottom-[4%] rounded-[4px] border border-[#33425e] bg-[#16213a]" />
+        <div className="absolute inset-x-0 top-0 bottom-[4%] flex items-center justify-center pt-[6%]">
+          {/* pt-[6%] sits the number slightly below centre, as in the design.
               The final number is always in the HTML. While the pages are
               about to turn it waits hidden; data-cal-final lets the
               noscript rule show it at once when JavaScript is off */}
           <span
             data-cal-final=""
-            className={`font-head text-[53cqw] font-medium leading-none tracking-[-0.02em] text-[#101828] ${
+            className={`font-head text-[40.5cqw] font-medium leading-none tracking-[-0.02em] text-[#e8edf5] md:text-[42.6cqw] ${
               turning === null ? 'motion-safe:animate-cal-wait' : ''
             }`}
           >
@@ -53,18 +53,20 @@ function Calendar({ value, label, index, turning, onDone }) {
           <div
             key={n}
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 bottom-[4.3%] flex origin-top items-center justify-center rounded-[4px] bg-[#eceff3] pt-[8%] [backface-visibility:hidden] animate-cal-turn"
+            className="absolute inset-x-0 top-0 bottom-[4%] flex origin-top items-center justify-center rounded-[4px] border border-[#33425e] bg-[#16213a] pt-[6%] [backface-visibility:hidden] animate-cal-turn"
             style={{ zIndex: pages.length - k, animationDelay: `${delay(k)}s` }}
             onAnimationEnd={k === pages.length - 1 ? onDone : undefined}
           >
-            <span className="font-head text-[53cqw] font-medium leading-none tracking-[-0.02em] text-[#101828]">{n}</span>
+            <span className="font-head text-[40.5cqw] font-medium leading-none tracking-[-0.02em] text-[#e8edf5] md:text-[42.6cqw]">{n}</span>
           </div>
         ))}
         {/* Two wire rings over the top edge, drawn above the turning pages */}
-        <span aria-hidden="true" className="absolute top-[-6%] left-[24.5%] z-10 h-[12%] w-[3px] rounded-full bg-linear-to-b from-[#5d6676] to-[#b7bfca]" />
-        <span aria-hidden="true" className="absolute top-[-6%] right-[24.5%] z-10 h-[12%] w-[3px] rounded-full bg-linear-to-b from-[#5d6676] to-[#b7bfca]" />
+        <span aria-hidden="true" className="absolute top-[-6%] left-[24%] z-10 h-[13%] w-[2px] rounded-full bg-[#66758f]" />
+        <span aria-hidden="true" className="absolute top-[-6%] right-[24%] z-10 h-[13%] w-[2px] rounded-full bg-[#66758f]" />
       </div>
-      <span className="mt-3.5 text-center text-[0.875rem] leading-[1.35] text-[#c8d1e0] md:mt-4 md:text-[0.9375rem]">
+      {/* Phones put the video under only a 60% overlay; a tight halo in the hero's
+          own navy keeps the label at WCAG AA where a bright line passes behind it */}
+      <span className="mt-3 text-center text-[0.875rem] leading-[1.35] text-[#aab6c9] max-md:[text-shadow:0_0_2px_rgba(10,15,30,0.95),0_0_4px_rgba(10,15,30,0.9),0_0_8px_rgba(10,15,30,0.6)] md:text-[0.9375rem]">
         {label}
       </span>
     </li>

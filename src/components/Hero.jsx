@@ -261,7 +261,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <HeroCalendars stats={stats} className="mt-10 md:mt-12 hero:mt-0" />
+        {/* The dark calendars are shorter than the earlier white ones (phones
+            min(92px, a third) at 116/108 -> min(84px, a third) at 75/84, labels
+            2px closer; 768-1099px 20px). Where they follow the buttons, the padding
+            gives that height back, so the text and hero height stay exactly as before. */}
+        <HeroCalendars
+          stats={stats}
+          className="mt-10 pb-[calc(min(92px,(100%_-_2rem)/3)*1.0741_-_min(84px,(100%_-_2rem)/3)*0.8929_+_2px)] md:mt-12 md:pb-5 hero:mt-0 hero:pb-0"
+        />
       </div>
     </section>
   )
