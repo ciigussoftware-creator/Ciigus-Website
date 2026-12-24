@@ -10,13 +10,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 const COUNT = services.length
 const STEP_DEG = 360 / COUNT
-// How fast the ring turns, right to left. 6.7 deg/s: a card passes the front
-// every 6.7 s and a full turn takes about 54 s.
-const RING_SPEED_DEG_PER_S = 6.7
+// How fast the ring turns, right to left. 10 deg/s: a card passes the front
+// every 4.5 s and a full turn takes 36 s.
+const RING_SPEED_DEG_PER_S = 10
 // Time to slow to a stop or get back up to speed
 const EASE_SPEED_S = 0.4
-const ARROW_TURN_S = 0.7
-const HOLD_AFTER_USER_MS = 4000
+const ARROW_TURN_S = 0.55
+const HOLD_AFTER_USER_MS = 3000
 const SWIPE_PX = 40
 // The viewer sits this many radii in front of the ring, which sets how much
 // cards shrink as they go round: about 92% at 45 deg and 77% at 90 deg
@@ -25,6 +25,10 @@ const VIEW_DISTANCE = 3.3
 // place on the ring, so their text stays readable
 const TILT_DEG = 22
 const CARD_PERSPECTIVE = 1000
+// From 768px: the gap between the front card and the next one, and between
+// two cards sharing the front, for a 345px front card (scaled with the card)
+const FRONT_GAP_PX = 30
+const SHARED_GAP_PX = 48
 const pad = (n) => String(n).padStart(2, '0')
 
 // Angle in degrees wrapped to -180..180 (0 = front, positive = right)
@@ -34,6 +38,68 @@ const ramp = (v, from, to) => Math.min(1, Math.max(0, (v - from) / (to - from)))
 const toRad = (deg) => (deg * Math.PI) / 180
 // Seen from in front of the ring: further round is further away, so smaller
 const depthScale = (rad) => VIEW_DISTANCE / (VIEW_DISTANCE + 1 - Math.cos(rad))
+
+// On-screen half widths of a card of width w at deg degrees round the ring:
+// on the side towards the front (which the tilt brings nearer, so larger)
+// and on the side away from it
+function halves(w, deg) {
+  const half = (depthScale(toRad(deg)) * w) / 2
+  const tilt = toRad(Math.abs(TILT_DEG * Math.sin(toRad(deg))))
+  const flat = half * Math.cos(tilt)
+  const depth = half * Math.sin(tilt)
+  return { inner: (flat * CARD_PERSPECTIVE) / (CARD_PERSPECTIVE - depth), outer: (flat * CARD_PERSPECTIVE) / (CARD_PERSPECTIVE + depth) }
+}
+
+// A smooth curve through the points (xs, ys) that never overshoots between
+// them (monotone cubic, Fritsch-Carlson), so card spacing changes smoothly
+function monotoneCurve(xs, ys) {
+  const n = xs.length
+  const slopes = xs.slice(0, -1).map((x, i) => (ys[i + 1] - ys[i]) / (xs[i + 1] - x))
+  const m = ys.map((_, i) => (i === 0 ? slopes[0] : i === n - 1 ? slopes[n - 2] : slopes[i - 1] * slopes[i] <= 0 ? 0 : (2 * slopes[i - 1] * slopes[i]) / (slopes[i - 1] + slopes[i])))
+  slopes.forEach((d, i) => {
+    if (d === 0) return
+    const a = m[i] / d
+    const b = m[i + 1] / d
+    if (a * a + b * b > 9) {
+      const t = 3 / Math.hypot(a, b)
+      m[i] = t * a * d
+      m[i + 1] = t * b * d
+    }
+  })
+  return (x) => {
+    let i = 0
+    while (i < n - 2 && x > xs[i + 1]) i++
+    const h = xs[i + 1] - xs[i]
+    const t = (x - xs[i]) / h
+    const t2 = t * t
+    const t3 = t2 * t
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1]
+  }
+}
+
+// From 768px a card's distance from the middle follows a curve through set
+// points rather than a circle, which would leave wide gaps at the front: two
+// cards sharing the front (22.5 deg) sit SHARED_GAP_PX apart, the card at 45 deg
+// FRONT_GAP_PX from a centred front card, and the card at 90 deg reaches the
+// content edge (reach). Past 90 deg the curve mirrors back behind the edge card.
+function spreadCurve(w, reach) {
+  const k = w / 345
+  const x45 = Math.min(w / 2 + FRONT_GAP_PX * k + halves(w, 45).inner, reach - halves(w, 45).outer)
+  const x22 = Math.min(halves(w, 22.5).inner + (SHARED_GAP_PX * k) / 2, x45 * 0.75)
+  let x90 = Math.max(reach - halves(w, 90).outer, x45 + 1)
+  let x67 = x45 + 0.72 * (x90 - x45)
+  let curve
+  // Pull the outer points in until no card passes the content edge
+  for (let pass = 0; pass < 6; pass++) {
+    curve = monotoneCurve([0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180], [0, x22, x45, x67, x90, x67, x45, x22, 0])
+    let over = 0
+    for (let deg = 45; deg <= 130; deg += 0.5) over = Math.max(over, curve(deg) + halves(w, deg).outer - reach)
+    if (over <= 0.01) break
+    x90 -= over
+    x67 -= over
+  }
+  return curve
+}
 
 // The counter re-renders on its own, so the cards never re-render as the
 // ring turns. Services updates it through the setter it hands over.
@@ -120,8 +186,8 @@ export default function Services() {
     counterRef.current?.((c) => ({ ...c, index: i }))
   }, [])
 
-  // The radius is chosen so no card on its way round goes past the edge of
-  // the content (the heading's left edge, the View all button's right edge)
+  // Card positions are fitted so no card on its way round goes past the edge
+  // of the content (the heading's left edge, the View all button's right edge)
   ctl.measure = () => {
     const track = trackRef.current
     const slides = slidesRef.current
@@ -135,8 +201,13 @@ export default function Services() {
     const left = hb.left + parseFloat(hs.paddingLeft) - box.left
     const right = hb.right - parseFloat(hs.paddingRight) - box.left
     const reach = Math.min(centre - left, right - centre)
-    // A card's outer edge is at radius * sin * scale + half its turned width;
-    // the widest point comes a little before 90 deg
+    if (window.innerWidth >= 768) {
+      const spread = spreadCurve(w, reach)
+      geoRef.current = { w, centre, spread, cardPx: spread(STEP_DEG), naturals: slides.map((el) => el.offsetLeft + w / 2) }
+      return
+    }
+    // Phones: a circle. A card's outer edge is at radius * sin * scale + half
+    // its turned width; the widest point comes a little before 90 deg
     let radius = Infinity
     for (let deg = 5; deg <= 130; deg += 1) {
       const rad = toRad(deg)
@@ -162,7 +233,8 @@ export default function Services() {
       const rad = toRad(deg)
       const back = Math.abs(deg)
       const scale = depthScale(rad)
-      const x = Math.sin(rad) * geo.radius * scale + geo.centre - geo.naturals[i]
+      const offset = geo.spread ? Math.sign(deg) * geo.spread(back) : Math.sin(rad) * geo.radius * scale
+      const x = offset + geo.centre - geo.naturals[i]
       // A right-hand card's outer (right) edge turns away, as on a real ring
       const tilt = TILT_DEG * Math.sin(rad)
       el.style.transform = `translateX(${x.toFixed(2)}px) perspective(${CARD_PERSPECTIVE}px) rotateY(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`
@@ -476,7 +548,7 @@ export default function Services() {
             <div
               key={service.id}
               ref={(el) => (slidesRef.current[i] = el)}
-              className="relative w-[min(18rem,calc(100vw-5rem))] shrink-0"
+              className="relative w-[min(18rem,calc(100vw-5rem))] shrink-0 lg:w-[clamp(18rem,calc(11rem+10.94vw),21.5rem)]"
               onFocus={onSlideFocus(i)}
             >
               <Link
