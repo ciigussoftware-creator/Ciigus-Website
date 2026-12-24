@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -6,41 +6,113 @@ import { stats, heroDesc } from '../data/content'
 import CountUp from './CountUp'
 import { shouldReveal } from '../lib/motion'
 
-const VIDEO_SRC = '/assets/Video/Ciigus_hero.mp4'
+// Versioned names: vercel.json caches /assets/Video/* for a year, so a changed
+// file needs a new name (.v3 and so on), never the same one.
+const VIDEO_SRC = '/assets/Video/Ciigus_hero.v2.mp4'
+const POSTER_SRC = '/assets/Video/Ciigus_hero_poster.v2.webp'
+const READY_TIMEOUT_MS = 8000
+const STALL_LIMIT_MS = 1000
 
-// navigator.connection is Chromium-only; other browsers always play.
-// Don't treat '3g' as slow: Chrome derives it mostly from round-trip time, so
-// ordinary broadband with ~300ms international RTT (common in Sri Lanka)
-// reports '3g' and the video would never play.
-function shouldPlayVideo() {
+// Desktop only, and never when the visitor has asked for less motion or data.
+// navigator.connection exists only in Chromium browsers; elsewhere the video
+// is tried and the ready timeout and stall check below protect slow networks.
+function videoAllowed() {
   if (!window.matchMedia('(min-width: 768px)').matches) return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   const conn = navigator.connection
-  if (!conn) return true
-  return !conn.saveData && !['slow-2g', '2g'].includes(conn.effectiveType)
+  if (conn) {
+    if (conn.saveData) return false
+    if (['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return false
+    if (typeof conn.downlink === 'number' && conn.downlink < 5) return false
+  }
+  return true
 }
 
 export default function Hero() {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
+  const [videoVisible, setVideoVisible] = useState(false)
 
-  // Phones and reduced motion keep the poster. On desktop the video only starts
-  // downloading once the page has loaded, so it never competes with the content.
+  // The poster is always shown first and the text never waits for the video.
+  // After the page has loaded, the video downloads hidden and fades in only once
+  // it can play through. If it isn't ready in time, errors, can't autoplay or
+  // stalls while playing, it stops for good and the poster stays.
   useEffect(() => {
     const video = videoRef.current
-    if (!shouldPlayVideo()) return
-    let idle
-    const start = () => {
-      idle = (window.requestIdleCallback ?? setTimeout)(() => {
-        video.src = VIDEO_SRC
-        video.play().catch(() => {})
-      })
+    if (!videoAllowed()) return
+    let done = false
+    let idle, readyTimer, watchdog
+    const listeners = []
+    const on = (type, fn, options) => {
+      video.addEventListener(type, fn, options)
+      listeners.push(() => video.removeEventListener(type, fn, options))
     }
-    if (document.readyState === 'complete') start()
-    else window.addEventListener('load', start, { once: true })
+    const stopTimers = () => {
+      clearTimeout(readyTimer)
+      clearInterval(watchdog)
+      listeners.forEach((remove) => remove())
+    }
+
+    const giveUp = () => {
+      if (done) return
+      done = true
+      stopTimers()
+      setVideoVisible(false)
+      video.pause()
+      // Removing the source and reloading cancels any download in progress
+      video.removeAttribute('src')
+      video.load()
+    }
+
+    // Playing but no progress for over a second means it has stalled
+    const watchForStalls = () => {
+      let lastTime = video.currentTime
+      let lastProgress = performance.now()
+      watchdog = setInterval(() => {
+        // Browsers pause background tabs; that isn't a stall
+        if (document.hidden || video.paused || video.currentTime !== lastTime) {
+          lastTime = video.currentTime
+          lastProgress = performance.now()
+        } else if (performance.now() - lastProgress > STALL_LIMIT_MS) {
+          giveUp()
+        }
+      }, 250)
+    }
+
+    const play = () => {
+      clearTimeout(readyTimer)
+      video
+        .play()
+        .then(() => {
+          if (done) return
+          setVideoVisible(true)
+          watchForStalls()
+        })
+        .catch(giveUp)
+    }
+
+    const load = () => {
+      if (done) return
+      on('canplaythrough', play, { once: true })
+      on('error', giveUp)
+      readyTimer = setTimeout(giveUp, READY_TIMEOUT_MS)
+      video.preload = 'auto'
+      video.src = VIDEO_SRC
+      video.load()
+    }
+
+    const afterLoad = () => {
+      idle = (window.requestIdleCallback ?? setTimeout)(load)
+    }
+    if (document.readyState === 'complete') afterLoad()
+    else window.addEventListener('load', afterLoad, { once: true })
+
     return () => {
-      window.removeEventListener('load', start)
+      done = true
+      stopTimers()
+      window.removeEventListener('load', afterLoad)
       ;(window.cancelIdleCallback ?? clearTimeout)(idle)
+      video.pause()
     }
   }, [])
 
@@ -87,16 +159,29 @@ export default function Hero() {
         backgroundColor: '#0a0f1e',
       }}
     >
+      {/* The poster is its own layer, so it shows straight away and stays
+          whenever the video is hidden */}
+      <img
+        src={POSTER_SRC}
+        alt=""
+        aria-hidden="true"
+        width="1280"
+        height="720"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ zIndex: 0 }}
+      />
       <video
         ref={videoRef}
         preload="none"
-        poster="/assets/Video/Ciigus_hero_poster.webp"
         muted
         loop
         playsInline
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 w-full h-full object-cover"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+          videoVisible ? 'opacity-100' : 'opacity-0'
+        }`}
         style={{ zIndex: 0 }}
       />
 
