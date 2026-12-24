@@ -8,24 +8,24 @@ import { shouldReveal } from '../lib/motion'
 
 // Versioned names: vercel.json caches /assets/Video/* for a year, so a changed
 // file needs a new name (.v3 and so on), never the same one.
-const VIDEO_SRC = '/assets/Video/Ciigus_hero.v2.mp4'
+const DESKTOP_VIDEO_SRC = '/assets/Video/Ciigus_hero.v2.mp4'
+// Portrait 360x640 crop of the same footage, for phones
+const PHONE_VIDEO_SRC = '/assets/Video/Ciigus_hero_mobile.v1.mp4'
 const POSTER_SRC = '/assets/Video/Ciigus_hero_poster.v2.webp'
 const READY_TIMEOUT_MS = 8000
 const STALL_LIMIT_MS = 1000
 
-// Desktop only, and never when the visitor has asked for less motion or data.
-// navigator.connection exists only in Chromium browsers; elsewhere the video
-// is tried and the ready timeout and stall check below protect slow networks.
-function videoAllowed() {
-  if (!window.matchMedia('(min-width: 768px)').matches) return false
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+// Which video to try, or null for the poster only. Never when the visitor has
+// asked for less motion or data, or the browser reports a slow connection.
+// navigator.connection exists only in Chromium browsers, and its downlink
+// estimate is too rough to judge good connections by, so everything else is
+// left to the ready timeout and stall check below.
+function videoSource() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null
   const conn = navigator.connection
-  if (conn) {
-    if (conn.saveData) return false
-    if (['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return false
-    if (typeof conn.downlink === 'number' && conn.downlink < 5) return false
-  }
-  return true
+  if (conn?.saveData) return null
+  if (['slow-2g', '2g', '3g'].includes(conn?.effectiveType)) return null
+  return window.matchMedia('(min-width: 768px)').matches ? DESKTOP_VIDEO_SRC : PHONE_VIDEO_SRC
 }
 
 export default function Hero() {
@@ -39,7 +39,8 @@ export default function Hero() {
   // stalls while playing, it stops for good and the poster stays.
   useEffect(() => {
     const video = videoRef.current
-    if (!videoAllowed()) return
+    const source = videoSource()
+    if (!source) return
     let done = false
     let idle, readyTimer, watchdog
     const listeners = []
@@ -96,8 +97,16 @@ export default function Hero() {
       on('canplaythrough', play, { once: true })
       on('error', giveUp)
       readyTimer = setTimeout(giveUp, READY_TIMEOUT_MS)
+      // iOS only autoplays inline video that is muted as a property, not just
+      // as an attribute (React doesn't render the muted attribute either)
+      video.muted = true
+      video.defaultMuted = true
+      video.setAttribute('muted', '')
+      video.playsInline = true
+      video.setAttribute('playsinline', '')
+      video.setAttribute('webkit-playsinline', '')
       video.preload = 'auto'
-      video.src = VIDEO_SRC
+      video.src = source
       video.load()
     }
 
@@ -168,7 +177,7 @@ export default function Hero() {
         width="1280"
         height="720"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover motion-safe:animate-poster-drift"
         style={{ zIndex: 0 }}
       />
       <video
@@ -179,7 +188,7 @@ export default function Hero() {
         playsInline
         aria-hidden="true"
         tabIndex={-1}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+        className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
           videoVisible ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ zIndex: 0 }}
