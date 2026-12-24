@@ -2,15 +2,10 @@ import { useRef } from 'react'
 import { techStack } from '../data/content'
 import useOnScreen from '../hooks/useOnScreen'
 
-// The second row starts halfway through the list, so the rows don't line up.
-const half = Math.ceil(techStack.length / 2)
-const rows = [techStack, [...techStack.slice(half), ...techStack.slice(0, half)]]
-
 // Each set is at least as wide as the screen, so two sets always cover the
-// loop. Only the first set of the first row is read out; every repeat is
-// hidden from screen readers. With reduced motion only that first set shows,
-// wrapped and still.
-function LogoSet({ items, copy = false }) {
+// loop. The second set only exists for the loop: hidden from screen readers,
+// and from everyone when reduced motion is on (the first set then wraps).
+function LogoSet({ copy = false }) {
   return (
     <ul
       aria-hidden={copy || undefined}
@@ -18,7 +13,7 @@ function LogoSet({ items, copy = false }) {
         copy ? 'motion-reduce:hidden' : ''
       }`}
     >
-      {items.map((item) => (
+      {techStack.map((item) => (
         <li key={item.name} className="group flex shrink-0 items-center gap-2">
           <img
             src={item.logo}
@@ -42,20 +37,13 @@ export default function TechMarquee() {
 
   return (
     <div ref={stripRef} data-running={onScreen || undefined} className="overflow-hidden border-b border-border bg-white py-5">
-      {/* The rows only run near the screen and stop while hovered; without
-          JavaScript they stay still. The mask fades both edges. */}
-      <div className="flex flex-col gap-4 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] motion-reduce:[mask-image:none]">
-        {rows.map((items, row) => (
-          <div
-            key={row}
-            className={`flex w-max animate-scroll [animation-play-state:paused] [[data-running]:not(:hover)_&]:[animation-play-state:running] motion-reduce:w-full motion-reduce:animate-none ${
-              row ? '[animation-direction:reverse] [animation-duration:52s] motion-reduce:hidden' : '[animation-duration:44s]'
-            }`}
-          >
-            <LogoSet items={items} copy={row > 0} />
-            <LogoSet items={items} copy />
-          </div>
-        ))}
+      {/* The row only runs near the screen and stops while hovered; without
+          JavaScript it stays still. The mask fades both edges. */}
+      <div className="[mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] motion-reduce:[mask-image:none]">
+        <div className="flex w-max animate-scroll [animation-duration:44s] [animation-play-state:paused] [[data-running]:not(:hover)_&]:[animation-play-state:running] motion-reduce:w-full motion-reduce:animate-none">
+          <LogoSet />
+          <LogoSet copy />
+        </div>
       </div>
     </div>
   )
