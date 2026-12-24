@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { stats, heroDesc } from '../data/content'
-import CountUp from './CountUp'
+import HeroCalendars from './HeroCalendars'
 import { shouldReveal } from '../lib/motion'
 
 // Versioned names: vercel.json caches /assets/Video/* for a year, so a changed
@@ -30,6 +30,9 @@ function videoSource() {
   if (['slow-2g', '2g', '3g'].includes(conn?.effectiveType)) return null
   return window.matchMedia('(min-width: 768px)').matches ? DESKTOP_VIDEO_SRC : PHONE_VIDEO_SRC
 }
+
+const buttonSize =
+  'inline-flex min-h-12 flex-1 basis-[9rem] items-center justify-center whitespace-nowrap !px-3 md:min-h-[3.25rem] md:flex-none md:basis-auto md:!px-8 md:!text-[1.0625rem]'
 
 export default function Hero() {
   const sectionRef = useRef(null)
@@ -162,12 +165,12 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
+      className="items-start md:items-center"
       style={{
         position: 'relative',
         minHeight: '100vh',
         overflow: 'hidden',
         display: 'flex',
-        alignItems: 'center',
         backgroundColor: '#0a0f1e',
       }}
     >
@@ -220,59 +223,45 @@ export default function Hero() {
         }}
       />
 
-      <div style={{ position: 'relative', zIndex: 2, width: '100%', paddingTop: '200px', paddingBottom: '80px' }} className="flex items-center">
-        <div className="relative z-10 flex flex-col justify-center pb-6 px-6 md:pb-8 md:px-[1.2rem] pb-24 md:pb-20 ml-3 md:w-[55%] min-w-0">
-          <h1 className="font-head text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-[-2px] md:tracking-[-1px] max-w-205 mb-4 -mt-2 ml-3">
-            We build software<br />
-            that moves <span
-              className="bg-clip-text text-transparent motion-safe:animate-gradient-wave"
-              style={{
-                backgroundImage: 'linear-gradient(90deg, #d5e73c, #00ba9c, #0095fc, #00ba9c, #d5e73c)',
-                backgroundSize: '300% 100%',
-              }}
-            >businesses</span><br />
-            forward.
+      {/* One container lined up with the navbar's content: the navbar is
+          min(95%, 1400px) wide with 24px padding. Phones stack from the top;
+          768-1099px puts the calendars under the buttons; 1100px+ is two
+          columns. The headline's width is in em, so it breaks the same way
+          at every size. */}
+      <div className="relative z-[2] w-full px-6 pt-[7.5rem] pb-24 md:mx-auto md:w-[calc(min(95%,1400px)-3rem)] md:px-0 md:pt-32 md:pb-12 hero:grid hero:grid-cols-[minmax(0,1fr)_auto] hero:items-center hero:gap-10">
+        <div className="min-w-0">
+          <h1 className="max-w-[10.9em] font-head text-[clamp(2rem,10.25vw,2.5rem)] font-extrabold leading-[1.13] tracking-[-1px] text-white md:text-[clamp(3rem,6.5vw,4rem)] hero:text-[clamp(3rem,calc(8.6vw-2.8rem),4.5rem)]">
+            {/* From 768px the three lines can't re-wrap, so the web font
+                swapping in never moves them; phones wrap naturally */}
+            <span className="md:block md:whitespace-nowrap">We build software that</span>{' '}
+            <span className="md:block md:whitespace-nowrap">
+              moves <span
+                className="bg-clip-text text-transparent motion-safe:animate-gradient-wave"
+                style={{
+                  backgroundImage: 'linear-gradient(90deg, #d5e73c, #00ba9c, #0095fc, #00ba9c, #d5e73c)',
+                  backgroundSize: '300% 100%',
+                }}
+              >businesses</span>
+            </span>{' '}
+            <span className="md:block">forward.</span>
           </h1>
 
-          <p data-hero="desc" className="text-[1rem] md:text-[0.95rem] text-[#a8b3cc] max-w-130 mb-0 font-light leading-[1.7]">
+          <p data-hero="desc" className="mt-7 max-w-[35rem] text-[1.0625rem] font-light leading-[1.6] text-[#a8b3cc] md:text-[1.25rem]">
             {heroDesc}
           </p>
 
-          <div data-hero="cta" className="flex flex-wrap gap-4 mt-6">
-            <Link to="/services" className="btn-primary">
+          {/* Side by side while each fits (9rem); otherwise they stack */}
+          <div data-hero="cta" className="mt-6 flex flex-wrap gap-3 md:mt-9 md:gap-4">
+            <Link to="/services" className={`btn-primary ${buttonSize}`}>
               Explore Services
             </Link>
-            <Link to="/contact" className="btn-outline !border-[#e2e8f0]/30 !text-[#e2e8f0] hover:!text-white hover:!border-white/60">
+            <Link to="/contact" className={`btn-outline ${buttonSize} !font-semibold !border-[#e2e8f0]/30 !text-[#e2e8f0] hover:!text-white hover:!border-white/60`}>
               Start a Project
             </Link>
           </div>
-
-          <div data-hero="stats" className="flex md:hidden gap-8 mt-6">
-            {stats.map((s) => (
-              <div key={s.lbl} className="text-center">
-                <CountUp value={s.val} className="block font-head text-2xl sm:text-3xl font-bold text-white" />
-                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">
-                  <span className="sr-only">{s.val} </span>
-                  {s.lbl}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div data-hero="stats" className="hidden md:flex self-center relative z-10 md:w-[40%] min-w-0 h-[300px] mr-8 lg:mr-16 ml-auto">
-          <div className="flex h-full w-full flex-col items-center justify-center gap-8">
-            {stats.map((s) => (
-              <div key={s.lbl} className="text-center">
-                <CountUp value={s.val} className="block font-head text-2xl sm:text-3xl font-bold text-white" />
-                <div className="text-[0.7rem] sm:text-[0.82rem] text-[#a8b3cc] mt-0.5">
-                  <span className="sr-only">{s.val} </span>
-                  {s.lbl}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <HeroCalendars stats={stats} className="mt-10 md:mt-12 hero:mt-0" />
       </div>
     </section>
   )
