@@ -8,10 +8,13 @@ import { shouldReveal } from '../lib/motion'
 
 // Versioned names: vercel.json caches /assets/Video/* for a year, so a changed
 // file needs a new name (.v3 and so on), never the same one.
-const DESKTOP_VIDEO_SRC = '/assets/Video/Ciigus_hero.v2.mp4'
-// Portrait 360x640 crop of the same footage, for phones
-const PHONE_VIDEO_SRC = '/assets/Video/Ciigus_hero_mobile.v1.mp4'
-const POSTER_SRC = '/assets/Video/Ciigus_hero_poster.v2.webp'
+// An 8 s seamless loop of the original's opening circuit scene at its own
+// resolution and frame rate; the phone file is a 404x720 portrait crop of it.
+// Each poster is its video's first frame, so the switch to video doesn't show.
+const DESKTOP_VIDEO_SRC = '/assets/Video/Ciigus_hero.v3.mp4'
+const PHONE_VIDEO_SRC = '/assets/Video/Ciigus_hero_mobile.v2.mp4'
+const DESKTOP_POSTER_SRC = '/assets/Video/Ciigus_hero_poster.v3.webp'
+const PHONE_POSTER_SRC = '/assets/Video/Ciigus_hero_poster_mobile.v1.webp'
 const READY_TIMEOUT_MS = 8000
 const STALL_LIMIT_MS = 1000
 
@@ -170,16 +173,20 @@ export default function Hero() {
     >
       {/* The poster is its own layer, so it shows straight away and stays
           whenever the video is hidden */}
-      <img
-        src={POSTER_SRC}
-        alt=""
-        aria-hidden="true"
-        width="1280"
-        height="720"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover motion-safe:animate-poster-drift"
-        style={{ zIndex: 0 }}
-      />
+      {/* Same 768px split as videoSource() */}
+      <picture>
+        <source media="(max-width: 767px)" srcSet={PHONE_POSTER_SRC} width="404" height="720" />
+        <img
+          src={DESKTOP_POSTER_SRC}
+          alt=""
+          aria-hidden="true"
+          width="1280"
+          height="720"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover motion-safe:animate-poster-drift"
+          style={{ zIndex: 0 }}
+        />
+      </picture>
       <video
         ref={videoRef}
         preload="none"
