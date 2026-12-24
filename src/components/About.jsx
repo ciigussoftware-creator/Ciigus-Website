@@ -3,7 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { homeAbout, roles, values } from "../data/content";
 import FadeUp from "./FadeUp";
+import TeamGlobe from "./TeamGlobe";
 import ValueCard from "./ValueCard";
+import { shouldReveal } from "../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +21,7 @@ export default function About() {
   const cardsRef = useRef([]);
 
   useEffect(() => {
+    if (!shouldReveal(gridRef.current)) return;
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -45,30 +48,25 @@ export default function About() {
 
   return (
     <section className="section-alt py-24 px-10 md:py-16 md:px-5" id="about">
-      <FadeUp>
-        <div className="section-label">{homeAbout.label}</div>
-        <h2 className="section-title">
-          {homeAbout.titleLines[0]}
-          <br />
-          {homeAbout.titleLines[1]}
-        </h2>
-        <p className="section-sub">{homeAbout.desc}</p>
-      </FadeUp>
+      {/* From 1024px the role labels sit in a ring around the globe, to the
+          right of the text; smaller screens put the globe under the text */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-center lg:gap-12">
+        <FadeUp>
+          <div className="section-label">{homeAbout.label}</div>
+          <h2 className="section-title">
+            {homeAbout.titleLines[0]}
+            <br />
+            {homeAbout.titleLines[1]}
+          </h2>
+          <p className="section-sub">{homeAbout.desc}</p>
+        </FadeUp>
 
-      <FadeUp delay={0.15} className="flex flex-wrap gap-[0.6rem] mt-8 mb-12">
-        {roles.map((role) => (
-          <div
-            className="bg-faint border border-border rounded-full py-[0.35rem] px-4 text-[0.82rem] text-muted transition-all duration-200 ease-in-out hover:border-accent2/50 hover:text-text hover:-translate-y-0.5"
-            key={role}
-          >
-            {role}
-          </div>
-        ))}
-      </FadeUp>
+        <TeamGlobe roles={roles} />
+      </div>
 
       <div
         ref={gridRef}
-        className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4"
+        className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
       >
         {values.map((val, i) => (
           <ValueCard
