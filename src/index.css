@@ -48,6 +48,13 @@
   --animate-gradient-wave: gradient-wave 7s linear infinite;
   --animate-glow-drift: glow-drift 16s ease-in-out infinite alternate;
   --animate-grid-pan: grid-pan 24s linear infinite;
+  --animate-poster-drift: poster-drift 30s ease-in-out infinite alternate;
+}
+
+/* The hero poster's slow zoom: transform only, used with motion-safe: */
+@keyframes poster-drift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
 }
 
 @keyframes glow-drift {
