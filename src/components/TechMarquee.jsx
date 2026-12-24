@@ -1,9 +1,16 @@
+import { useRef } from 'react'
 import { techStack } from '../data/content'
+import useOnScreen from '../hooks/useOnScreen'
+
+// The second row starts halfway through the list, so the rows don't line up.
+const half = Math.ceil(techStack.length / 2)
+const rows = [techStack, [...techStack.slice(half), ...techStack.slice(0, half)]]
 
 // Each set is at least as wide as the screen, so two sets always cover the
-// loop. The second set only exists for the loop: hidden from screen readers,
-// and from everyone when reduced motion is on (the first set then wraps).
-function LogoSet({ copy = false }) {
+// loop. Only the first set of the first row is read out; every repeat is
+// hidden from screen readers. With reduced motion only that first set shows,
+// wrapped and still.
+function LogoSet({ items, copy = false }) {
   return (
     <ul
       aria-hidden={copy || undefined}
@@ -11,7 +18,7 @@ function LogoSet({ copy = false }) {
         copy ? 'motion-reduce:hidden' : ''
       }`}
     >
-      {techStack.map((item) => (
+      {items.map((item) => (
         <li key={item.name} className="group flex shrink-0 items-center gap-2">
           <img
             src={item.logo}
@@ -30,11 +37,25 @@ function LogoSet({ copy = false }) {
 }
 
 export default function TechMarquee() {
+  const stripRef = useRef(null)
+  const onScreen = useOnScreen(stripRef)
+
   return (
-    <div className="overflow-hidden border-b border-border bg-white py-5">
-      <div className="flex w-max animate-scroll [animation-duration:40s] motion-reduce:w-full motion-reduce:animate-none">
-        <LogoSet />
-        <LogoSet copy />
+    <div ref={stripRef} data-running={onScreen || undefined} className="overflow-hidden border-b border-border bg-white py-5">
+      {/* The rows only run near the screen and stop while hovered; without
+          JavaScript they stay still. The mask fades both edges. */}
+      <div className="flex flex-col gap-4 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] motion-reduce:[mask-image:none]">
+        {rows.map((items, row) => (
+          <div
+            key={row}
+            className={`flex w-max animate-scroll [animation-play-state:paused] [[data-running]:not(:hover)_&]:[animation-play-state:running] motion-reduce:w-full motion-reduce:animate-none ${
+              row ? '[animation-direction:reverse] [animation-duration:52s] motion-reduce:hidden' : '[animation-duration:44s]'
+            }`}
+          >
+            <LogoSet items={items} copy={row > 0} />
+            <LogoSet items={items} copy />
+          </div>
+        ))}
       </div>
     </div>
   )
