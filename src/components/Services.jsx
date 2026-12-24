@@ -516,11 +516,13 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Counter, then previous / Pause / next, centred under the cards.
+        {/* Previous / Pause / next, then the counter. From 640px the buttons sit
+            exactly centred under the cards, with the counter to their right;
+            phones centre the whole row, and below 380px Pause shows only its
+            icon (the label stays for screen readers) so it fits on one line.
             Shown once JavaScript runs; the space is kept so nothing moves. */}
-        <div className={`mt-6 flex flex-wrap items-center justify-center gap-3 px-6 ${mode ? '' : 'invisible'}`}>
-          <Counter store={counterRef} />
-          <div className="flex items-center gap-3">
+        <div className={`mt-6 flex items-center justify-center gap-2 px-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-6 ${mode ? '' : 'invisible'}`}>
+          <div className="flex items-center gap-2 sm:col-start-2 sm:gap-3">
             <button type="button" onClick={() => step(-1)} aria-label={servicesSection.previous} className={controlClass}>
               <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M10 3 5 8l5 5" />
@@ -531,7 +533,7 @@ export default function Services() {
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
                   {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />}
                 </svg>
-                {paused ? servicesSection.play : servicesSection.pause}
+                <span className="sr-only min-[380px]:not-sr-only">{paused ? servicesSection.play : servicesSection.pause}</span>
               </button>
             )}
             <button type="button" onClick={() => step(1)} aria-label={servicesSection.next} className={controlClass}>
@@ -539,6 +541,9 @@ export default function Services() {
                 <path d="m6 3 5 5-5 5" />
               </svg>
             </button>
+          </div>
+          <div className="sm:justify-self-start">
+            <Counter store={counterRef} />
           </div>
         </div>
       </div>
