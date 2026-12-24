@@ -9,17 +9,80 @@ import useOnScreen from '../hooks/useOnScreen'
 gsap.registerPlugin(ScrollTrigger)
 
 const COUNT = services.length
-const TURN_EVERY_S = 4
-const TURN_S = 0.8
+const AUTO_EVERY_MS = 2800
+const AFTER_USER_MS = 4000
+const RESUME_MS = 500
+const AUTO_TURN_S = 0.6
+const USER_TURN_S = 0.45
 const SWIPE_PX = 40
+// Space between the front card and its neighbours, from 768px
+const GAP_PX = 20
+const PERSPECTIVE = 1100
 const pad = (n) => String(n).padStart(2, '0')
 
-// Where a card sits at distance a (0 = front) from the front card, w = card width.
-// Desktop: about five cards on a curve, turning away and shrinking. Phones:
-// one card with the edges of its neighbours, tilted gently.
-const CURVES = {
-  desktop: { x: (a, w) => w * (0.6 * a - 0.065 * a * a), angle: 24, shrink: 0.13, fade: 0.18, shown: 2, gone: 2.6, perspective: 1100 },
-  phone: { x: (a, w) => a * (w * 0.943 + 12), angle: 10, shrink: 0.1, fade: 0.35, shown: 1, gone: 1.6, perspective: 900 },
+// How a card looks at each distance from the front card (a = 0): tilt in
+// degrees, size, and how much a veil of the page colour fades it. The last
+// stop is where a card leaving the view has faded out. Desktop shows five
+// cards, 768-1023px three, phones the front card and its neighbours' edges.
+const LOOKS = {
+  desktop: [
+    { a: 0, angle: 0, scale: 1, veil: 0 },
+    { a: 1, angle: 18, scale: 0.92, veil: 0.15 },
+    { a: 2, angle: 30, scale: 0.8, veil: 0.3 },
+    { a: 2.6, angle: 34, scale: 0.76, veil: 0.3, gone: true },
+  ],
+  tablet: [
+    { a: 0, angle: 0, scale: 1, veil: 0 },
+    { a: 1, angle: 18, scale: 0.92, veil: 0.15 },
+    { a: 1.6, angle: 24, scale: 0.86, veil: 0.15, gone: true },
+  ],
+  phone: [
+    { a: 0, angle: 0, scale: 1, veil: 0 },
+    { a: 1, angle: 10, scale: 0.9, veil: 0.35 },
+    { a: 1.6, angle: 16, scale: 0.84, veil: 0.35, gone: true },
+  ],
+}
+
+// Half the on-screen width of a card of width w turned by angle, on the side
+// nearer the front card (inner, which the perspective makes larger) and away from it
+function halves(w, { angle, scale }) {
+  const rad = (angle * Math.PI) / 180
+  const half = (scale * w) / 2
+  const flat = half * Math.cos(rad)
+  const depth = half * Math.sin(rad)
+  return { inner: (flat * PERSPECTIVE) / (PERSPECTIVE - depth), outer: (flat * PERSPECTIVE) / (PERSPECTIVE + depth) }
+}
+
+// Horizontal centre of the card at each stop. From 768px the outermost cards
+// reach the edges of the content (heading to Pause button) and the cards next
+// to the front one keep GAP_PX clear of it; phones keep their spacing.
+function placeStops(size, w, reach) {
+  const stops = LOOKS[size].map((stop) => ({ ...stop, x: 0 }))
+  if (size === 'phone') {
+    stops[1].x = w * 0.943 + 12
+    stops[2].x = stops[1].x * 1.6
+    return stops
+  }
+  const inner = halves(w, stops[1])
+  stops[1].x = Math.min(w / 2 + GAP_PX + inner.inner, reach - inner.outer)
+  if (size === 'desktop') {
+    stops[2].x = Math.max(stops[1].x + 1, reach - halves(w, stops[2]).outer)
+  }
+  const last = stops.length - 1
+  stops[last].x = stops[last - 1].x + 12
+  return stops
+}
+
+function lookAt(stops, a) {
+  const last = stops[stops.length - 1]
+  if (a >= last.a) return { ...last, opacity: 0 }
+  let k = 0
+  while (a > stops[k + 1].a) k++
+  const from = stops[k]
+  const to = stops[k + 1]
+  const t = (a - from.a) / (to.a - from.a)
+  const mix = (key) => from[key] + (to[key] - from[key]) * t
+  return { x: mix('x'), angle: mix('angle'), scale: mix('scale'), veil: mix('veil'), opacity: to.gone ? 1 - t : 1 }
 }
 
 const wrap = (d) => {
@@ -38,14 +101,19 @@ export default function Services() {
   const posRef = useRef({ value: 0 })
   // Where the cards are heading, so quick clicks add up
   const targetRef = useRef(0)
-  // Time since the last turn; any move, automatic or not, starts it again
-  const elapsedRef = useRef(0)
+  // When the next automatic turn is due, and when someone last moved it
+  const dueRef = useRef(0)
+  const userAtRef = useRef(-Infinity)
+  const resumeSoonRef = useRef(false)
   const tweenRef = useRef(null)
-  const holdRef = useRef({ hover: false, focus: false })
+  const hoverRef = useRef(-1)
+  const focusRef = useRef(false)
+  const heldRef = useRef(false)
   const dragRef = useRef(null)
   const suppressClickRef = useRef(false)
   const indexRef = useRef(0)
-  const desktopQueryRef = useRef(null)
+  // Card geometry, measured on resize only, so turning never reads layout
+  const geoRef = useRef(null)
   // The pre-rendered HTML (and JavaScript off) is a plain swipeable row. After
   // hydration it becomes the carousel, or stays a row with reduced motion.
   // Cards keep their place in the layout either way; the carousel only moves
@@ -86,50 +154,81 @@ export default function Services() {
     setMode(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'row' : 'carousel')
   }, [])
 
-  const curve = () => {
-    desktopQueryRef.current ??= window.matchMedia('(min-width: 768px)')
-    return CURVES[desktopQueryRef.current.matches ? 'desktop' : 'phone']
-  }
+  // Autoplay holds while the mouse is over the front card (not the side
+  // cards) or something in the carousel has keyboard focus. When the hold
+  // ends, the next turn comes within RESUME_MS.
+  const updateHeld = useCallback(() => {
+    const next = hoverRef.current === indexRef.current || focusRef.current
+    if (heldRef.current && !next) resumeSoonRef.current = true
+    heldRef.current = next
+    setHeld(next)
+  }, [])
 
-  const setFront = useCallback((i) => {
-    if (i === indexRef.current) return
-    indexRef.current = i
-    setIndex(i)
+  const setFront = useCallback(
+    (i) => {
+      if (i === indexRef.current) return
+      indexRef.current = i
+      setIndex(i)
+      updateHeld()
+    },
+    [updateHeld],
+  )
+
+  const measure = useCallback(() => {
+    const track = trackRef.current
+    const slides = slidesRef.current
+    if (!track || !slides[0]) return
+    const width = window.innerWidth
+    const size = width >= 1024 ? 'desktop' : width >= 768 ? 'tablet' : 'phone'
+    const w = slides[0].offsetWidth
+    const box = track.getBoundingClientRect()
+    const centre = track.clientWidth / 2
+    // Content edges: the heading's left edge and the Pause button's right edge
+    const header = headerRef.current
+    const left = header.firstElementChild.getBoundingClientRect().left - box.left
+    const right = header.lastElementChild.getBoundingClientRect().right - box.left
+    const reach = Math.min(centre - left, right - centre)
+    geoRef.current = { w, centre, naturals: slides.map((el) => el.offsetLeft + w / 2), stops: placeStops(size, w, reach) }
   }, [])
 
   // Places every card for the current (fractional) position
   const render = useCallback(() => {
-    const track = trackRef.current
-    const slides = slidesRef.current
-    if (!track || !slides[0]) return
-    const { x: curveX, ...shape } = curve()
-    const w = slides[0].offsetWidth
-    const centre = track.clientWidth / 2
+    const geo = geoRef.current
+    if (!geo) return
     const pos = posRef.current.value
-    slides.forEach((el, i) => {
+    slidesRef.current.forEach((el, i) => {
       const d = wrap(i - pos)
-      const a = Math.min(Math.abs(d), shape.gone)
-      // Side cards stay solid (so the cards behind can't show through) and
-      // fade towards the page colour under a veil; the outermost fade out
-      const veil = shape.fade * Math.min(a, shape.shown)
-      const opacity = a <= shape.shown ? 1 : 1 - (a - shape.shown) / (shape.gone - shape.shown)
-      const x = Math.sign(d) * curveX(Math.abs(d), w) + centre - (el.offsetLeft + w / 2)
-      el.style.transform = `translateX(${x.toFixed(2)}px) perspective(${shape.perspective}px) rotateY(${(Math.sign(d) * a * shape.angle).toFixed(2)}deg) scale(${(1 - shape.shrink * a).toFixed(4)})`
-      el.style.opacity = opacity.toFixed(3)
-      el.lastElementChild.style.opacity = veil.toFixed(3)
-      el.style.zIndex = String(100 - Math.round(a * 10))
+      const a = Math.abs(d)
+      const side = Math.sign(d)
+      const look = lookAt(geo.stops, a)
+      const x = side * look.x + geo.centre - geo.naturals[i]
+      el.style.transform = `translateX(${x.toFixed(2)}px) perspective(${PERSPECTIVE}px) rotateY(${(side * look.angle).toFixed(2)}deg) scale(${look.scale.toFixed(4)})`
+      // Side cards stay solid, so the cards behind can't show through, and
+      // fade towards the page colour under a veil
+      el.style.opacity = look.opacity.toFixed(3)
+      el.lastElementChild.style.opacity = look.veil.toFixed(3)
+      el.style.zIndex = String(100 - Math.round(Math.min(a, 9) * 10))
       // Cards out of view can't be focused or clicked
-      el.inert = Math.abs(d) > shape.shown + 0.25
+      el.inert = look.opacity < 0.5
     })
     setFront(((Math.round(pos) % COUNT) + COUNT) % COUNT)
   }, [setFront])
 
+  // user: an arrow, swipe, click or key, which turns faster and then waits
+  // longer before the carousel moves by itself again
   const goTo = useCallback(
-    (target) => {
+    (target, user = true) => {
+      const now = performance.now()
       targetRef.current = target
-      elapsedRef.current = 0
+      if (user) userAtRef.current = now
+      dueRef.current = now + (user ? AFTER_USER_MS : AUTO_EVERY_MS)
       tweenRef.current?.kill()
-      tweenRef.current = gsap.to(posRef.current, { value: target, duration: TURN_S, ease: 'power2.inOut', onUpdate: render })
+      tweenRef.current = gsap.to(posRef.current, {
+        value: target,
+        duration: user ? USER_TURN_S : AUTO_TURN_S,
+        ease: user ? 'power2.out' : 'power2.inOut',
+        onUpdate: render,
+      })
     },
     [render],
   )
@@ -145,33 +244,36 @@ export default function Services() {
     [goTo, mode],
   )
 
-  // Carousel: start from the first card, and re-place cards on resize
+  // Carousel: start from the first card, and measure and re-place cards on resize
   useIsomorphicLayoutEffect(() => {
     if (!carousel) return
     const track = trackRef.current
     track.scrollLeft = 0
-    render()
-    const observer = new ResizeObserver(render)
+    const update = () => {
+      measure()
+      render()
+    }
+    update()
+    const observer = new ResizeObserver(update)
     observer.observe(track)
     return () => {
       observer.disconnect()
       tweenRef.current?.kill()
     }
-  }, [carousel, render])
+  }, [carousel, measure, render])
 
-  // Turns one card every few seconds while it is on screen and nobody is
-  // hovering, focusing or has paused it. Nothing runs off screen.
+  // Turns one card every AUTO_EVERY_MS while it is on screen and nobody is
+  // hovering the front card, focusing or has paused it. Nothing runs off screen.
   const turning = carousel && onScreen && !paused && !held
   useEffect(() => {
     if (!turning) return
-    elapsedRef.current = 0
-    const tick = (_time, deltaTime) => {
-      if (dragRef.current) {
-        elapsedRef.current = 0
-        return
-      }
-      elapsedRef.current += deltaTime
-      if (elapsedRef.current >= TURN_EVERY_S * 1000) goTo(targetRef.current + 1)
+    // After a hover on the front card it carries on soon; otherwise it waits a
+    // full interval. Never sooner than AFTER_USER_MS after someone moved it.
+    const now = performance.now()
+    dueRef.current = Math.max(now + (resumeSoonRef.current ? RESUME_MS : AUTO_EVERY_MS), userAtRef.current + AFTER_USER_MS)
+    resumeSoonRef.current = false
+    const tick = () => {
+      if (!dragRef.current && performance.now() >= dueRef.current) goTo(targetRef.current + 1, false)
     }
     gsap.ticker.add(tick)
     return () => gsap.ticker.remove(tick)
@@ -185,25 +287,20 @@ export default function Services() {
     setFront(Math.min(COUNT - 1, Math.round(trackRef.current.scrollLeft / stepPx)))
   }
 
-  const updateHeld = () => setHeld(holdRef.current.hover || holdRef.current.focus)
-  const onPointerEnter = (e) => {
+  const onSlideHover = (i, over) => (e) => {
     if (e.pointerType !== 'mouse') return
-    holdRef.current.hover = true
-    updateHeld()
-  }
-  const onPointerLeave = (e) => {
-    if (e.pointerType !== 'mouse') return
-    holdRef.current.hover = false
+    if (over) hoverRef.current = i
+    else if (hoverRef.current === i) hoverRef.current = -1
     updateHeld()
   }
   const onFocus = (e) => {
     if (!e.target.matches(':focus-visible')) return
-    holdRef.current.focus = true
+    focusRef.current = true
     updateHeld()
   }
   const onBlur = (e) => {
     if (e.currentTarget.contains(e.relatedTarget)) return
-    holdRef.current.focus = false
+    focusRef.current = false
     updateHeld()
   }
   const onKeyDown = (e) => {
@@ -223,12 +320,15 @@ export default function Services() {
   // settle on the nearest card, at least one card on from where it started
   const onPointerDown = (e) => {
     if (!carousel || !e.isPrimary || e.button !== 0) return
+    // A touch swipe ends without a click, so a click held back after the
+    // last drag must not swallow this new press
+    suppressClickRef.current = false
     tweenRef.current?.kill()
     dragRef.current = { x: e.clientX, y: e.clientY, start: posRef.current.value, active: false }
   }
   const onPointerMove = (e) => {
     const drag = dragRef.current
-    if (!drag) return
+    if (!drag || !geoRef.current) return
     const dx = e.clientX - drag.x
     if (!drag.active) {
       if (Math.abs(dx) < 8) return
@@ -239,7 +339,7 @@ export default function Services() {
       drag.active = true
       e.currentTarget.setPointerCapture(e.pointerId)
     }
-    posRef.current.value = drag.start - dx / curve().x(1, slidesRef.current[0].offsetWidth)
+    posRef.current.value = drag.start - dx / geoRef.current.stops[1].x
     render()
   }
   const onPointerUp = (e) => {
@@ -247,7 +347,8 @@ export default function Services() {
     dragRef.current = null
     if (!drag) return
     if (!drag.active) {
-      goTo(Math.round(posRef.current.value))
+      // A tap or click that stopped a turn half way: finish it
+      if (posRef.current.value !== targetRef.current) goTo(targetRef.current)
       return
     }
     suppressClickRef.current = true
@@ -319,8 +420,6 @@ export default function Services() {
             carousel ? 'touch-pan-y select-none overflow-hidden' : 'overflow-x-auto overscroll-x-contain'
           }`}
           onScroll={onScroll}
-          onPointerEnter={onPointerEnter}
-          onPointerLeave={onPointerLeave}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -334,6 +433,8 @@ export default function Services() {
               ref={(el) => (slidesRef.current[i] = el)}
               className="relative w-[min(18rem,calc(100vw-5rem))] shrink-0"
               onFocus={onSlideFocus(i)}
+              onPointerEnter={onSlideHover(i, true)}
+              onPointerLeave={onSlideHover(i, false)}
             >
               <Link
                 to={`/services/${service.id}`}
