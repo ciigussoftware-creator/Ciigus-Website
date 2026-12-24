@@ -10,10 +10,11 @@ gsap.registerPlugin(ScrollTrigger)
 const SVG_WIDTH = 440
 const SVG_HEIGHT = 1180
 const NODE_RADIUS = 7
-const CARD_GAP = 20
 const CARD_WIDTH = 130
-const MIN_X = 10
-const MAX_X = 420
+// Space in px between a card and its dot at the dot's full scale
+const CARD_GAP = 13
+const NODE_SCALE = 1.3
+const PIN_HALF_WIDTH = 7
 
 // Given 6 curves (7 waypoints) extended with one more segment so all 8
 // journeySteps get a node — the map pin moves to the new final waypoint.
@@ -30,20 +31,22 @@ const PATH_D =
 const PIN_PATH =
   'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z'
 
+// side: the side of its dot with room for the card. dy: svg units the card
+// moves up or down so neighbouring cards keep apart.
 const RAW_POSITIONS = [
-  { x: 280, y: 40 },
-  { x: 200, y: 200 },
-  { x: 160, y: 360 },
-  { x: 360, y: 520 },
-  { x: 120, y: 680 },
-  { x: 280, y: 860 },
-  { x: 280, y: 980 },
-  { x: 180, y: 1140 },
+  { x: 280, y: 40, side: 'right' },
+  { x: 200, y: 200, side: 'left', dy: -8 },
+  { x: 160, y: 360, side: 'left', dy: 8 },
+  { x: 360, y: 520, side: 'left' },
+  { x: 120, y: 680, side: 'right' },
+  { x: 280, y: 860, side: 'right', dy: -15 },
+  { x: 280, y: 980, side: 'right', dy: 15 },
+  { x: 180, y: 1140, side: 'left' },
 ]
 
 const NODE_POSITIONS = RAW_POSITIONS.map((pt, i) => ({
   ...pt,
-  isLeft: pt.x < 250,
+  isLeft: pt.side === 'left',
   isPin: i === RAW_POSITIONS.length - 1,
 }))
 
@@ -51,10 +54,6 @@ const NODE_POSITIONS = RAW_POSITIONS.map((pt, i) => ({
 const MOBILE_SVG_WIDTH = 280
 const MOBILE_SVG_HEIGHT = 700
 const MOBILE_NODE_RADIUS = 5
-const MOBILE_CARD_GAP = 10
-const MOBILE_CARD_WIDTH = 96
-const MOBILE_MIN_X = 10
-const MOBILE_MAX_X = 270
 
 const MOBILE_PATH_D =
   'M 140,36 ' +
@@ -69,21 +68,33 @@ const MOBILE_PATH_D =
 // longest segment) so all 8 journeySteps get a node — the pin stays on
 // the path's final waypoint. Gaps kept at a minimum of 80 svg-units.
 const MOBILE_RAW_POSITIONS = [
-  { x: 140, y: 36 },
-  { x: 187, y: 136 },
-  { x: 56, y: 236 },
-  { x: 205, y: 348 },
-  { x: 56, y: 460 },
-  { x: 112, y: 540 },
-  { x: 168, y: 620 },
-  { x: 140, y: 700 },
+  { x: 140, y: 36, side: 'left' },
+  { x: 187, y: 136, side: 'left', dy: -4 },
+  { x: 56, y: 236, side: 'right' },
+  { x: 205, y: 348, side: 'left' },
+  { x: 56, y: 460, side: 'right', dy: -6 },
+  { x: 112, y: 540, side: 'right', dy: 6 },
+  { x: 168, y: 620, side: 'left', dy: 10 },
+  { x: 140, y: 700, side: 'right' },
 ]
 
 const MOBILE_NODE_POSITIONS = MOBILE_RAW_POSITIONS.map((pt, i) => ({
   ...pt,
-  isLeft: i % 2 === 0,
+  isLeft: pt.side === 'left',
   isPin: i === MOBILE_RAW_POSITIONS.length - 1,
 }))
+
+// Puts a card CARD_GAP px beyond its dot's edge (at full scale), so the space
+// is the same at every width. The wrapper is a 0-high flex row that centres
+// the card on the dot without a transform: translate(-50%) left cards on half
+// pixels, which blurred their 1px borders.
+function cardPlacement(pt, svgWidth, svgHeight, nodeRadius) {
+  const reach = (pt.isPin ? PIN_HALF_WIDTH : nodeRadius) * NODE_SCALE
+  const top = `${((pt.y + (pt.dy ?? 0)) / svgHeight) * 100}%`
+  return pt.isLeft
+    ? { top, right: `calc(${((svgWidth - pt.x + reach) / svgWidth) * 100}% + ${CARD_GAP}px)` }
+    : { top, left: `calc(${((pt.x + reach) / svgWidth) * 100}% + ${CARD_GAP}px)` }
+}
 
 export default function Process() {
   const sectionRef = useRef(null)
@@ -162,7 +173,7 @@ export default function Process() {
         })
 
         tl.to(node, {
-          scale: 1.3,
+          scale: NODE_SCALE,
           filter: 'drop-shadow(0 0 8px var(--color-green))',
           transformOrigin: '50% 50%',
           duration: 0.4,
@@ -191,7 +202,7 @@ export default function Process() {
         })
 
         tl.to(node, {
-          scale: 1.3,
+          scale: NODE_SCALE,
           filter: 'drop-shadow(0 0 8px var(--color-green))',
           transformOrigin: '50% 50%',
           duration: 0.4,
@@ -210,17 +221,21 @@ export default function Process() {
 
   return (
     <section
-      className="section-alt py-8 md:py-24 px-6"
+      className="section-alt overflow-x-clip py-8 md:py-24 px-6"
       id="process"
       ref={sectionRef}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+      {/* Two columns from 1024px. Below that the road column is too narrow
+          for the cards, so 768-1023px stacks like phones, with the road at
+          its large-desktop width. The section clips sideways because cards
+          wait 40px off to their side before sliding in. */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
         {/* Left: hand-drawn road map */}
         <div className="relative z-0">
           {/* Desktop SVG */}
           <div
             ref={roadRef}
-            className="hidden md:block relative"
+            className="hidden md:block relative md:max-w-[34.5rem] lg:max-w-none"
             style={{ minHeight: SVG_HEIGHT }}
           >
             <svg
@@ -265,48 +280,18 @@ export default function Process() {
 
             {NODE_POSITIONS.map((pt, i) => {
               const step = journeySteps[i]
-              const topPct = (pt.y / SVG_HEIGHT) * 100
-              const widthPct = (CARD_WIDTH / SVG_WIDTH) * 100
-
-              // Anchor the card next to its node, then clamp so the box
-              // (offset + width) never crosses the 10–420 svg-unit bounds.
-              const cardStyle = pt.isLeft
-                ? {
-                    right: `${((SVG_WIDTH - Math.max(pt.x - CARD_GAP, MIN_X + CARD_WIDTH)) / SVG_WIDTH) * 100}%`,
-                    top: `${topPct}%`,
-                    width: `${widthPct}%`,
-                  }
-                : {
-                    left: `${(Math.min(pt.x + CARD_GAP, MAX_X - CARD_WIDTH) / SVG_WIDTH) * 100}%`,
-                    top: `${topPct}%`,
-                    width: `${widthPct}%`,
-                  }
+              const cardStyle = {
+                ...cardPlacement(pt, SVG_WIDTH, SVG_HEIGHT, NODE_RADIUS),
+                width: `${(CARD_WIDTH / SVG_WIDTH) * 100}%`,
+              }
 
               return (
-                <div key={step.id}>
+                <div key={step.id} className="absolute flex h-0 items-center" style={cardStyle}>
                   <div
                     ref={(el) => (cardsRef.current[i] = el)}
-                    className="absolute -translate-y-1/2 text-sm bg-surface border border-[#00ba9c] rounded-xl p-3"
-                    style={cardStyle}
+                    data-step-card=""
+                    className="w-full text-sm bg-surface border border-[#00ba9c] rounded-xl p-3"
                   >
-                    <div
-                      className="absolute top-1/2 -translate-y-1/2 w-0 h-0"
-                      style={
-                        pt.isLeft
-                          ? {
-                              right: '-8px',
-                              borderTop: '6px solid transparent',
-                              borderBottom: '6px solid transparent',
-                              borderLeft: '8px solid var(--color-surface)',
-                            }
-                          : {
-                              left: '-8px',
-                              borderTop: '6px solid transparent',
-                              borderBottom: '6px solid transparent',
-                              borderRight: '8px solid var(--color-surface)',
-                            }
-                      }
-                    />
                     <div className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-accent2/10 text-accent2-d">
                       <Icon name={step.icon} className="h-[18px] w-[18px]" />
                     </div>
@@ -365,43 +350,18 @@ export default function Process() {
 
             {MOBILE_NODE_POSITIONS.map((pt, i) => {
               const step = journeySteps[i]
-              const topPct = (pt.y / MOBILE_SVG_HEIGHT) * 100
-
-              const cardStyle = pt.isLeft
-                ? {
-                    right: `${((MOBILE_SVG_WIDTH - Math.max(pt.x - MOBILE_CARD_GAP, MOBILE_MIN_X + MOBILE_CARD_WIDTH)) / MOBILE_SVG_WIDTH) * 100}%`,
-                    top: `${topPct}%`,
-                  }
-                : {
-                    left: `${(Math.min(pt.x + MOBILE_CARD_GAP, MOBILE_MAX_X - MOBILE_CARD_WIDTH) / MOBILE_SVG_WIDTH) * 100}%`,
-                    top: `${topPct}%`,
-                  }
 
               return (
-                <div key={step.id}>
+                <div
+                  key={step.id}
+                  className="absolute flex h-0 items-center"
+                  style={cardPlacement(pt, MOBILE_SVG_WIDTH, MOBILE_SVG_HEIGHT, MOBILE_NODE_RADIUS)}
+                >
                   <div
                     ref={(el) => (mobileCardsRef.current[i] = el)}
-                    className="absolute -translate-y-1/2 w-24 h-auto bg-surface border border-[#00ba9c] rounded-xl px-2 py-2"
-                    style={cardStyle}
+                    data-step-card=""
+                    className="w-24 h-auto bg-surface border border-[#00ba9c] rounded-xl px-2 py-2"
                   >
-                    <div
-                      className="absolute top-1/2 -translate-y-1/2 w-0 h-0"
-                      style={
-                        pt.isLeft
-                          ? {
-                              right: '-8px',
-                              borderTop: '6px solid transparent',
-                              borderBottom: '6px solid transparent',
-                              borderLeft: '8px solid var(--color-surface)',
-                            }
-                          : {
-                              left: '-8px',
-                              borderTop: '6px solid transparent',
-                              borderBottom: '6px solid transparent',
-                              borderRight: '8px solid var(--color-surface)',
-                            }
-                      }
-                    />
                     <div className="font-head font-bold text-[10px] text-text">{step.title}</div>
                     <div className="text-[9px] text-muted leading-tight mt-0.5">{step.desc}</div>
                   </div>
@@ -412,7 +372,7 @@ export default function Process() {
         </div>
 
         {/* Right: section text */}
-        <div ref={headerRef} className="md:sticky md:top-40 self-start z-10">
+        <div ref={headerRef} className="lg:sticky lg:top-40 self-start z-10">
           <div className="section-label">{journeySection.label}</div>
           <h2 className="section-title">
             {journeySection.titleLines[0]}<br />{journeySection.titleLines[1]}
