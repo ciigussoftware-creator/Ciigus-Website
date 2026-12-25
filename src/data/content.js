@@ -746,18 +746,18 @@ export const companyPage = {
   },
 };
 
-// Placeholder team, shown in a ring on desktop (clockwise from top left).
-// Replace name, role and photo: a square 800x800 .webp with the face centred,
-// since it is cropped to a circle (e.g. /assets/team/member-1.webp).
+// Shown in a ring on desktop (clockwise from top left), a 2-column grid below lg.
+// photo: a square 800x800 .webp with the face centred, since it is cropped to a circle.
 export const team = [
-  { name: "[Name 1]", role: "[Role]", photo: "/assets/team/member-1.svg" },
-  { name: "[Name 2]", role: "[Role]", photo: "/assets/team/member-2.svg" },
-  { name: "[Name 3]", role: "[Role]", photo: "/assets/team/member-3.svg" },
-  { name: "[Name 4]", role: "[Role]", photo: "/assets/team/member-4.svg" },
-  { name: "[Name 5]", role: "[Role]", photo: "/assets/team/member-5.svg" },
-  { name: "[Name 6]", role: "[Role]", photo: "/assets/team/member-6.svg" },
-  { name: "[Name 7]", role: "[Role]", photo: "/assets/team/member-7.svg" },
-  { name: "[Name 8]", role: "[Role]", photo: "/assets/team/member-8.svg" },
+  { name: "Pramuditha", role: "Full-Stack Developer", photo: "/assets/team/pramuditha.webp", alt: "Pramuditha, Full-Stack Developer" },
+  { name: "Sadesh", role: "QA Engineer & Business Analyst", photo: "/assets/team/sadesh.webp", alt: "Sadesh, QA Engineer & Business Analyst" },
+  { name: "Chandupa", role: "Backend & DevOps Engineer", photo: "/assets/team/chandupa.webp", alt: "Chandupa, Backend & DevOps Engineer" },
+  { name: "Ashen", role: "Frontend & Mobile Developer", photo: "/assets/team/ashen.webp", alt: "Ashen, Frontend & Mobile Developer" },
+  { name: "Chavindu", role: "Full-Stack Developer & SEO Specialist", photo: "/assets/team/chavindu.webp", alt: "Chavindu, Full-Stack Developer & SEO Specialist" },
+  { name: "Sachin", role: "Frontend Developer & SEO Specialist", photo: "/assets/team/sachin.webp", alt: "Sachin, Frontend Developer & SEO Specialist" },
+  // Photo still missing: placeholder avatar until Paboda's photo arrives.
+  { name: "Paboda", role: "Project Manager", photo: "/assets/team/member-7.svg", alt: "Paboda, Project Manager" },
+  { name: "Pratrhibha", role: "Project Manager", photo: "/assets/team/pratrhibha.webp", alt: "Pratrhibha, Project Manager" },
 ];
 
 // Systems offered across the industry packages. A package can rename a system

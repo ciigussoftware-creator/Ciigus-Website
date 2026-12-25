@@ -223,13 +223,14 @@ export default function CompanyPage() {
                     <div className="size-28 overflow-hidden rounded-full border-2 border-border bg-surface2 transition-[border-color,box-shadow] duration-300 group-hover:border-accent2/60 group-hover:shadow-[0_18px_40px_-16px_rgba(0,186,156,0.6)] sm:size-32 lg:size-36">
                       <img
                         src={member.photo}
-                        alt=""
+                        alt={member.alt}
                         loading="lazy"
                         className="h-full w-full rounded-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                       />
                     </div>
                     <h3 className="mt-4 font-head text-[1.02rem] font-bold leading-snug">{member.name}</h3>
-                    <p className="mt-1 text-[0.82rem] text-muted">{member.role}</p>
+                    {/* Roles wrap to two lines; reserve both so every card is the same height */}
+                    <p className="mt-1 min-h-[2lh] text-balance text-[0.82rem] text-muted">{member.role}</p>
                   </div>
                 </div>
               </li>
