@@ -678,13 +678,12 @@ export const companyPage = {
     imageAlt: "Eight colleagues gather around a desk with laptops and a monitor, discussing a software design, with an architecture diagram on a whiteboard behind them.",
     statsLabel: "Ciigus in numbers",
   },
-  // value is a string: a number with an optional suffix ("8", "5+", "2024") counts
-  // up on scroll. "[?]" marks a placeholder: replace it with the real figure.
+  // value is a string: a number with an optional suffix ("8", "5+", "2024") counts up on scroll.
   stats: [
-    { value: "[?]", label: "Year founded" }, // [Placeholder] e.g. "2024"
+    { value: "2024", label: "Year founded" },
     { value: "8", label: "Team size" },
-    { value: "[?]", label: "Countries served" }, // [Placeholder] e.g. "3"
-    { value: "[?]", label: "Years of support provided" }, // [Placeholder] e.g. "5+"
+    { value: "4", label: "Countries served" },
+    { value: "12", label: "Number of clients" },
   ],
   missionVision: {
     label: "Mission & Vision",
@@ -701,18 +700,6 @@ export const companyPage = {
         image: "/assets/company/vision.svg",
       },
     ],
-  },
-  founder: {
-    label: "Founder's Message",
-    title: "A word from our founder",
-    name: "[Founder name]",
-    role: "[Founder title]",
-    // Portrait, 4:5 (e.g. 800x1000 .webp)
-    photo: "/assets/company/founder.svg",
-    photoAlt: "[Placeholder] Portrait of the founder",
-    // Transparent .png/.svg, about 480x160
-    signature: "/assets/company/founder-signature.svg",
-    message: "[Placeholder] Two or three sentences from the founder: why Ciigus exists, what they care about in the work, and what clients can expect.",
   },
   team: {
     label: "Our People",
@@ -757,7 +744,7 @@ export const team = [
   { name: "Sachin", role: "Frontend Developer & SEO Specialist", photo: "/assets/team/sachin.webp", alt: "Sachin, Frontend Developer & SEO Specialist" },
   // Photo still missing: placeholder avatar until Paboda's photo arrives.
   { name: "Paboda", role: "Project Manager", photo: "/assets/team/member-7.svg", alt: "Paboda, Project Manager" },
-  { name: "Pratrhibha", role: "Project Manager", photo: "/assets/team/pratrhibha.webp", alt: "Pratrhibha, Project Manager" },
+  { name: "Prathibha", role: "Project Manager", photo: "/assets/team/prathibha.webp", alt: "Prathibha, Project Manager" },
 ];
 
 // Systems offered across the industry packages. A package can rename a system

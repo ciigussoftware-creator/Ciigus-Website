@@ -8,7 +8,7 @@ import FadeUp from '../components/FadeUp'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const { banner, about, story, stats, missionVision, founder, culture, careers, cta } = companyPage
+const { banner, about, story, stats, missionVision, culture, careers, cta } = companyPage
 
 // The project-card frame from the Work page
 const frameClasses =
@@ -27,7 +27,7 @@ const ringPositions = [
   'lg:left-[11%] lg:top-[33%]',
 ]
 
-// "8", "5+" or "2024" -> [8, "+"]; anything else (a "[?]" placeholder) is not counted.
+// "8", "5+" or "2024" -> [8, "+"]; anything else is shown as it is, not counted.
 function parseCount(value) {
   const match = /^(\d+)(\D*)$/.exec(value)
   return match ? [Number(match[1]), match[2]] : null
@@ -60,7 +60,6 @@ export default function CompanyPage() {
         reveal('[data-company-story]', '[data-company-story]')
         reveal('[data-company-stat]', '[data-company-stats]')
         reveal('[data-company-mv]', '[data-company-mv-grid]')
-        reveal('[data-company-founder]', '[data-company-founder-grid]')
         reveal('[data-company-member]', '[data-company-team]')
         reveal('[data-company-photo]', '[data-company-gallery]')
 
@@ -127,27 +126,23 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Stats: light embossed cards on the dark band from the Services page */}
+      {/* Stats: glass cards on the dark band from the Services page */}
       <section data-company-stats className="relative isolate overflow-hidden bg-[#0a0f1e] px-6 py-20 md:px-10 md:py-24">
         <div
           aria-hidden="true"
           className="absolute -bottom-40 -left-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,#00ba9c_0%,transparent_65%)] opacity-30 blur-3xl"
         />
         <div className="mx-auto max-w-7xl">
-          <p className="mb-12 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-accent2">{story.statsLabel}</p>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <p className="mb-12 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-mint-d">{story.statsLabel}</p>
+          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} data-company-stat>
-                {/* Embossed card: white top-left highlight, dark bottom-right shadow (deepened for the navy band) */}
-                <div className="h-full rounded-2xl border border-border bg-surface p-5 shadow-[-6px_-6px_14px_rgba(255,255,255,1),8px_8px_22px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,1)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 sm:p-8">
-                  <p
-                    aria-hidden="true"
-                    data-count={stat.value}
-                    className="inline-block bg-linear-to-r from-green via-accent2 to-accent bg-clip-text font-head text-[clamp(3rem,7vw,4.75rem)] font-bold leading-none tracking-[-0.04em] text-transparent"
-                  >
+                {/* The 2px mint top border follows the rounded corners */}
+                <div className="h-full rounded-[14px] border border-t-2 border-white/14 border-t-mint bg-white/5 px-3.5 py-4 transition duration-300 ease-out hover:border-white/22 hover:border-t-mint motion-safe:hover:-translate-y-0.5">
+                  <p aria-hidden="true" data-count={stat.value} className="font-head text-3xl font-medium leading-none text-mint">
                     {stat.value}
                   </p>
-                  <h3 className="mt-3 font-head text-[1rem] font-bold text-text">
+                  <h3 className="mt-2 text-[0.8125rem] text-white/80">
                     <span className="sr-only">{stat.value} </span>
                     {stat.label}
                   </h3>
@@ -159,7 +154,7 @@ export default function CompanyPage() {
       </section>
 
       {/* Mission & Vision: Work page project cards */}
-      <section className="section-alt py-20 px-6 md:px-10 md:py-24">
+      <section className="py-20 px-6 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-12 max-w-2xl">
             <div className="section-label">{missionVision.label}</div>
@@ -175,31 +170,6 @@ export default function CompanyPage() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Founder message: Work page frame for the photo, card for the message */}
-      <section className="py-20 px-6 md:px-10 md:py-24">
-        <div data-company-founder-grid className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
-          <div data-company-founder className="mx-auto w-full max-w-md lg:col-span-5">
-            <div className={frameClasses}>
-              <img src={founder.photo} alt={founder.photoAlt} loading="lazy" className="aspect-4/5 w-full object-cover" />
-            </div>
-          </div>
-          <div data-company-founder className="lg:col-span-7">
-            <div className="section-label">{founder.label}</div>
-            <h2 className="section-title">{founder.title}</h2>
-            <figure className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
-              <blockquote className="text-[1.05rem] leading-relaxed text-muted">
-                <p>{founder.message}</p>
-              </blockquote>
-              <figcaption className="mt-8">
-                <img src={founder.signature} alt="" loading="lazy" className="h-14 w-auto" />
-                <p className="mt-3 font-head text-[1.02rem] font-bold">{founder.name}</p>
-                <p className="mt-1 text-[0.82rem] text-muted">{founder.role}</p>
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
