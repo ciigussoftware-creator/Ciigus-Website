@@ -96,7 +96,7 @@ export default function Partners() {
               <PartnerTile
                 key={partner.name}
                 tileRef={(el) => (tilesRef.current[i] = el)}
-                className={partner.dark ? 'border-navy bg-navy' : 'border-tile-border bg-bg'}
+                className="border-tile-border bg-bg"
               >
                 <img
                   src={partner.logo}
@@ -105,7 +105,7 @@ export default function Partners() {
                   height={Math.round(partner.height / 2)}
                   loading="lazy"
                   decoding="async"
-                  className="max-h-[50%] max-w-[60%] object-contain transition-[scale] duration-300 ease-out motion-safe:group-hover/tile:scale-105"
+                  className={`max-h-[50%] ${partner.wide ? 'max-w-[72%]' : 'max-w-[60%]'} object-contain transition-[scale] duration-300 ease-out motion-safe:group-hover/tile:scale-105`}
                 />
               </PartnerTile>
             ))}
