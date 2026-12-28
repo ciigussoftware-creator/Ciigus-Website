@@ -4,6 +4,7 @@ import Services from '../components/Services'
 import Process from '../components/Process'
 import Work from '../components/Work'
 import About from '../components/About'
+import Partners from '../components/Partners'
 import Contact from '../components/Contact'
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Process />
       <Work />
       <About />
+      <Partners />
       <Contact />
     </>
   )

@@ -650,6 +650,26 @@ export const homeAbout = {
   desc: `Ciigus brings together developers, QA engineers, business analysts and project managers. Together we've delivered ${workStats.delivered} projects across ${workStats.industries} industries.`,
 };
 
+export const homePartners = {
+  label: "Our Partners",
+  title: "Companies we work with.",
+  desc: "The businesses and brands we build software with.",
+  cta: { label: "Work with us", href: "#contact" },
+};
+
+// One line per partner, shown in this order. Logos live in public/assets/partners
+// as WebP at twice their largest display size; width and height are the file's
+// pixels. `dark: true` puts a white or very light logo on a navy tile.
+export const partners = [
+  { name: "DCH", logo: "/assets/partners/dch.webp", width: 129, height: 132 },
+  { name: "Pearl Gro", logo: "/assets/partners/pearl-gro.webp", width: 240, height: 106 },
+  { name: "Seylanis", logo: "/assets/partners/seylanis.webp", width: 240, height: 82, dark: true },
+  { name: "Jayawansa Constructions", logo: "/assets/partners/jayawansa.webp", width: 146, height: 132 },
+  { name: "Wayamba Ply Industries", logo: "/assets/partners/wayamba-ply.webp", width: 240, height: 88 },
+  { name: "Wild Cafe", logo: "/assets/partners/wild-cafe.webp", width: 100, height: 132 },
+  { name: "Pramotec International", logo: "/assets/partners/pramotec.webp", width: 233, height: 132 },
+];
+
 export const navItems = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
