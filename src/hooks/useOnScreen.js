@@ -20,9 +20,13 @@ export default function useOnScreen(ref, margin = '200px') {
     )
     observer.observe(el)
     document.addEventListener('visibilitychange', update)
+    // A page restored by the back button (back-forward cache) may not get a
+    // visibilitychange, which left everything using this stopped
+    window.addEventListener('pageshow', update)
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', update)
+      window.removeEventListener('pageshow', update)
     }
   }, [ref, margin])
 

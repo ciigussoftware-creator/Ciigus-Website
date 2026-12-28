@@ -322,7 +322,10 @@ export default function Services() {
     if (ring && onScreen) ctl.start()
     else ctl.stop()
   }, [ctl, ring, onScreen, paused])
-  useEffect(
+  // A layout effect, so the ticker is gone within the same commit that clears
+  // the card refs: a passive cleanup runs later, and a frame in between drew
+  // cards that no longer exist (an error on every navigation away from home)
+  useIsomorphicLayoutEffect(
     () => () => {
       gsap.ticker.remove(ctl.ticker)
       clearTimeout(holdRef.current.timer)
