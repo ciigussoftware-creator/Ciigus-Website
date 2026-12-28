@@ -659,11 +659,12 @@ export const homePartners = {
 
 // One line per partner, shown in this order. Logos live in public/assets/partners
 // as WebP at twice their largest display size; width and height are the file's
-// pixels. `dark: true` puts a white or very light logo on a navy tile.
+// pixels. `wide: true` lets a thin, light logo use up to 72% of the tile width
+// instead of 60%, so it holds its own on white (export its file that much larger).
 export const partners = [
   { name: "DCH", logo: "/assets/partners/dch.webp", width: 129, height: 132 },
   { name: "Pearl Gro", logo: "/assets/partners/pearl-gro.webp", width: 240, height: 106 },
-  { name: "Seylanis", logo: "/assets/partners/seylanis.webp", width: 240, height: 82, dark: true },
+  { name: "Seylanis", logo: "/assets/partners/seylanis.webp", width: 284, height: 96, wide: true },
   { name: "Jayawansa Constructions", logo: "/assets/partners/jayawansa.webp", width: 146, height: 132 },
   { name: "Wayamba Ply Industries", logo: "/assets/partners/wayamba-ply.webp", width: 240, height: 88 },
   { name: "Wild Cafe", logo: "/assets/partners/wild-cafe.webp", width: 100, height: 132 },
