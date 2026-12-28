@@ -84,10 +84,12 @@ export default function Work() {
         <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center gap-4">
           <div className="w-full max-w-[900px] flex flex-col items-center gap-6 px-2 md:px-0">
             {/* The arrows sit 100px outside the card, or at the container edge when
-                there is less room (768px), never outside it */}
+                there is less room, never outside it. Up to about 893px the card
+                also narrows, so the cards stacked behind it (reaching 60% of its
+                width right of centre) stop 12px short of the arrow. */}
             <div className="relative flex items-center justify-center w-full mt-6">
               <div
-                className="relative grid w-[calc(100%-2rem)] md:w-full max-w-[640px] mx-4 md:mx-0"
+                className="relative grid w-[calc(100%-2rem)] md:w-full max-w-[640px] md:max-w-[min(40rem,calc((50%-1.4375rem)/0.6))] mx-4 md:mx-0"
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
