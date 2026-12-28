@@ -221,15 +221,17 @@ export default function Process() {
 
   return (
     <section
-      className="section-alt overflow-x-clip py-8 md:py-24 px-6"
+      className="section-alt overflow-x-clip py-8 md:py-24"
       id="process"
       ref={sectionRef}
     >
       {/* Two columns from 1024px. Below that the road column is too narrow
           for the cards, so 768-1023px stacks like phones, with the road at
           its large-desktop width. The section clips sideways because cards
-          wait 40px off to their side before sliding in. */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+          wait 40px off to their side before sliding in. The road scales with
+          its column, so that column is held at half the box less 8px, at most
+          552px, the size the road, dots and cards were laid out for. */}
+      <div className="section-container grid grid-cols-1 lg:grid-cols-[minmax(0,min(calc(50%-0.5rem),34.5rem))_minmax(0,1fr)] gap-12 items-start">
         {/* Left: hand-drawn road map */}
         <div className="relative z-0">
           {/* Desktop SVG */}
