@@ -163,7 +163,15 @@ export default function CompanyPage() {
           <div data-company-mv-grid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {missionVision.items.map((item) => (
               <article key={item.title} data-company-mv className={`${frameClasses} flex flex-col`}>
-                <img src={item.image} alt="" loading="lazy" className="aspect-video w-full shrink-0 object-cover" />
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-video w-full shrink-0 object-contain"
+                />
                 <div className="p-6">
                   <h3 className="font-head font-bold text-lg mb-2">{item.title}</h3>
                   <p className="text-[0.9rem] text-muted leading-relaxed">{item.text}</p>

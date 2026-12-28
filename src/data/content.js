@@ -706,6 +706,7 @@ export const companyPage = {
     { value: "4", label: "Countries served" },
     { value: "12", label: "Number of clients" },
   ],
+  // image: a 1600x900 (16:9) .webp, shown whole above the text.
   missionVision: {
     label: "Mission & Vision",
     title: "What drives us",
@@ -713,12 +714,14 @@ export const companyPage = {
       {
         title: "Our Mission",
         text: "We replace paper and spreadsheets in Sri Lankan factories, sites and shops with software that pays for itself.",
-        image: "/assets/company/mission.svg",
+        image: "/assets/company/company-mission.webp",
+        imageAlt: "Paper records and spreadsheets turning into a digital dashboard",
       },
       {
         title: "Our Vision",
         text: "To be a trusted technology partner that empowers businesses to grow with confidence in a digital world.",
-        image: "/assets/company/vision.svg",
+        image: "/assets/company/company-vision.webp",
+        imageAlt: "A shop, construction site, factory and office building growing step by step",
       },
     ],
   },
