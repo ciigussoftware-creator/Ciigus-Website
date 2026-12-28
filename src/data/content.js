@@ -679,9 +679,8 @@ export const navItems = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Company page (/company). Text starting "[Placeholder]" has no real source in
-// this project yet: replace it before launch. To use a real photo, put the .webp
-// in public/assets/ and change that one path.
+// Company page (/company). Photos are optional: put the .webp in
+// public/assets/company/ and add its path where the comment says.
 export const companyPage = {
   banner: {
     title: "Company",
@@ -690,16 +689,16 @@ export const companyPage = {
   about: {
     label: "About Us",
     title: "A versatile team. Ready for anything.",
-    desc: "Ciigus brings together developers, QA engineers, business analysts, and project managers who take on challenges head-on and deliver exactly what our clients expect, every time.",
+    desc: homeAbout.desc,
   },
+  // To show a photo beside the text, add image (a 1600x900 .webp) and imageAlt.
   story: {
     title: "Our Story",
     text: "Ciigus Software is a Colombo-based team of developers, QA engineers, business analysts, project managers and UI/UX designers. We've built ERP and inventory systems for construction and plywood businesses, AI that checks plywood sheets for defects and identifies tea clones, and websites and online stores for growing businesses. Now we're also building our own platforms: LogMaster for the timber industry and a payroll system for Sri Lankan businesses.",
-    image: "/assets/company/our-story.webp",
-    imageAlt: "Eight colleagues gather around a desk with laptops and a monitor, discussing a software design, with an architecture diagram on a whiteboard behind them.",
     statsLabel: "Ciigus in numbers",
   },
-  // value is a string: a number with an optional suffix ("8", "5+", "2024") counts up on scroll.
+  // value is a string: a number with an optional suffix ("8", "5+") counts up
+  // when it scrolls into view. A year ("2024") is shown as it is.
   stats: [
     { value: "2024", label: "Year founded" },
     { value: "8", label: "Team size" },
@@ -733,19 +732,13 @@ export const companyPage = {
   culture: {
     label: "Our Culture",
     title: "Life at Ciigus",
-    desc: "[Placeholder] A short line about how the team works together.",
-    // Shown in 16:9 frames, like the Work page screenshots.
-    photos: [
-      { src: "/assets/company/culture-1.svg", alt: "[Placeholder] Culture photo 1" },
-      { src: "/assets/company/culture-2.svg", alt: "[Placeholder] Culture photo 2" },
-      { src: "/assets/company/culture-3.svg", alt: "[Placeholder] Culture photo 3" },
-      { src: "/assets/company/culture-4.svg", alt: "[Placeholder] Culture photo 4" },
-      { src: "/assets/company/culture-5.svg", alt: "[Placeholder] Culture photo 5" },
-      { src: "/assets/company/culture-6.svg", alt: "[Placeholder] Culture photo 6" },
-    ],
+    desc: "We work in small steps, talk openly and keep every client in the loop.",
+    // 16:9 .webp photos, one line each: { src: "/assets/company/culture-1.webp", alt: "..." }.
+    // The grid appears once there are 3, and shows up to 6.
+    photos: [],
   },
   careers: {
-    text: "[Placeholder] We're growing. Interested in joining Ciigus?",
+    text: "We're growing. If you'd like to join Ciigus, send us your CV.",
     linkLabel: "Get in touch",
     to: "/contact",
   },
@@ -759,6 +752,7 @@ export const companyPage = {
 
 // Shown in a ring on desktop (clockwise from top left), a 2-column grid below lg.
 // photo: a square 800x800 .webp with the face centred, since it is cropped to a circle.
+// Without a photo, a teal circle shows the first letter of the name.
 export const team = [
   { name: "Pramuditha", role: "Full-Stack Developer", photo: "/assets/team/pramuditha.webp", alt: "Pramuditha, Full-Stack Developer" },
   { name: "Sadesh", role: "QA Engineer & Business Analyst", photo: "/assets/team/sadesh.webp", alt: "Sadesh, QA Engineer & Business Analyst" },
@@ -766,8 +760,7 @@ export const team = [
   { name: "Ashen", role: "Frontend & Mobile Developer", photo: "/assets/team/ashen.webp", alt: "Ashen, Frontend & Mobile Developer" },
   { name: "Chavindu", role: "Full-Stack Developer & SEO Specialist", photo: "/assets/team/chavindu.webp", alt: "Chavindu, Full-Stack Developer & SEO Specialist" },
   { name: "Sachin", role: "Frontend Developer & SEO Specialist", photo: "/assets/team/sachin.webp", alt: "Sachin, Frontend Developer & SEO Specialist" },
-  // Photo still missing: placeholder avatar until Paboda's photo arrives.
-  { name: "Paboda", role: "Project Manager", photo: "/assets/team/member-7.svg", alt: "Paboda, Project Manager" },
+  { name: "Paboda", role: "Project Manager", alt: "Paboda, Project Manager" },
   { name: "Prathibha", role: "Project Manager", photo: "/assets/team/prathibha.webp", alt: "Prathibha, Project Manager" },
 ];
 

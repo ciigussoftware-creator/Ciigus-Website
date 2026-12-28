@@ -5,10 +5,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { companyPage, team, roles, site } from '../data/content'
 import FadeUp from '../components/FadeUp'
+import { shouldReveal } from '../lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const { banner, about, story, stats, missionVision, culture, careers, cta } = companyPage
+
+// The culture grid waits for at least 3 real photos and shows up to 6
+const culturePhotos = culture.photos.slice(0, 6)
+const showCulturePhotos = culturePhotos.length >= 3
 
 // The project-card frame from the Work page
 const frameClasses =
@@ -27,7 +32,7 @@ const ringPositions = [
   'lg:left-[11%] lg:top-[33%]',
 ]
 
-// "8", "5+" or "2024" -> [8, "+"]; anything else is shown as it is, not counted.
+// "8" or "5+" -> [8, "+"]; anything else is shown as it is, not counted.
 function parseCount(value) {
   const match = /^(\d+)(\D*)$/.exec(value)
   return match ? [Number(match[1]), match[2]] : null
@@ -51,11 +56,14 @@ export default function CompanyPage() {
     const ctx = gsap.context(() => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const once = (trigger) => ({ trigger, start: 'top 80%', toggleActions: 'play none none none' })
-        const reveal = (targets, trigger) =>
+        // Optional blocks (the story photo, the culture grid) may not be on the page
+        const reveal = (targets, trigger) => {
+          if (!pageRef.current.querySelector(trigger)) return
           gsap.from(targets, {
             y: 48, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
             scrollTrigger: once(trigger),
           })
+        }
 
         reveal('[data-company-story]', '[data-company-story]')
         reveal('[data-company-stat]', '[data-company-stats]')
@@ -63,16 +71,20 @@ export default function CompanyPage() {
         reveal('[data-company-member]', '[data-company-team]')
         reveal('[data-company-photo]', '[data-company-gallery]')
 
-        const counters = gsap.utils.toArray('[data-count]').filter((el) => parseCount(el.dataset.count))
+        // A year stays as it is. Each number counts once its own card is in view,
+        // and one already on screen when the page opens is left alone.
+        const counters = gsap.utils.toArray('[data-count]').filter((el) => {
+          const count = parseCount(el.dataset.count)
+          return count && count[0] < 1000 && shouldReveal(el)
+        })
         counters.forEach((el) => {
           const [target, suffix] = parseCount(el.dataset.count)
-          // Years count up over the last few years, not from 0
-          const counter = { value: target >= 1000 ? target - 20 : 0 }
-          el.textContent = `${counter.value}${suffix}`
+          const counter = { value: 0 }
+          el.textContent = `0${suffix}`
           gsap.to(counter, {
             value: target, duration: 1.4, ease: 'power2.out',
             onUpdate: () => { el.textContent = `${Math.round(counter.value)}${suffix}` },
-            scrollTrigger: once('[data-company-stats]'),
+            scrollTrigger: once(el),
           })
         })
 
@@ -96,8 +108,8 @@ export default function CompanyPage() {
       </section>
 
       {/* About Us + Our Story */}
-      <section className="pb-20 px-6 md:px-10 md:pb-24">
-        <div className="mx-auto max-w-7xl">
+      <section className="pb-20 md:pb-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
           <FadeUp className="max-w-2xl">
             <div className="section-label">{about.label}</div>
             <h2 className="section-title">{about.title}</h2>
@@ -114,25 +126,41 @@ export default function CompanyPage() {
             ))}
           </FadeUp>
 
-          <div className="mt-20 grid items-center gap-12 lg:grid-cols-2">
-            <FadeUp>
-              <h2 className="section-title">{story.title}</h2>
-              <p className="section-sub">{story.text}</p>
-            </FadeUp>
-            <div data-company-story className={frameClasses}>
-              <img src={story.image} alt={story.imageAlt} className="aspect-video w-full object-cover" />
+          {story.image ? (
+            <div className="mt-20 grid items-center gap-12 lg:grid-cols-2">
+              <FadeUp>
+                <h2 className="section-title">{story.title}</h2>
+                <p className="section-sub">{story.text}</p>
+              </FadeUp>
+              <div data-company-story className={frameClasses}>
+                <img
+                  src={story.image}
+                  alt={story.imageAlt}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-video w-full object-cover"
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            // No photo: heading on the left, text on the right from 1024px
+            <FadeUp className="mt-20 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+              <h2 className="section-title">{story.title}</h2>
+              <p className="section-sub lg:max-w-2xl">{story.text}</p>
+            </FadeUp>
+          )}
         </div>
       </section>
 
       {/* Stats: glass cards on the dark band from the Services page */}
-      <section data-company-stats className="relative isolate overflow-hidden bg-[#0a0f1e] px-6 py-20 md:px-10 md:py-24">
+      <section data-company-stats className="relative isolate overflow-hidden bg-[#0a0f1e] py-20 md:py-24">
         <div
           aria-hidden="true"
           className="absolute -bottom-40 -left-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,#00ba9c_0%,transparent_65%)] opacity-30 blur-3xl"
         />
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
           <p className="mb-12 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-mint-d">{story.statsLabel}</p>
           <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {stats.map((stat) => (
@@ -154,8 +182,8 @@ export default function CompanyPage() {
       </section>
 
       {/* Mission & Vision: Work page project cards */}
-      <section className="py-20 px-6 md:px-10 md:py-24">
-        <div className="mx-auto max-w-7xl">
+      <section className="py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
           <FadeUp className="mb-12 max-w-2xl">
             <div className="section-label">{missionVision.label}</div>
             <h2 className="section-title">{missionVision.title}</h2>
@@ -193,18 +221,28 @@ export default function CompanyPage() {
           <ul data-company-team className="grid grid-cols-2 gap-x-5 gap-y-10 lg:block">
             {team.map((member, i) => (
               <li
-                key={member.photo}
+                key={member.name}
                 className={`lg:absolute lg:w-44 lg:-translate-x-1/2 lg:-translate-y-18 ${ringPositions[i]}`}
               >
                 <div data-company-member>
                   <div className="group flex flex-col items-center text-center">
                     <div className="size-28 overflow-hidden rounded-full border-2 border-border bg-surface2 transition-[border-color,box-shadow] duration-300 group-hover:border-accent2/60 group-hover:shadow-[0_18px_40px_-16px_rgba(0,186,156,0.6)] sm:size-32 lg:size-36">
-                      <img
-                        src={member.photo}
-                        alt={member.alt}
-                        loading="lazy"
-                        className="h-full w-full rounded-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                      />
+                      {member.photo ? (
+                        <img
+                          src={member.photo}
+                          alt={member.alt}
+                          loading="lazy"
+                          className="h-full w-full rounded-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+                        />
+                      ) : (
+                        <div
+                          role="img"
+                          aria-label={member.alt}
+                          className="flex h-full w-full items-center justify-center rounded-full bg-accent2-d font-head text-5xl font-bold text-white transition-transform duration-700 ease-out motion-safe:group-hover:scale-105 lg:text-6xl"
+                        >
+                          <span aria-hidden="true">{member.name[0]}</span>
+                        </div>
+                      )}
                     </div>
                     <h3 className="mt-4 font-head text-[1.02rem] font-bold leading-snug">{member.name}</h3>
                     {/* Roles wrap to two lines; reserve both so every card is the same height */}
@@ -218,20 +256,35 @@ export default function CompanyPage() {
       </section>
 
       {/* Our Culture: Work page image frames and grid */}
-      <section className="py-20 px-6 md:px-10 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <FadeUp className="mb-12 max-w-2xl">
+      <section className="py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <FadeUp className={`max-w-2xl ${showCulturePhotos ? 'mb-12' : ''}`}>
             <div className="section-label">{culture.label}</div>
             <h2 className="section-title">{culture.title}</h2>
             <p className="section-sub">{culture.desc}</p>
           </FadeUp>
-          <div data-company-gallery className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {culture.photos.map((photo) => (
-              <div key={photo.src} data-company-photo className={frameClasses}>
-                <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-video w-full object-cover" />
-              </div>
-            ))}
-          </div>
+          {showCulturePhotos && (
+            <div data-company-gallery className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {culturePhotos.map((photo, i) => (
+                // With an odd number of photos the first one spans both columns, so no cell is left empty
+                <div
+                  key={photo.src}
+                  data-company-photo
+                  className={`${frameClasses} ${i === 0 && culturePhotos.length % 2 ? 'md:col-span-2' : ''}`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1600}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
