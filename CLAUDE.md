@@ -21,7 +21,7 @@ npm run preview        # serves dist/, but not like Vercel: unknown URLs get ind
 ## Routes (`src/routes.jsx` + `src/App.jsx`, all nested in `src/layouts/RootLayout.jsx`)
 | Path | Page |
 |---|---|
-| `/` | `pages/HomePage.jsx` (Hero, TechMarquee, Services, Process, Work, About, Contact) |
+| `/` | `pages/HomePage.jsx` (Hero, TechMarquee, Services, Process, Work, About, Partners, Contact) |
 | `/services` | `pages/ServicesPage.jsx` |
 | `/services/:serviceId` | `pages/ServiceDetailPage.jsx`, one per `services` entry (`serviceDetails` holds its meta) |
 | `/platforms/:platformId` | `pages/PlatformPage.jsx`, one per `platforms` entry (LogMaster, Payroll) |
@@ -48,7 +48,7 @@ npm run preview        # serves dist/, but not like Vercel: unknown URLs get ind
 - `src/lib/contact.js` WhatsApp URLs, form validation, Web3Forms submit
 - `src/lib/seo.js` per-route meta tags and breadcrumbs, shared by `scripts/prerender.mjs` and `src/hooks/usePageMeta.js`
 - `src/hooks/useEnquiryForm.js` form state, errors, honeypot, submit status
-- `public/assets/` Services, work screenshots, hero video, tech logos (referenced as `/assets/...`). Commit optimized `.webp` only; PNG originals in `public/assets/work/` are git-ignored. A work screenshot is ~1600px wide (`image`) plus an 800px copy (`thumb`, `-800w.webp`) for cards. Tech logos are self-hosted (Devicon, MIT, see `LICENSE-devicon.txt`).
+- `public/assets/` Services, work screenshots, hero video, tech logos, partner logos (referenced as `/assets/...`). Partner logos (`partners/`, listed in `partners` in `content.js`) are WebP at 2x their largest tile size. Commit optimized `.webp` only; PNG originals in `public/assets/work/` are git-ignored. A work screenshot is ~1600px wide (`image`) plus an 800px copy (`thumb`, `-800w.webp`) for cards. Tech logos are self-hosted (Devicon, MIT, see `LICENSE-devicon.txt`).
 - `public/fonts/` self-hosted Space Grotesk and Plus Jakarta Sans (variable, latin subset, OFL), declared in `index.css` and preloaded in `index.html`. Nothing is loaded from third-party origins.
 - `src/assets/` logo images imported by `Logo.jsx`
 
