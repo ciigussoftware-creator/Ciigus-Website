@@ -56,11 +56,11 @@ export default function Work() {
 
   return (
     <section id="work" className="relative overflow-hidden min-h-screen" ref={sectionRef}>
-      <div className="relative min-h-screen w-full flex flex-col px-4 md:px-10 pt-24 md:pt-28 pb-10 md:pb-12">
+      <div className="section-container relative min-h-screen flex flex-col pt-24 md:pt-28 pb-10 md:pb-12">
         {/* mobile: compact header, small fixed gap above the card */}
         <div className="md:hidden shrink-0 max-w-xl text-left mb-3">
-          <div data-work-header className="section-label !text-[0.72rem] !mb-2">Recent Work</div>
-          <h2 data-work-header className="section-title !text-[clamp(1.5rem,5vw,2rem)] !mb-1.5">
+          <div data-work-header className="section-label !text-[0.72rem]">Recent Work</div>
+          <h2 data-work-header className="section-title !text-[clamp(1.5rem,5vw,2rem)]">
             Products we've built<br />and are building.
           </h2>
           <p data-work-header className="section-sub !max-w-none text-[0.78rem]">
@@ -71,8 +71,8 @@ export default function Work() {
 
         {/* desktop: header stays above the card */}
         <div className="hidden md:block shrink-0 max-w-xl text-left mb-3">
-          <div data-work-header className="section-label !text-[0.68rem] !mb-2">Recent Work</div>
-          <h2 data-work-header className="section-title !text-[clamp(1.6rem,2.8vw,2.4rem)] !mb-2">
+          <div data-work-header className="section-label !text-[0.68rem]">Recent Work</div>
+          <h2 data-work-header className="section-title !text-[clamp(1.6rem,2.8vw,2.4rem)]">
             Products we've built<br />and are building.
           </h2>
           <p data-work-header className="section-sub !max-w-none text-[0.78rem]">
@@ -82,8 +82,10 @@ export default function Work() {
         </div>
 
         <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center gap-4">
-          <div className="w-full max-w-[900px] flex flex-col items-center gap-6 px-4 md:px-0">
-            <div className="flex items-center justify-center w-full mt-6">
+          <div className="w-full max-w-[900px] flex flex-col items-center gap-6 px-2 md:px-0">
+            {/* The arrows sit 100px outside the card, or at the container edge when
+                there is less room (768px), never outside it */}
+            <div className="relative flex items-center justify-center w-full mt-6">
               <div
                 className="relative grid w-[calc(100%-2rem)] md:w-full max-w-[640px] mx-4 md:mx-0"
                 onTouchStart={handleTouchStart}
@@ -123,26 +125,27 @@ export default function Work() {
                 )
               })}
 
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  disabled={currentIndex === 0}
-                  className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-25 z-20 text-4xl text-muted hover:text-accent2 transition-colors duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
-                  aria-label="Previous project"
-                >
-                  ‹
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={currentIndex === projects.length - 1}
-                  className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-25 z-20 text-4xl text-muted hover:text-accent2 transition-colors duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
-                  aria-label="Next project"
-                >
-                  ›
-                </button>
               </div>
+
+              <button
+                type="button"
+                onClick={handlePrev}
+                disabled={currentIndex === 0}
+                className="hidden md:flex absolute left-[max(0px,calc(50%-26.25rem))] top-1/2 -translate-y-1/2 z-20 text-4xl text-muted hover:text-accent2 transition-colors duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
+                aria-label="Previous project"
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                disabled={currentIndex === projects.length - 1}
+                className="hidden md:flex absolute right-[max(0px,calc(50%-26.25rem))] top-1/2 -translate-y-1/2 z-20 text-4xl text-muted hover:text-accent2 transition-colors duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
+                aria-label="Next project"
+              >
+                ›
+              </button>
             </div>
 
             <div className="text-muted text-sm">

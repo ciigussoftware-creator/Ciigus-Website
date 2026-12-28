@@ -504,7 +504,7 @@ export default function Services() {
     <section id="services" ref={sectionRef} className="py-20 md:py-24">
       <div
         ref={headerRef}
-        className="mx-auto mb-10 flex max-w-7xl flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between md:px-10"
+        className="section-container mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
       >
         <div className="max-w-2xl">
           <div className="section-label">{servicesSection.label}</div>

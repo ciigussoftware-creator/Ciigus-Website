@@ -47,37 +47,39 @@ export default function About() {
   }, []);
 
   return (
-    <section className="section-alt py-24 px-10 md:py-16 md:px-5" id="about">
-      {/* From 1024px the role labels sit in a ring around the globe, to the
-          right of the text; smaller screens put the globe under the text */}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-center lg:gap-12">
-        <FadeUp>
-          <div className="section-label">{homeAbout.label}</div>
-          <h2 className="section-title">
-            {homeAbout.titleLines[0]}
-            <br />
-            {homeAbout.titleLines[1]}
-          </h2>
-          <p className="section-sub">{homeAbout.desc}</p>
-        </FadeUp>
+    <section className="section-alt py-24 md:py-16" id="about">
+      <div className="section-container">
+        {/* From 1024px the role labels sit in a ring around the globe, to the
+            right of the text; smaller screens put the globe under the text */}
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-center lg:gap-12">
+          <FadeUp>
+            <div className="section-label">{homeAbout.label}</div>
+            <h2 className="section-title">
+              {homeAbout.titleLines[0]}
+              <br />
+              {homeAbout.titleLines[1]}
+            </h2>
+            <p className="section-sub">{homeAbout.desc}</p>
+          </FadeUp>
 
-        <TeamGlobe roles={roles} />
-      </div>
+          <TeamGlobe roles={roles} />
+        </div>
 
-      <div
-        ref={gridRef}
-        className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
-      >
-        {values.map((val, i) => (
-          <ValueCard
-            key={val.title}
-            icon={val.icon}
-            title={val.title}
-            desc={val.desc}
-            accentColor={accentColors[i % accentColors.length]}
-            cardRef={(el) => (cardsRef.current[i] = el)}
-          />
-        ))}
+        <div
+          ref={gridRef}
+          className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
+        >
+          {values.map((val, i) => (
+            <ValueCard
+              key={val.title}
+              icon={val.icon}
+              title={val.title}
+              desc={val.desc}
+              accentColor={accentColors[i % accentColors.length]}
+              cardRef={(el) => (cardsRef.current[i] = el)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

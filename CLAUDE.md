@@ -61,6 +61,7 @@ Two forms (`components/Contact.jsx` on Home, `pages/ContactPage.jsx`) share `use
 ## Styling
 - Tailwind classes inline in JSX. No CSS modules, CSS-in-JS or per-component stylesheets.
 - Repeated patterns are `@utility` classes in `index.css` (`section-label`, `section-title`, `section-sub`, `btn-primary`, `btn-outline`, `btn-outline-light`…). Add tokens to `@theme` before reusing an arbitrary value.
+- Home page sections put their content in `section-container` (max width, side padding, centring), so their left and right edges line up; use it for new home sections too.
 - Base styles must stay inside `@layer base`, or they override Tailwind utilities.
 
 ## Animation (GSAP)

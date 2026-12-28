@@ -73,7 +73,7 @@ export default function Partners() {
 
   return (
     <section ref={sectionRef} id="partners" aria-labelledby="partners-title" className="bg-bg py-14 md:py-22">
-      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:grid lg:grid-cols-[18.75rem_minmax(0,1fr)] lg:items-center lg:gap-16">
+      <div className="section-container lg:grid lg:grid-cols-[18.75rem_minmax(0,1fr)] lg:items-center lg:gap-16">
         <div>
           <div data-partners-intro className="mb-4 text-sm font-medium uppercase tracking-[0.12em] text-teal">
             {homePartners.label}
