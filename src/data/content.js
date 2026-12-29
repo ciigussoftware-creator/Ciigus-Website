@@ -261,8 +261,6 @@ export const servicesSection = {
   learnMore: "Learn more",
   pause: "Pause scrolling",
   play: "Resume scrolling",
-  previous: "Previous service",
-  next: "Next service",
 };
 // icon: a key of Icon's shapes
 export const journeySteps = [
