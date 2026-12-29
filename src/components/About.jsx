@@ -47,7 +47,10 @@ export default function About() {
   }, []);
 
   return (
-    <section className="section-alt py-24 md:py-16" id="about">
+    // overflow-anchor: none, because with the globe's labels out of the flow
+    // Chrome anchored scrolling here and, when a link left the page, jumped to
+    // the bottom of the next one before scrolling to its top
+    <section className="section-alt py-24 [overflow-anchor:none] md:py-16" id="about">
       <div className="section-container">
         {/* From 1024px the role labels sit in a ring around the globe, to the
             right of the text; smaller screens put the globe under the text */}
