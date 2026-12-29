@@ -689,7 +689,7 @@ export const team = [
   { name: "Ashen", role: "Frontend & Mobile Developer", photo: "/assets/team/ashen.webp", alt: "Ashen, Frontend & Mobile Developer" },
   { name: "Chavindu", role: "Full-Stack Developer & SEO Specialist", photo: "/assets/team/chavindu.webp", alt: "Chavindu, Full-Stack Developer & SEO Specialist" },
   { name: "Sachin", role: "Frontend Developer & SEO Specialist", photo: "/assets/team/sachin.webp", alt: "Sachin, Frontend Developer & SEO Specialist" },
-  { name: "Paboda", role: "Project Manager", alt: "Paboda, Project Manager" },
+  { name: "Paboda", role: "Project Manager", photo: "/assets/team/paboda.webp", alt: "Paboda, Project Manager" },
   { name: "Prathibha", role: "Project Manager", photo: "/assets/team/prathibha.webp", alt: "Prathibha, Project Manager" },
   { name: "Esitha", role: "Content Creator", photo: "/assets/team/esitha.webp", alt: "Esitha, Content Creator" },
 ];
