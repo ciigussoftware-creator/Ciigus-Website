@@ -697,7 +697,8 @@ export const navItems = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Shown in a ring on desktop (clockwise from top left), a 2-column grid below lg.
+// Shown on a turning circle, clockwise from the top in this order (rows with
+// JavaScript off). Any size from 3 to 14 fits.
 // photo: a square 800x800 .webp with the face centred, since it is cropped to a circle.
 // Without a photo, a teal circle shows the first letter of the name.
 export const team = [
@@ -761,6 +762,10 @@ export const companyPage = {
     label: "Behind the Code",
     title: "Our Team",
     desc: "The developers, QA engineers, business analysts, project managers and content creators behind every Ciigus project.",
+    previous: "Previous team member",
+    next: "Next team member",
+    pause: "Pause",
+    play: "Play",
   },
   culture: {
     label: "Our Culture",
