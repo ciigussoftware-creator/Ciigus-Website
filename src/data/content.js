@@ -410,7 +410,7 @@ export const workItems = [
     link: "https://wildcafesl.com/",
     image: "/assets/work/wild-cafe-01-home.webp",
     thumb: "/assets/work/wild-cafe-01-home-800w.webp",
-    imageAlt: "Screenshot of the Wild Cafe website",
+    imageAlt: "Screenshot of the Wild Cafe home page",
     featured: false,
   },
   {
@@ -420,12 +420,12 @@ export const workItems = [
     title: "Seylanis: Restaurant Website, Canada",
     category: "E-commerce & Web",
     status: "live",
-    desc: "A website for a halal Sri Lankan restaurant in Mississauga, Canada, with an online menu, a catering request form and links to order through Uber Eats, DoorDash and SkipTheDishes.",
+    desc: "A website for a Sri Lankan restaurant in Mississauga, Canada, with an online menu, catering requests and links to order for delivery.",
     tech: [],
     link: "https://seylanis.ca/",
     image: "/assets/work/seylanis-01-home.webp",
     thumb: "/assets/work/seylanis-01-home-800w.webp",
-    imageAlt: "Screenshot of the Seylanis website",
+    imageAlt: "Screenshot of the Seylanis home page",
     featured: false,
   },
   {
