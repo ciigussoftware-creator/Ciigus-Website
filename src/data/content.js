@@ -86,7 +86,7 @@ export const services = [
     title: "ERP & Business Systems",
     desc: "Replace spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports to run on. We've delivered ERP and inventory systems for construction and plywood businesses.",
     features: ["ERP", "Inventory", "Payroll & HR", "Dashboards & reports"],
-    proof: "Construction ERP, Plywood Inventory System, LogMaster, Payroll System",
+    proof: "Construction ERP, Plywood Inventory System; in development: LogMaster, Payroll System",
     image: "/assets/Services/business-dashboard-analytics-software.webp",
     featured: true,
   },
@@ -144,7 +144,7 @@ export const services = [
     title: "Industry Solutions: Timber & Plywood",
     desc: "Software for every stage of a timber and plywood business: LogMaster for the log yard, inventory for the factory, AI defect detection on the line, and a website that brings in enquiries.",
     features: ["LogMaster", "Inventory", "Defect detection", "Website + SEO"],
-    proof: "LogMaster, Plywood Inventory System, Plywood Defect Detection, Plywood company website",
+    proof: "Plywood Inventory System, Plywood Defect Detection, Plywood company website; in development: LogMaster",
     projectsLink: "/work#timber-plywood",
     image: "/assets/Services/industry-management-system-software.webp",
     highlight: true,
@@ -153,84 +153,142 @@ export const services = [
 
 // One page per service at /services/<id>. Every line here restates facts from
 // `services`, `workItems`, `industryPackages` or the Packages FAQ; nothing is
-// new information. faqName: how questions refer to it mid-sentence.
+// new information. Each page has one search topic, used once in the answer,
+// includesTitle, metaTitle and metaDescription.
+// faqName: how questions refer to it mid-sentence.
 // answer: the 2-3 sentence direct answer at the top (what it is, who it is
-// for, where we work). faqs: service-specific questions;
-// serviceFaqs() adds the projects question and the shared ones below.
-// systems: packageSystems ids whose packages the page lists.
+// for, where we work); it is also the Service description in the JSON-LD.
+// included: one entry per `services` feature, in the same words: what it does
+// and who it helps, with an optional link to a related page.
+// faqs: service-specific questions; serviceFaqs() adds the projects question
+// and the shared ones below. systems: packageSystems ids whose packages the page lists.
 export const serviceDetails = {
   "erp-business-systems": {
     faqName: "ERP and business systems",
-    answer: "Ciigus Software builds ERP and business systems that replace spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports. They are for growing businesses, and we have delivered them for construction and plywood companies. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software builds ERP software in Sri Lanka that replaces spreadsheets and paperwork with one system for projects, stock, payroll and costs, with live dashboards and reports. It is for growing businesses, and we have delivered ERP and inventory systems for construction and plywood companies. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    includesTitle: "What does our ERP software include?",
+    included: {
+      "ERP": { text: "Projects, materials, labour and costs in one system instead of separate spreadsheets. It helps companies such as construction firms manage every site in one place.", link: { to: "/work?project=construction-erp", label: "See the Construction ERP System" } },
+      "Inventory": { text: "Tracks raw materials, production stock and sales, so you can see what is running low and reorder in time. It helps manufacturers, shops and pharmacies that hold stock.", link: { to: "/work?project=plywood-inventory", label: "See the Plywood Inventory System" } },
+      "Payroll & HR": { text: "Keeps staff and monthly salaries in the same system, with EPF/ETF and APIT worked out for you. Our Payroll System for Sri Lankan businesses is still in development.", link: { to: "/platforms/payroll", label: "About the Payroll System" } },
+      "Dashboards & reports": { text: "Live dashboards and reports show your projects, stock and costs as they stand. They help owners and managers run the business on current figures." },
+    },
     faqs: [],
-    metaTitle: "ERP & Business Systems in Sri Lanka | Ciigus Software",
-    metaDescription: "ERP, inventory, payroll and HR systems with live dashboards, built by Ciigus Software in Sri Lanka. Delivered for construction and plywood businesses.",
+    metaTitle: "ERP Software in Sri Lanka | Ciigus Software",
+    metaDescription: "ERP software in Sri Lanka for projects, stock, payroll and costs in one system, with live dashboards. Delivered for construction and plywood companies.",
     systems: ["erp", "inventory", "payroll", "dms"],
   },
   "ai-computer-vision": {
     faqName: "AI and computer vision systems",
-    answer: "Ciigus Software builds AI and computer vision systems that check what people check by hand: defects on a production line, certificates in a stack, products on a conveyor. They are for manufacturers and other businesses with manual inspection, and we have built them for plywood, healthcare, tea and production-line work. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software builds computer vision and AI inspection systems in Sri Lanka that check what people check by hand: defects on a production line, certificates in a stack, products on a conveyor. Each model is trained on your own images, and we have built them for plywood, healthcare, tea and production-line work. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    includesTitle: "What does our computer vision and AI inspection include?",
+    included: {
+      "Quality inspection": { text: "A camera and a model trained on your own images check items the way a person would by hand. It helps manufacturers cut manual checking on the line." },
+      "Defect detection": { text: "Finds surface defects such as cracks, knots and holes, as our system for plywood sheets does. It supports quality control in factories.", link: { to: "/services/timber-plywood", label: "Software for timber and plywood" } },
+      "Document verification": { text: "Checks documents automatically, like the vaccine certificates our verification system checks. It helps teams that check many documents reduce manual work and errors.", link: { to: "/work?project=ai-vaccine-verification", label: "See the AI Vaccine Verification System" } },
+      "Image identification": { text: "Recognises what an image shows, such as a tea clone variety from a leaf, or which side of a cream bottle faces the camera. It helps growers and production lines sort, label and pack correctly.", link: { to: "/work?project=tea-clone-identification", label: "See the AI Tea Clone Identification System" } },
+    },
     faqs: [
       { q: "Does the AI recognise my own products?", a: "Yes. Each model is trained on your own images, so it recognises your products, not a demo set." },
     ],
-    metaTitle: "AI & Computer Vision Solutions | Ciigus Software",
-    metaDescription: "Computer vision for quality inspection, defect detection, document verification and image identification, trained on your own images. By Ciigus Software.",
+    metaTitle: "Computer Vision & AI Inspection, Sri Lanka | Ciigus Software",
+    metaDescription: "Computer vision and AI inspection in Sri Lanka, trained on your own images: defect detection, document verification and image identification.",
     systems: [],
   },
   "websites-ecommerce": {
     faqName: "websites and online stores",
-    answer: "Ciigus Software builds business websites and online stores with product catalogues, carts, payments and order management you can run yourself. They are for businesses that want to sell or get enquiries online, and we have built stores for a greenhouse business and a printer supplies shop. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software offers website and e-commerce development in Sri Lanka: business websites and online stores with product catalogues, carts, payments and order management you can run yourself. They are for businesses that want to sell or get enquiries online, and we have built stores for a greenhouse business and a printer supplies shop. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    includesTitle: "What does our website and e-commerce development include?",
+    included: {
+      "Online stores": { text: "A shop on your own website where customers browse, add to a cart and order. It helps businesses that want to sell online, like the greenhouse business and printer supplies shop we built stores for.", link: { to: "/work?project=greenhouse-ecommerce", label: "See the Greenhouse E-commerce Website" } },
+      "Product catalogues": { text: "Your products in categories, with search, so shoppers find what they want. It helps shops with many products, such as a printer and printing supplies store.", link: { to: "/work?project=printer-supplies-ecommerce", label: "See the Printer Supplies E-commerce Website" } },
+      "Payments": { text: "Customers pay as part of the checkout on your website. It helps you take paid orders online." },
+      "Order management": { text: "You see and handle orders yourself, without waiting for a developer. It helps owners who run the store day to day." },
+    },
     faqs: [
       { q: "Can I run the online store myself?", a: "Yes. The stores we build come with product catalogues, carts, payments and order management you can run yourself." },
     ],
-    metaTitle: "Websites & E-commerce Development | Ciigus Software",
-    metaDescription: "Business websites and online stores with product catalogues, carts, payments and order management you can run yourself. Built by Ciigus Software.",
+    metaTitle: "Website & E-commerce Development in Sri Lanka | Ciigus Software",
+    metaDescription: "Website and e-commerce development in Sri Lanka: business websites and online stores with catalogues, carts, payments and orders you manage yourself.",
     systems: ["website", "ecommerce"],
   },
   "restaurant-hospitality": {
     faqName: "restaurant systems",
-    answer: "Ciigus Software builds restaurant websites, QR digital menus you can update anytime, and online ordering systems. They are for restaurants and hospitality businesses that want to cut printing costs and keep prices current, like Wild Cafe in Ella, whose website and QR menu we delivered, and Seylanis in Mississauga, Canada, whose website we built. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software builds restaurant websites and QR menus you can update anytime, plus online ordering systems, so restaurants cut printing costs and keep prices current. We delivered the website and QR digital menu for Wild Cafe in Ella, and built the website for Seylanis in Mississauga, Canada. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    includesTitle: "What do our restaurant websites and QR menus include?",
+    included: {
+      "Restaurant websites": { text: "Shows your menu online and helps new customers find you on Google. It helps restaurants and cafes that want more people to find them.", link: { to: "/work?project=seylanis", label: "See the Seylanis website" } },
+      "QR digital menus": { text: "Guests scan a QR code to open your menu, and you can change items and prices anytime without reprinting. It helps restaurants that want to cut printing costs and keep prices current.", link: { to: "/work?project=restaurant-ella", label: "See the Wild Cafe website and QR menu" } },
+      "Online ordering": { text: "Customers can order online, or follow links to delivery services, as on the Seylanis website. It helps restaurants take orders beyond the counter." },
+    },
     faqs: [
       { q: "Can I change the QR menu myself?", a: "Yes. A QR digital menu can be updated anytime, so prices stay current without reprinting." },
     ],
-    metaTitle: "Restaurant Websites & QR Digital Menus | Ciigus Software",
-    metaDescription: "Restaurant websites, QR digital menus you can update anytime, and online ordering systems from Ciigus Software, Sri Lanka.",
+    metaTitle: "Restaurant Websites & QR Menus | Ciigus Software",
+    metaDescription: "Restaurant websites and QR menus you can update anytime, plus online ordering. See our work for Wild Cafe in Ella and Seylanis in Mississauga, Canada.",
     systems: ["pos"],
   },
   "seo-search-visibility": {
     faqName: "SEO",
-    answer: "Ciigus Software provides SEO: technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make. It is for businesses whose customers look for them on Google, and we have done it for a plywood company website. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software provides SEO services in Sri Lanka: technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make. It is for businesses whose customers look for them on Google, and we have done it for a plywood company website. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    includesTitle: "What do our SEO services include?",
+    included: {
+      "On-page SEO": { text: "Each page's title, description, headings and text are written around the searches your customers make. It helps your pages show up for what people actually type into Google." },
+      "Technical audits": { text: "A check of how your website is built and how Google reads it, so problems that hold pages back can be fixed. It helps sites that get few visitors from search." },
+      "Google rankings": { text: "Site structure and content aimed at moving your pages up Google for the searches that matter to you. The plywood company website we built has SEO to improve its rankings and bring in enquiries.", link: { to: "/work?project=plywood-website-seo", label: "See the Plywood Company Website + SEO" } },
+    },
     faqs: [],
     metaTitle: "SEO Services in Sri Lanka | Ciigus Software",
-    metaDescription: "Technical SEO audits, on-page SEO and site structure that lift your Google rankings for the searches your customers make. By Ciigus Software, Sri Lanka.",
+    metaDescription: "SEO services in Sri Lanka: technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers make.",
     systems: ["website", "ecommerce"],
   },
   "mobile-desktop-apps": {
     faqName: "mobile and desktop apps",
-    answer: "Ciigus Software builds Android and iOS apps for your customers and staff, and Windows or macOS software for teams that work on their own machines. It is for businesses that need software their customers or staff use on a phone or a computer. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software offers mobile app development in Sri Lanka: Android and iOS apps for your customers and staff, plus Windows or macOS software for teams that work on their own machines. It is for businesses that need software their customers or staff use on a phone or a computer. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    includesTitle: "What does our mobile app development include?",
+    included: {
+      "Android": { text: "Apps for Android phones, for your customers or for staff at work. It helps businesses whose customers or staff use Android." },
+      "iOS": { text: "Apps for iPhone, for customers and staff who use Apple phones. It helps businesses that need to reach iPhone users." },
+      "Windows": { text: "Desktop software for teams that work on Windows computers. It helps offices and counters that run on Windows." },
+      "macOS": { text: "Desktop software for teams that work on Mac computers. It helps teams that use Macs every day." },
+    },
     faqs: [
       { q: "Which platforms do you build for?", a: "Android and iOS for mobile apps, and Windows and macOS for desktop software." },
     ],
-    metaTitle: "Mobile & Desktop App Development | Ciigus Software",
-    metaDescription: "Android and iOS apps for customers and staff, and Windows or macOS software for teams. Designed and built by Ciigus Software in Sri Lanka.",
+    metaTitle: "Mobile App Development in Sri Lanka | Ciigus Software",
+    metaDescription: "Mobile app development in Sri Lanka: Android and iOS apps for customers and staff, plus Windows and macOS software for teams. By Ciigus Software.",
     systems: [],
   },
   "branding-content-marketing": {
     faqName: "branding and marketing",
-    answer: "Ciigus Software creates brand identities, graphic design, social media campaigns and AI-produced promo videos, so your launch looks as strong as the product behind it. It is for businesses launching or refreshing a product, and we did the branding for a restaurant in Ella. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software creates branding and content for businesses in Sri Lanka and worldwide: brand identities, graphic design, social media campaigns and AI-produced promo videos, so your launch looks as strong as the product behind it. It is for businesses launching or refreshing a product, and we did the branding for Wild Cafe in Ella. We are based in Colombo.",
+    includesTitle: "What do our branding and content services include?",
+    included: {
+      "Brand identity": { text: "One consistent look for your business, used everywhere it appears. It helps businesses launching or refreshing a product, like Wild Cafe in Ella, whose branding we did.", link: { to: "/work?project=restaurant-ella", label: "See the Wild Cafe project" } },
+      "Graphic design": { text: "Designs for print and online, made in your brand's style. It helps businesses that need materials ready for a launch." },
+      "Social media": { text: "Social media campaigns that show your product to the people you want to reach. It helps businesses that find customers on social media." },
+      "AI video": { text: "Short promo videos produced with AI, for launches and social media. It helps businesses that want video without a full film shoot." },
+    },
     faqs: [],
-    metaTitle: "Branding, Content & Marketing | Ciigus Software",
-    metaDescription: "Brand identities, graphic design, social media campaigns and AI-produced promo videos from Ciigus Software, Sri Lanka.",
+    metaTitle: "Branding & Content for Sri Lankan Businesses | Ciigus Software",
+    metaDescription: "Branding and content for businesses in Sri Lanka: brand identity, graphic design, social media campaigns and AI-produced promo videos.",
     systems: [],
   },
   "timber-plywood": {
     faqName: "timber and plywood software",
-    answer: "Ciigus Software builds software for every stage of a timber and plywood business: LogMaster for the log yard, inventory for the factory, AI defect detection on the line, and a website that brings in enquiries. It is for timber and plywood companies in Sri Lanka, where we are based.",
+    answer: "Ciigus Software builds software for timber and plywood businesses, for every stage: LogMaster for the log yard (in development), inventory for the factory, AI defect detection on the line, and a website that brings in enquiries. It is for timber and plywood companies in Sri Lanka, where we are based.",
+    includesTitle: "What does our software for timber and plywood businesses include?",
+    included: {
+      "LogMaster": { text: "Digital log measurement, log tracking, supplier management and billing, to replace pen and paper in the log yard. It is still in development, and you can ask for a demo.", link: { to: "/platforms/logmaster", label: "About LogMaster" } },
+      "Inventory": { text: "Raw materials, production stock and sales tracked in one place, as in the inventory system we built for a plywood manufacturer. It helps factories see their stock at any time.", link: { to: "/work?project=plywood-inventory", label: "See the Plywood Inventory System" } },
+      "Defect detection": { text: "A computer vision system that inspects plywood sheets for cracks, knots and holes. It supports quality control on the production line.", link: { to: "/services/ai-computer-vision", label: "Computer vision and AI inspection" } },
+      "Website + SEO": { text: "A company website built to rank on Google and bring in enquiries, like the one we built for a plywood manufacturer. It helps timber and plywood companies reach buyers.", link: { to: "/services/seo-search-visibility", label: "SEO services" } },
+    },
     faqs: [
       { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
     ],
     metaTitle: "Software for Timber & Plywood Businesses | Ciigus Software",
-    metaDescription: "Software for timber and plywood businesses: LogMaster for the log yard, inventory, AI defect detection, and websites with SEO. By Ciigus Software.",
+    metaDescription: "Software for timber and plywood businesses: LogMaster for the log yard (in development), inventory, AI defect detection and websites with SEO.",
     systems: ["logmaster"],
   },
 };
@@ -239,7 +297,7 @@ export const serviceDetailPage = {
   breadcrumbLabel: "Breadcrumb",
   home: "Home",
   services: "Services",
-  includesTitle: (title) => `What does ${title} include?`,
+  projectsLabel: "Projects",
   projectsTitle: "Which projects show this work?",
   allProjects: "See these projects on our Work page",
   packagesTitle: "Which packages include these systems?",
@@ -506,14 +564,22 @@ export const platforms = [
     systemId: "logmaster",
     name: "LogMaster",
     faqName: "LogMaster",
-    metaTitle: "LogMaster: Timber Industry Platform | Ciigus Software",
-    metaDescription: "LogMaster is a platform in development for Sri Lankan timber and plywood businesses: log measurement, log tracking, supplier management and billing.",
-    answer: "LogMaster is a platform Ciigus Software is building for Sri Lankan timber and plywood businesses. It replaces pen-and-paper with digital workflows for log measurement, log tracking, supplier management and billing. It is in development, and you can ask us for a demo.",
+    metaTitle: "LogMaster: Timber Log Tracking Software | Ciigus Software",
+    metaDescription: "LogMaster is timber log tracking software in development for Sri Lankan timber and plywood businesses: log measurement, suppliers and billing.",
+    answer: "LogMaster is timber log tracking software that Ciigus Software is building for Sri Lankan timber and plywood businesses. It replaces pen-and-paper with digital workflows for log measurement, log tracking, supplier management and billing. It is in development, and you can ask us for a demo.",
+    featuresTitle: "What will LogMaster do for timber log tracking?",
     faqs: [
       { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
       { q: "Who is LogMaster for?", a: "Timber and plywood businesses in Sri Lanka that track logs, suppliers and billing on paper today." },
     ],
     features: ["Log measurement records", "Log tracking", "Supplier management", "Billing"],
+    // One entry per feature: what it will do and who it helps
+    included: {
+      "Log measurement records": { text: "Records log measurements digitally instead of on paper. It is for log yards that measure and write down logs by hand today." },
+      "Log tracking": { text: "Keeps track of your logs in one system instead of notebooks. It helps timber businesses that track logs on paper today." },
+      "Supplier management": { text: "Keeps your log suppliers and their records together in one place. It helps businesses that buy logs from many suppliers." },
+      "Billing": { text: "Handles billing in the same system as your logs and suppliers. It helps you stop keeping separate paper bill books." },
+    },
     enquiryLabel: "Request a demo",
     enquiryMessage: "Hi, I'm interested in a LogMaster demo.",
   },
@@ -523,14 +589,20 @@ export const platforms = [
     systemId: "payroll",
     name: "Payroll System",
     faqName: "the Payroll System",
-    metaTitle: "Payroll System for Sri Lankan Businesses | Ciigus Software",
-    metaDescription: "A payroll system in development for Sri Lankan businesses that runs monthly salaries and works out EPF/ETF and APIT. By Ciigus Software.",
-    answer: "The Payroll System is a platform Ciigus Software is building for Sri Lankan businesses. It runs monthly salaries and works out EPF/ETF and APIT for you. It is in development; ask us where it is up to.",
+    metaTitle: "Payroll Software for Sri Lanka: EPF, ETF, APIT | Ciigus Software",
+    metaDescription: "Payroll software for Sri Lanka, in development: monthly salary runs with EPF, ETF and APIT worked out for you. By Ciigus Software in Colombo.",
+    answer: "The Payroll System is payroll software for Sri Lanka that Ciigus Software is building. It runs monthly salaries and works out EPF, ETF and APIT for you. It is in development; ask us where it is up to.",
+    featuresTitle: "What will our payroll software for Sri Lanka do?",
     faqs: [
       { q: "Is the Payroll System available now?", a: "The Payroll System is in development. Ask us where it is up to." },
       { q: "Does it work out EPF/ETF and APIT?", a: "Yes. It is built to automate salary, EPF/ETF and APIT calculations for Sri Lankan businesses." },
     ],
     features: ["Monthly salary runs", "EPF/ETF calculations", "APIT calculations"],
+    included: {
+      "Monthly salary runs": { text: "Works out each month's salaries for your staff. It helps businesses that run payroll by hand or in spreadsheets today." },
+      "EPF/ETF calculations": { text: "Works out EPF and ETF contributions for every employee, so you don't calculate them by hand. It helps any Sri Lankan employer with staff on EPF and ETF." },
+      "APIT calculations": { text: "Works out APIT, the advance personal income tax deducted from salaries. It helps employers deduct the right amount each month." },
+    },
     enquiryLabel: "Ask about Payroll",
     enquiryMessage: "Hi Ciigus Software, I'd like to know more about the Payroll System.",
   },
@@ -538,11 +610,11 @@ export const platforms = [
 
 export const platformPage = {
   work: "Work",
-  featuresTitle: (name) => `What does ${name} do?`,
   packagesTitle: (name) => `Where can I get ${name}?`,
   servicesTitle: "Which services is it part of?",
   modalLink: (name) => `About ${name}`,
   statusNote: "This platform is still in development. Ask us where it is up to.",
+  workLink: (name) => `See ${name} on our Work page`,
   whatsappLabel: "Chat on WhatsApp",
 };
 
