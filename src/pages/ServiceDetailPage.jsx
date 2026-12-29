@@ -98,8 +98,9 @@ export default function ServiceDetailPage() {
             })}
           </ul>
           {/* The projects behind this service, each with its status, so work in
-              development never reads as finished */}
-          {projects.length > 0 ? (
+              development never reads as finished. A service without projects
+              shows none, so nothing suggests finished work. */}
+          {projects.length > 0 && (
             <p className="mt-8 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
               <strong className="font-semibold text-text">{copy.projectsLabel}: </strong>
               {projects.map((project, i) => (
@@ -112,13 +113,6 @@ export default function ServiceDetailPage() {
                 </span>
               ))}
             </p>
-          ) : (
-            service.proof && (
-              <p className="mt-8 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
-                <strong className="font-semibold text-text">{servicesPage.card.builtFor}: </strong>
-                {service.proof}
-              </p>
-            )
           )}
         </div>
       </section>
