@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -17,6 +17,8 @@ const RING_SPEED_DEG_PER_S = 10
 const EASE_SPEED_S = 0.4
 const ARROW_TURN_S = 0.55
 const HOLD_AFTER_USER_MS = 3000
+// On touch screens the ring stays still this long after the last touch
+const TOUCH_HOLD_MS = 4000
 const SWIPE_PX = 40
 // The viewer sits this many radii in front of the ring, which sets how much
 // cards shrink as they go round: about 92% at 45 deg and 77% at 90 deg
@@ -101,23 +103,6 @@ function spreadCurve(w, reach) {
   return curve
 }
 
-// The counter re-renders on its own, so the cards never re-render as the
-// ring turns. Services updates it through the setter it hands over.
-function Counter({ store }) {
-  const [state, setState] = useState({ index: 0, turning: false })
-  useEffect(() => {
-    store.current = setState
-    return () => {
-      store.current = null
-    }
-  }, [store])
-  return (
-    <p aria-live={state.turning ? 'off' : 'polite'} className="min-w-[4.5rem] text-center font-head text-[0.95rem] font-medium tabular-nums text-muted">
-      {pad(state.index + 1)} / {pad(COUNT)}
-    </p>
-  )
-}
-
 export default function Services() {
   const sectionRef = useRef(null)
   const headerRef = useRef(null)
@@ -125,7 +110,7 @@ export default function Services() {
   const slidesRef = useRef([])
   // The ring's position in cards: card i sits at (i - pos) * STEP_DEG degrees.
   // pos grows as the ring turns, so the cards move right to left.
-  // target: the card an arrow, key or click is turning to (null otherwise)
+  // target: the card a key or click is turning to (null otherwise)
   const ringRef = useRef({ pos: 0, speed: 0, momentum: 0, holdUntil: 0, target: null })
   // Card size and radius, measured on resize only
   const geoRef = useRef(null)
@@ -134,7 +119,7 @@ export default function Services() {
   const suppressClickRef = useRef(false)
   const indexRef = useRef(0)
   // What stops the ring: kept in a ref so the ticker always sees the latest
-  const holdRef = useRef({ ring: false, onScreen: false, paused: false, hover: false, focus: false, ticking: false, timer: null })
+  const holdRef = useRef({ ring: false, onScreen: false, paused: false, hover: false, focus: false, touch: false, ticking: false, timer: null })
   // The ring's controls live on one stable object; the ticker calls through it,
   // so it always uses the latest versions
   const ctl = useRef({}).current
@@ -143,7 +128,6 @@ export default function Services() {
   // keep their place in the layout either way; the ring only moves them with
   // transforms, so switching causes no layout shift.
   const [mode, setMode] = useState(null)
-  const counterRef = useRef(null)
   const [paused, setPaused] = useState(false)
   const onScreen = useOnScreen(sectionRef)
   const ring = mode === 'ring'
@@ -175,12 +159,6 @@ export default function Services() {
 
   useIsomorphicLayoutEffect(() => {
     setMode(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'row' : 'ring')
-  }, [])
-
-  const setFront = useCallback((i) => {
-    if (i === indexRef.current) return
-    indexRef.current = i
-    counterRef.current?.((c) => ({ ...c, index: i }))
   }, [])
 
   // Card positions are fitted so no card on its way round goes past the edge
@@ -245,14 +223,14 @@ export default function Services() {
       // Cards at the back can't be clicked or focused
       if (el.inert !== back > 100) el.inert = back > 100
     })
-    setFront(frontIndex(pos))
+    indexRef.current = frontIndex(pos)
   }
 
   // One ticker drives the ring. It runs only on screen, and stops itself once
-  // the ring has come to rest (paused, hovered, focused or holding a card).
+  // the ring has come to rest (paused, hovered, focused, touched or holding a card).
   ctl.held = () => {
     const h = holdRef.current
-    return h.paused || h.hover || h.focus || performance.now() < ringRef.current.holdUntil
+    return h.paused || h.hover || h.focus || h.touch || performance.now() < ringRef.current.holdUntil
   }
   ctl.tick = (_time, deltaTime) => {
     const r = ringRef.current
@@ -289,21 +267,22 @@ export default function Services() {
     if (ctl.held() && !r.momentum && !dragRef.current?.active) return
     h.ticking = true
     gsap.ticker.add(ctl.ticker)
-    counterRef.current?.((c) => ({ ...c, turning: true }))
   }
   ctl.stop = () => {
     const h = holdRef.current
     if (!h.ticking) return
     h.ticking = false
     gsap.ticker.remove(ctl.ticker)
-    counterRef.current?.((c) => ({ ...c, turning: false }))
   }
-  // Holds the ring still for ms, then lets it pick up speed again
+  // Holds the ring still for ms, then lets it pick up speed again. A hold only
+  // ever gets longer, so a touch's wait isn't cut short by the turn its tap starts.
   ctl.holdFor = (ms) => {
     const h = holdRef.current
-    ringRef.current.holdUntil = performance.now() + ms
+    const r = ringRef.current
+    const now = performance.now()
+    r.holdUntil = Math.max(r.holdUntil, now + ms)
     clearTimeout(h.timer)
-    h.timer = setTimeout(() => ctl.start(), ms + 20)
+    h.timer = setTimeout(() => ctl.start(), r.holdUntil - now + 20)
   }
   ctl.setHold = (key, value) => {
     if (holdRef.current[key] === value) return
@@ -330,7 +309,7 @@ export default function Services() {
     [ctl],
   )
 
-  // Arrows, keys and side-card clicks: turn to a card in ARROW_TURN_S, hold it
+  // Keys and side-card clicks: turn to a card in ARROW_TURN_S, hold it
   // at the exact centre for HOLD_AFTER_USER_MS, then carry on turning
   ctl.turnTo = (target) => {
     const r = ringRef.current
@@ -394,14 +373,6 @@ export default function Services() {
     }
   }, [ctl, ring])
 
-  // Row (reduced motion): the counter follows the first card in view
-  const onScroll = () => {
-    if (mode !== 'row') return
-    const slides = slidesRef.current
-    const stepPx = slides[1].offsetLeft - slides[0].offsetLeft
-    setFront(Math.min(COUNT - 1, Math.round(trackRef.current.scrollLeft / stepPx)))
-  }
-
   // The mouse over any card pauses the ring
   const onTrackPointerOver = (e) => {
     if (e.pointerType === 'mouse') ctl.setHold('hover', slidesRef.current.some((el) => el.contains(e.target)))
@@ -438,6 +409,8 @@ export default function Services() {
     // last drag must not swallow this new press
     suppressClickRef.current = false
     dragRef.current = { x: e.clientX, y: e.clientY, start: ringRef.current.pos, active: false, samples: [] }
+    // A finger on a card stops the ring (a mouse pauses it on hover instead)
+    if (e.pointerType !== 'mouse' && slidesRef.current.some((el) => el.contains(e.target))) ctl.setHold('touch', true)
   }
   const onPointerMove = (e) => {
     const drag = dragRef.current
@@ -467,7 +440,15 @@ export default function Services() {
   const onPointerUp = (e) => {
     const drag = dragRef.current
     dragRef.current = null
-    if (!drag?.active) return
+    if (drag?.active) endDrag(e, drag)
+    // It carries on TOUCH_HOLD_MS after the finger lifts (or the page takes
+    // over to scroll)
+    if (holdRef.current.touch) {
+      holdRef.current.touch = false
+      ctl.holdFor(TOUCH_HOLD_MS)
+    }
+  }
+  const endDrag = (e, drag) => {
     suppressClickRef.current = true
     const [t0, p0] = drag.samples[0] ?? [0, 0]
     const [t1, p1] = drag.samples[drag.samples.length - 1] ?? [0, 0]
@@ -500,8 +481,10 @@ export default function Services() {
     turnToCard(i)
   }
 
+  // The cards' track has 16px padding below for their shadows, so with pb-16 /
+  // md:pb-20 the space under the cards matches the space above the heading
   return (
-    <section id="services" ref={sectionRef} className="py-20 md:py-24">
+    <section id="services" ref={sectionRef} className="pt-20 pb-16 md:pt-24 md:pb-20">
       <div
         ref={headerRef}
         className="section-container mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
@@ -525,16 +508,30 @@ export default function Services() {
       <div
         role="region"
         aria-label={servicesSection.label}
+        className="relative"
         onKeyDown={onKeyDown}
         onFocus={onFocus}
         onBlur={onBlur}
       >
+        {/* For keyboard users only: invisible and unclickable until Tab
+            reaches it, then shown above the cards */}
+        {ring && (
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="btn-control pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 bg-bg opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
+              {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />}
+            </svg>
+            {paused ? servicesSection.play : servicesSection.pause}
+          </button>
+        )}
         <div
           ref={trackRef}
           className={`no-scrollbar relative isolate flex gap-5 px-6 pb-4 md:px-[max(2.5rem,calc((100%-80rem)/2+2.5rem))] ${
             ring ? 'touch-pan-y select-none overflow-hidden' : 'overflow-x-auto overscroll-x-contain'
           }`}
-          onScroll={onScroll}
           onPointerOver={onTrackPointerOver}
           onPointerLeave={onTrackPointerLeave}
           onPointerDown={onPointerDown}
@@ -588,36 +585,6 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Previous / Pause / next, then the counter. From 640px the buttons sit
-            exactly centred under the cards, with the counter to their right;
-            phones centre the whole row, and below 380px Pause shows only its
-            icon (the label stays for screen readers) so it fits on one line.
-            Shown once JavaScript runs; the space is kept so nothing moves. */}
-        <div className={`mt-6 flex items-center justify-center gap-2 px-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-6 ${mode ? '' : 'invisible'}`}>
-          <div className="flex items-center gap-2 sm:col-start-2 sm:gap-3">
-            <button type="button" onClick={() => step(-1)} aria-label={servicesSection.previous} className="btn-control">
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10 3 5 8l5 5" />
-              </svg>
-            </button>
-            {mode !== 'row' && (
-              <button type="button" onClick={() => setPaused((p) => !p)} className="btn-control">
-                <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
-                  {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />}
-                </svg>
-                <span className="sr-only min-[380px]:not-sr-only">{paused ? servicesSection.play : servicesSection.pause}</span>
-              </button>
-            )}
-            <button type="button" onClick={() => step(1)} aria-label={servicesSection.next} className="btn-control">
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m6 3 5 5-5 5" />
-              </svg>
-            </button>
-          </div>
-          <div className="sm:justify-self-start">
-            <Counter store={counterRef} />
-          </div>
-        </div>
       </div>
     </section>
   )

@@ -3,7 +3,6 @@ import {
   footerAbout,
   industryPackages,
   notFoundMeta,
-  officeHours,
   packagesPage,
   pageMeta,
   platformFaqs,
@@ -111,9 +110,6 @@ const localBusiness = () => ({
   email: contact.email,
   telephone: contact.whatsappDisplay,
   address: { '@type': 'PostalAddress', addressLocality: 'Colombo', addressCountry: 'LK' },
-  openingHoursSpecification: officeHours
-    .filter((h) => h.opens)
-    .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
   sameAs: socialLinks.map((link) => link.href),
 })
 
@@ -200,13 +196,12 @@ export function robotsTxt() {
 // --- /llms.txt (llmstxt.org): a plain summary of the site for AI tools
 export function llmsTxt() {
   const line = (label, path, desc) => `- [${label}](${absolute(path)}): ${desc}`
-  const hours = officeHours.map((h) => `${h.day}: ${h.hours}`).join('; ')
   return [
     `# ${site.name}`,
     '',
     `> ${footerAbout}`,
     '',
-    `Based in ${contact.location}. Email: ${contact.email}. WhatsApp: ${contact.whatsappDisplay}. Office hours: ${hours}. ${contact.responseTime}.`,
+    `Based in ${contact.location}. Email: ${contact.email}. WhatsApp: ${contact.whatsappDisplay}. ${contact.responseTime}.`,
     '',
     '## Services',
     '',
