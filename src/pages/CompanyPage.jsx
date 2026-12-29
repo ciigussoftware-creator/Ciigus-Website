@@ -19,17 +19,20 @@ const showCulturePhotos = culturePhotos.length >= 3
 const frameClasses =
   'bg-surface border border-border rounded-lg overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.3)]'
 
-// Desktop ring: 8 points on an ellipse, clockwise from top left (two top, two
-// per side, two bottom). Each point is the centre of that member's photo.
+// Desktop ring: 9 points 40° apart on an ellipse, clockwise from top left (two
+// top, one bottom centre). Each point is the centre of that member's photo.
+// At 1024px, where the ring is narrowest, cards are 33px apart and 81px from the
+// heading; a 10th member needs new points and probably a taller aspect ratio.
 const ringPositions = [
-  'lg:left-[36%] lg:top-[9%]',
-  'lg:left-[64%] lg:top-[9%]',
-  'lg:left-[89%] lg:top-[33%]',
-  'lg:left-[89%] lg:top-[67%]',
-  'lg:left-[64%] lg:top-[91%]',
-  'lg:left-[36%] lg:top-[91%]',
-  'lg:left-[11%] lg:top-[67%]',
-  'lg:left-[11%] lg:top-[33%]',
+  'lg:left-[35.5%] lg:top-[7%]',
+  'lg:left-[64.5%] lg:top-[7%]',
+  'lg:left-[86.5%] lg:top-[25%]',
+  'lg:left-[91.5%] lg:top-[52%]',
+  'lg:left-[77%] lg:top-[76%]',
+  'lg:left-[50%] lg:top-[85.5%]',
+  'lg:left-[23%] lg:top-[76%]',
+  'lg:left-[8.5%] lg:top-[52%]',
+  'lg:left-[13.5%] lg:top-[24.5%]',
 ]
 
 // "8" or "5+" -> [8, "+"]; anything else is shown as it is, not counted.
@@ -210,10 +213,11 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Our Team: a ring of round photos on desktop, a 2-column grid below lg */}
+      {/* Our Team: a ring of round photos on desktop, a 2-column grid below lg
+          (an odd last member is centred on its own row) */}
       <section className="section-alt py-20 px-6 md:px-10 md:py-24">
-        <div className="mx-auto max-w-5xl lg:relative lg:aspect-16/11 lg:my-10">
-          <FadeUp className="mx-auto mb-12 max-w-md text-center lg:absolute lg:inset-x-0 lg:top-[54%] lg:mb-0 lg:max-w-sm lg:-translate-y-1/2">
+        <div className="mx-auto max-w-5xl lg:relative lg:aspect-20/23 lg:my-10">
+          <FadeUp className="mx-auto mb-12 max-w-md text-center lg:absolute lg:inset-x-0 lg:top-1/2 lg:mb-0 lg:max-w-sm lg:-translate-y-1/2">
             <div className="section-label">{companyPage.team.label}</div>
             <h2 className="section-title">{companyPage.team.title}</h2>
             <p className="section-sub mx-auto">{companyPage.team.desc}</p>
@@ -222,7 +226,7 @@ export default function CompanyPage() {
             {team.map((member, i) => (
               <li
                 key={member.name}
-                className={`lg:absolute lg:w-44 lg:-translate-x-1/2 lg:-translate-y-18 ${ringPositions[i]}`}
+                className={`max-lg:odd:last:col-span-2 max-lg:odd:last:mx-auto max-lg:odd:last:w-1/2 lg:absolute lg:w-44 lg:-translate-x-1/2 lg:-translate-y-18 ${ringPositions[i]}`}
               >
                 <div data-company-member>
                   <div className="group flex flex-col items-center text-center">

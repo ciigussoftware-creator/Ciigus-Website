@@ -679,6 +679,21 @@ export const navItems = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Shown in a ring on desktop (clockwise from top left), a 2-column grid below lg.
+// photo: a square 800x800 .webp with the face centred, since it is cropped to a circle.
+// Without a photo, a teal circle shows the first letter of the name.
+export const team = [
+  { name: "Pramuditha", role: "Full-Stack Developer", photo: "/assets/team/pramuditha.webp", alt: "Pramuditha, Full-Stack Developer" },
+  { name: "Sadesh", role: "QA Engineer & Business Analyst", photo: "/assets/team/sadesh.webp", alt: "Sadesh, QA Engineer & Business Analyst" },
+  { name: "Chandupa", role: "Backend & DevOps Engineer", photo: "/assets/team/chandupa.webp", alt: "Chandupa, Backend & DevOps Engineer" },
+  { name: "Ashen", role: "Frontend & Mobile Developer", photo: "/assets/team/ashen.webp", alt: "Ashen, Frontend & Mobile Developer" },
+  { name: "Chavindu", role: "Full-Stack Developer & SEO Specialist", photo: "/assets/team/chavindu.webp", alt: "Chavindu, Full-Stack Developer & SEO Specialist" },
+  { name: "Sachin", role: "Frontend Developer & SEO Specialist", photo: "/assets/team/sachin.webp", alt: "Sachin, Frontend Developer & SEO Specialist" },
+  { name: "Paboda", role: "Project Manager", alt: "Paboda, Project Manager" },
+  { name: "Prathibha", role: "Project Manager", photo: "/assets/team/prathibha.webp", alt: "Prathibha, Project Manager" },
+  { name: "Esitha", role: "Content Creator", photo: "/assets/team/esitha.webp", alt: "Esitha, Content Creator" },
+];
+
 // Company page (/company). Photos are optional: put the .webp in
 // public/assets/company/ and add its path where the comment says.
 export const companyPage = {
@@ -701,7 +716,7 @@ export const companyPage = {
   // when it scrolls into view. A year ("2024") is shown as it is.
   stats: [
     { value: "2024", label: "Year founded" },
-    { value: "8", label: "Team size" },
+    { value: String(team.length), label: "Team size" },
     { value: "4", label: "Countries served" },
     { value: "12", label: "Number of clients" },
   ],
@@ -725,9 +740,9 @@ export const companyPage = {
     ],
   },
   team: {
-    label: "Our People",
+    label: "Behind the Code",
     title: "Our Team",
-    desc: "The developers, QA engineers, business analysts and project managers behind every Ciigus project.",
+    desc: "The developers, QA engineers, business analysts, project managers and content creators behind every Ciigus project.",
   },
   culture: {
     label: "Our Culture",
@@ -749,20 +764,6 @@ export const companyPage = {
     to: "/contact",
   },
 };
-
-// Shown in a ring on desktop (clockwise from top left), a 2-column grid below lg.
-// photo: a square 800x800 .webp with the face centred, since it is cropped to a circle.
-// Without a photo, a teal circle shows the first letter of the name.
-export const team = [
-  { name: "Pramuditha", role: "Full-Stack Developer", photo: "/assets/team/pramuditha.webp", alt: "Pramuditha, Full-Stack Developer" },
-  { name: "Sadesh", role: "QA Engineer & Business Analyst", photo: "/assets/team/sadesh.webp", alt: "Sadesh, QA Engineer & Business Analyst" },
-  { name: "Chandupa", role: "Backend & DevOps Engineer", photo: "/assets/team/chandupa.webp", alt: "Chandupa, Backend & DevOps Engineer" },
-  { name: "Ashen", role: "Frontend & Mobile Developer", photo: "/assets/team/ashen.webp", alt: "Ashen, Frontend & Mobile Developer" },
-  { name: "Chavindu", role: "Full-Stack Developer & SEO Specialist", photo: "/assets/team/chavindu.webp", alt: "Chavindu, Full-Stack Developer & SEO Specialist" },
-  { name: "Sachin", role: "Frontend Developer & SEO Specialist", photo: "/assets/team/sachin.webp", alt: "Sachin, Frontend Developer & SEO Specialist" },
-  { name: "Paboda", role: "Project Manager", alt: "Paboda, Project Manager" },
-  { name: "Prathibha", role: "Project Manager", photo: "/assets/team/prathibha.webp", alt: "Prathibha, Project Manager" },
-];
 
 // Systems offered across the industry packages. A package can rename a system
 // (e.g. "Full ERP System"); the Mix and match section lists these default names.
