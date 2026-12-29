@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 import gsap from 'gsap'
 import { companyPage, team } from '../data/content'
 import FadeUp from './FadeUp'
-import Icon from './Icon'
 import useOnScreen from '../hooks/useOnScreen'
 import useIsomorphicLayoutEffect from '../hooks/useIsomorphicLayoutEffect'
 
 const copy = companyPage.team
 const COUNT = team.length
 const STEP_DEG = 360 / COUNT
-const AUTO_MS = 3200
-const TURN_S = 0.8
-const USER_WAIT_MS = 6000
+const AUTO_MS = 2400
+const TURN_S = 0.6
+// The centre fades out and back in within the turn
+const FADE_OUT_S = 0.14
+const FADE_IN_S = 0.24
+const USER_WAIT_MS = 4000
+// On touch screens it stays still this long after the last touch
+const TOUCH_WAIT_MS = 4000
 
 // Two designs, both scaled to the circle's width with cqw: phones (a 350px
 // square, photos only) and from 768px (640x670, names under the photos, which
@@ -61,7 +64,7 @@ export default function TeamCircle() {
   const circleRef = useRef(null)
   const itemsRef = useRef([])
   const buttonsRef = useRef([])
-  const centreRef = useRef(null)
+  const centresRef = useRef([])
   const liveRef = useRef(null)
   // phi: the ring's turn in degrees; target: where it is heading; index: the
   // person at (or on the way to) the top
@@ -70,7 +73,7 @@ export default function TeamCircle() {
   const swipeRef = useRef(null)
   const suppressClickRef = useRef(false)
   // What stops the automatic turn; resumeAt: the wait after a visitor's turn
-  const holdRef = useRef({ reduced: true, paused: false, hover: false, focus: false, onScreen: false, resumeAt: 0, timer: null })
+  const holdRef = useRef({ reduced: true, paused: false, hover: false, focus: false, touch: false, onScreen: false, resumeAt: 0, timer: null })
   const [selected, setSelected] = useState(0)
   const [shown, setShown] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -86,24 +89,28 @@ export default function TeamCircle() {
   const schedule = () => {
     const h = holdRef.current
     clearTimeout(h.timer)
-    if (h.reduced || h.paused || h.hover || h.focus || !h.onScreen) return
+    if (h.reduced || h.paused || h.hover || h.focus || h.touch || !h.onScreen) return
     const delay = Math.max(AUTO_MS, h.resumeAt - performance.now())
     h.timer = setTimeout(() => turnTo((ringRef.current.index + 1) % COUNT, false), delay)
   }
 
-  // The centre fades out, changes person and fades back in
+  // The person in the centre fades out and the next one fades in. Every
+  // person has their own block in the same spot, so only opacity changes.
   const showInCentre = (i) => {
     const tweens = tweensRef.current
+    const blocks = centresRef.current
+    const others = blocks.filter((el, k) => el && k !== i)
     tweens.fade?.kill()
+    setShown(i)
     if (holdRef.current.reduced) {
-      gsap.set(centreRef.current, { opacity: 1 })
-      setShown(i)
+      gsap.set(others, { autoAlpha: 0 })
+      gsap.set(blocks[i], { autoAlpha: 1 })
       return
     }
     tweens.fade = gsap
       .timeline()
-      .to(centreRef.current, { opacity: 0, duration: 0.18, ease: 'power1.out', onComplete: () => flushSync(() => setShown(i)) })
-      .to(centreRef.current, { opacity: 1, duration: 0.3, ease: 'power1.inOut' })
+      .to(others, { autoAlpha: 0, duration: FADE_OUT_S, ease: 'power1.out' })
+      .to(blocks[i], { autoAlpha: 1, duration: FADE_IN_S, ease: 'power1.inOut' })
   }
 
   // Turns the ring the short way until person i is at the top. Only a visitor's
@@ -125,7 +132,7 @@ export default function TeamCircle() {
       tweens.turn = gsap.to(ring, { phi: ring.target, duration: TURN_S, ease: 'power2.inOut', onUpdate: render })
     }
     if (byVisitor) {
-      h.resumeAt = performance.now() + TURN_S * 1000 + USER_WAIT_MS
+      h.resumeAt = Math.max(h.resumeAt, performance.now() + TURN_S * 1000 + USER_WAIT_MS)
       liveRef.current.textContent = `${team[i].name}, ${team[i].role}`
     }
     schedule()
@@ -186,13 +193,29 @@ export default function TeamCircle() {
     if (!e.currentTarget.contains(e.relatedTarget)) setHold('focus', false)
   }
 
+  // A finger on the circle holds it; it carries on TOUCH_WAIT_MS after the
+  // last touch (or after the page takes over to scroll)
+  const releaseTouch = () => {
+    const h = holdRef.current
+    if (!h.touch) return
+    h.touch = false
+    h.resumeAt = Math.max(h.resumeAt, performance.now() + TOUCH_WAIT_MS)
+    schedule()
+  }
+
   // A sideways swipe changes the person; the page still scrolls up and down
   const onPointerDown = (e) => {
-    swipeRef.current = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }
+    if (e.pointerType === 'mouse') {
+      swipeRef.current = null
+      return
+    }
+    swipeRef.current = { x: e.clientX, y: e.clientY }
+    setHold('touch', true)
   }
   const onPointerUp = (e) => {
     const start = swipeRef.current
     swipeRef.current = null
+    releaseTouch()
     if (!start) return
     const dx = e.clientX - start.x
     const dy = e.clientY - start.y
@@ -221,8 +244,6 @@ export default function TeamCircle() {
     buttonsRef.current[i]?.focus({ preventScroll: true })
   }
 
-  const person = team[shown]
-
   return (
     <section className="section-alt py-20 md:py-24 lg:py-16">
       <div
@@ -230,24 +251,24 @@ export default function TeamCircle() {
         onFocus={onFocus}
         onBlur={onBlur}
       >
-        <FadeUp className="mx-auto mb-12 max-w-md text-center lg:mx-0 lg:mb-0 lg:max-w-[460px] lg:text-left">
+        <FadeUp className="relative mx-auto mb-12 max-w-md text-center lg:mx-0 lg:mb-0 lg:max-w-[460px] lg:text-left">
           <div className="section-label">{copy.label}</div>
           <h2 className="section-title">{copy.title}</h2>
           <p className="section-sub mx-auto lg:mx-0">{copy.desc}</p>
-          <div className="mt-8 flex justify-center gap-3 lg:justify-start noscript:hidden">
-            <button type="button" onClick={() => step(-1)} aria-label={copy.previous} className="btn-control">
-              <Icon name="chevronLeft" className="h-4 w-4" />
-            </button>
-            <button type="button" onClick={() => setPaused((p) => !p)} className="btn-control">
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
-                {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />}
-              </svg>
-              {paused ? copy.play : copy.pause}
-            </button>
-            <button type="button" onClick={() => step(1)} aria-label={copy.next} className="btn-control">
-              <Icon name="chevronRight" className="h-4 w-4" />
-            </button>
-          </div>
+          {/* For keyboard users only: invisible and unclickable until Tab
+              reaches it. It takes no space, so the text stays centred: above
+              the label in the section's top padding below lg, under the text
+              from lg. */}
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="btn-control pointer-events-none absolute bottom-full left-1/2 z-10 mb-4 -translate-x-1/2 bg-bg opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100 lg:bottom-auto lg:left-0 lg:top-full lg:mb-0 lg:mt-6 lg:translate-x-0 noscript:hidden"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
+              {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />}
+            </svg>
+            {paused ? copy.play : copy.pause}
+          </button>
           <p ref={liveRef} aria-live="polite" className="sr-only" />
         </FadeUp>
 
@@ -260,7 +281,10 @@ export default function TeamCircle() {
             onPointerLeave={onPointerLeave}
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
-            onPointerCancel={() => (swipeRef.current = null)}
+            onPointerCancel={() => {
+              swipeRef.current = null
+              releaseTouch()
+            }}
             onClickCapture={onClickCapture}
           >
             <div
@@ -268,20 +292,28 @@ export default function TeamCircle() {
               className="absolute left-1/2 top-1/2 size-[calc(var(--r)*2)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dotted border-team-ring"
             />
 
-            {/* The selected person. Two lines are kept for the role, so the
-                block never changes height. */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 flex w-(--w) -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
-              <div ref={centreRef} className="flex w-full flex-col items-center">
-                <div className="size-(--c) rounded-full bg-surface2 shadow-[0_0_0_4px_var(--color-bg),0_0_0_7px_var(--color-accent2)]">
-                  <Face member={person} alt={person.alt} letterClass="text-[calc(var(--c)*0.42)]" />
+            {/* The selected person: one block per person, stacked in the same
+                grid cell, so changing person moves nothing (no layout shift).
+                Two lines are kept for the role, so every block is the same size. */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 grid w-(--w) -translate-x-1/2 -translate-y-1/2 text-center">
+              {team.map((member, k) => (
+                <div
+                  key={member.name}
+                  ref={(el) => (centresRef.current[k] = el)}
+                  aria-hidden={k === shown ? undefined : 'true'}
+                  className={`col-start-1 row-start-1 flex w-full flex-col items-center ${k === 0 ? '' : 'invisible opacity-0'}`}
+                >
+                  <div className="size-(--c) rounded-full bg-surface2 shadow-[0_0_0_4px_var(--color-bg),0_0_0_7px_var(--color-accent2)]">
+                    <Face member={member} alt={member.alt} letterClass="text-[calc(var(--c)*0.42)]" />
+                  </div>
+                  <h3 className="mt-3 w-full whitespace-nowrap font-head text-[clamp(1rem,5.714cqw,1.25rem)] font-bold leading-tight md:mt-4 md:text-[1.5rem] lg:text-[1.625rem]">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 min-h-[2lh] w-full text-balance text-[clamp(0.75rem,4cqw,0.875rem)] leading-[1.45] text-muted md:text-[0.9375rem] lg:text-base">
+                    {member.role}
+                  </p>
                 </div>
-                <h3 className="mt-3 whitespace-nowrap font-head text-[clamp(1rem,5.714cqw,1.25rem)] font-bold leading-tight md:mt-4 md:text-[1.5rem] lg:text-[1.625rem]">
-                  {person.name}
-                </h3>
-                <p className="mt-1 min-h-[2lh] text-balance text-[clamp(0.75rem,4cqw,0.875rem)] leading-[1.45] text-muted md:text-[0.9375rem] lg:text-base">
-                  {person.role}
-                </p>
-              </div>
+              ))}
             </div>
 
             <ul aria-label={copy.title}>
