@@ -114,7 +114,7 @@ export default function Work() {
                       <h3 className={`font-head font-bold text-base sm:text-lg md:text-xl mb-1.5 md:mb-2 shrink-0 ${cardItem.image ? '' : 'sr-only'}`}>
                         {cardItem.title}
                       </h3>
-                      <p className="text-[0.75rem] sm:text-[0.82rem] md:text-[0.92rem] text-muted leading-relaxed overflow-hidden line-clamp-4">
+                      <p className="text-[0.75rem] sm:text-[0.82rem] md:text-[0.92rem] text-muted leading-relaxed overflow-hidden line-clamp-4 mb-4">
                         {cardItem.desc}
                       </p>
                       <ProjectCardFooter
