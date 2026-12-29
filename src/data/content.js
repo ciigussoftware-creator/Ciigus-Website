@@ -136,7 +136,7 @@ export const services = [
     title: "Branding, Content & Marketing",
     desc: "Brand identities, graphic design, social media campaigns and AI-produced promo videos, so your launch looks as strong as the product behind it.",
     features: ["Brand identity", "Graphic design", "Social media", "AI video"],
-    proof: "Ella restaurant branding",
+    proof: "Wild Cafe, Ella",
     image: "/assets/Services/branding-content-marketing.webp",
   },
   {
@@ -408,9 +408,7 @@ export const workItems = [
     desc: "A restaurant website with branding and a QR-based digital menu that replaces printed menus and can be updated anytime.",
     tech: [],
     link: "",
-    image: "/assets/work/wild-cafe-01-home.webp",
-    thumb: "/assets/work/wild-cafe-01-home-800w.webp",
-    imageAlt: "Screenshot of the Wild Cafe website",
+    image: "",
     featured: false,
   },
   {
