@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { companyPage, team, roles, site } from '../data/content'
+import { companyPage, roles, site } from '../data/content'
 import FadeUp from '../components/FadeUp'
+import TeamCircle from '../components/TeamCircle'
 import { shouldReveal } from '../lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -55,7 +56,6 @@ export default function CompanyPage() {
         reveal('[data-company-story]', '[data-company-story]')
         reveal('[data-company-stat]', '[data-company-stats]')
         reveal('[data-company-mv]', '[data-company-mv-grid]')
-        reveal('[data-company-member]', '[data-company-team]')
         reveal('[data-company-photo]', '[data-company-gallery]')
 
         // A year stays as it is. Each number counts once its own card is in view,
@@ -197,51 +197,7 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Our Team: a 2-column grid below lg, centred rows of up to 5 from lg.
-          A last row that isn't full is centred. */}
-      <section className="section-alt py-20 md:py-24 lg:py-20">
-        <div className="section-container">
-          <FadeUp className="mx-auto mb-12 max-w-md text-center lg:mb-10 lg:max-w-xl">
-            <div className="section-label">{companyPage.team.label}</div>
-            <h2 className="section-title">{companyPage.team.title}</h2>
-            <p className="section-sub mx-auto">{companyPage.team.desc}</p>
-          </FadeUp>
-          <ul data-company-team className="grid grid-cols-2 gap-x-5 gap-y-10 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-0 lg:gap-y-6">
-            {team.map((member) => (
-              <li
-                key={member.name}
-                className="max-lg:odd:last:col-span-2 max-lg:odd:last:mx-auto max-lg:odd:last:w-1/2 lg:w-1/5 lg:px-2"
-              >
-                <div data-company-member>
-                  <div className="group flex flex-col items-center text-center">
-                    <div className="size-28 overflow-hidden rounded-full border-2 border-border bg-surface2 transition-[border-color,box-shadow] duration-300 group-hover:border-accent2/60 group-hover:shadow-[0_18px_40px_-16px_rgba(0,186,156,0.6)] sm:size-32 lg:size-36">
-                      {member.photo ? (
-                        <img
-                          src={member.photo}
-                          alt={member.alt}
-                          loading="lazy"
-                          className="h-full w-full rounded-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                        />
-                      ) : (
-                        <div
-                          role="img"
-                          aria-label={member.alt}
-                          className="flex h-full w-full items-center justify-center rounded-full bg-accent2-d font-head text-5xl font-bold text-white transition-transform duration-700 ease-out motion-safe:group-hover:scale-105 lg:text-6xl"
-                        >
-                          <span aria-hidden="true">{member.name[0]}</span>
-                        </div>
-                      )}
-                    </div>
-                    <h3 className="mt-4 font-head text-[1.02rem] font-bold leading-snug">{member.name}</h3>
-                    {/* Roles wrap to two lines; reserve both so every card is the same height */}
-                    <p className="mt-1 min-h-[2lh] text-balance text-[0.82rem] text-muted">{member.role}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <TeamCircle />
 
       {/* Our Culture: Work page image frames and grid */}
       <section className="py-20 md:py-24">

@@ -118,9 +118,6 @@ function Counter({ store }) {
   )
 }
 
-const controlClass =
-  'inline-flex h-12 items-center gap-2 rounded-sm border border-border px-4 text-[0.85rem] text-muted transition-colors hover:border-accent2 hover:text-text'
-
 export default function Services() {
   const sectionRef = useRef(null)
   const headerRef = useRef(null)
@@ -598,20 +595,20 @@ export default function Services() {
             Shown once JavaScript runs; the space is kept so nothing moves. */}
         <div className={`mt-6 flex items-center justify-center gap-2 px-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-6 ${mode ? '' : 'invisible'}`}>
           <div className="flex items-center gap-2 sm:col-start-2 sm:gap-3">
-            <button type="button" onClick={() => step(-1)} aria-label={servicesSection.previous} className={controlClass}>
+            <button type="button" onClick={() => step(-1)} aria-label={servicesSection.previous} className="btn-control">
               <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M10 3 5 8l5 5" />
               </svg>
             </button>
             {mode !== 'row' && (
-              <button type="button" onClick={() => setPaused((p) => !p)} className={controlClass}>
+              <button type="button" onClick={() => setPaused((p) => !p)} className="btn-control">
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
                   {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />}
                 </svg>
                 <span className="sr-only min-[380px]:not-sr-only">{paused ? servicesSection.play : servicesSection.pause}</span>
               </button>
             )}
-            <button type="button" onClick={() => step(1)} aria-label={servicesSection.next} className={controlClass}>
+            <button type="button" onClick={() => step(1)} aria-label={servicesSection.next} className="btn-control">
               <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m6 3 5 5-5 5" />
               </svg>
