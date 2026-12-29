@@ -62,15 +62,18 @@ export default function PlatformPage() {
       <section className="px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-10 max-w-2xl">
-            <h2 className="section-title">{copy.featuresTitle(platform.faqName)}</h2>
+            <h2 className="section-title">{platform.featuresTitle}</h2>
           </FadeUp>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {platform.features.map((feature) => (
-              <li key={feature} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
+              <li key={feature} className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent2/10 text-accent2-d">
                   <PackageIcon name={system.icon} />
                 </span>
-                <span className="font-head text-[0.95rem] font-bold">{feature}</span>
+                <div>
+                  <h3 className="font-head text-[0.95rem] font-bold">{feature}</h3>
+                  <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">{platform.included[feature].text}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -80,6 +83,9 @@ export default function PlatformPage() {
               {copy.statusNote}
             </p>
           )}
+          <Link to={`/work?project=${project.id}`} className="link-underline mt-4 inline-block text-[0.95rem] font-medium text-accent2-d">
+            {copy.workLink(platform.faqName)}
+          </Link>
         </div>
       </section>
 

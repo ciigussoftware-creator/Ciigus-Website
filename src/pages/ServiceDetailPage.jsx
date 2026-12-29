@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import {
   industryPackages,
+  platforms,
   projectsForService,
   serviceDetailPage as copy,
   serviceDetails,
   serviceFaqs,
   services,
   servicesPage,
+  workStatuses,
 } from '../data/content'
 import { breadcrumbsFor } from '../lib/seo'
 import BrandIcon from '../components/BrandIcon'
@@ -24,6 +26,11 @@ import { whatsappUrl } from '../lib/contact'
 import NotFoundPage from './NotFoundPage'
 
 const askLinkFor = (service) => `/contact?service=${encodeURIComponent(service.title)}`
+// Our own platforms have a page of their own; other projects open on the Work page
+const projectLinkFor = (project) => {
+  const platform = platforms.find((p) => p.projectId === project.id)
+  return platform ? `/platforms/${platform.id}` : `/work?project=${project.id}`
+}
 
 export default function ServiceDetailPage() {
   const { serviceId } = useParams()
@@ -67,22 +74,44 @@ export default function ServiceDetailPage() {
       <section className="px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="mb-10 max-w-2xl">
-            <h2 className="section-title">{copy.includesTitle(service.title)}</h2>
+            <h2 className="section-title">{details.includesTitle}</h2>
           </FadeUp>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {service.features.map((feature) => (
-              <li key={feature} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent2/10 text-accent2-d">
-                  <Icon name="check" className="h-5 w-5" />
-                </span>
-                <span className="font-head text-[0.95rem] font-bold">{feature}</span>
-              </li>
-            ))}
+            {service.features.map((feature) => {
+              const item = details.included[feature]
+              return (
+                <li key={feature} className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent2/10 text-accent2-d">
+                    <Icon name="check" className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-head text-[0.95rem] font-bold">{feature}</h3>
+                    <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">{item.text}</p>
+                    {item.link && (
+                      <Link to={item.link.to} className="link-underline mt-2 inline-block text-[0.85rem] font-medium text-accent2-d">
+                        {item.link.label}
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              )
+            })}
           </ul>
-          {service.proof && (
+          {/* The projects behind this service, each with its status, so work in
+              development never reads as finished. A service without projects
+              shows none, so nothing suggests finished work. */}
+          {projects.length > 0 && (
             <p className="mt-8 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
-              <strong className="font-semibold text-text">{servicesPage.card.builtFor}: </strong>
-              {service.proof}
+              <strong className="font-semibold text-text">{copy.projectsLabel}: </strong>
+              {projects.map((project, i) => (
+                <span key={project.id}>
+                  {i > 0 && '; '}
+                  <Link to={projectLinkFor(project)} className="link-underline font-medium text-accent2-d">
+                    {project.title}
+                  </Link>{' '}
+                  ({workStatuses[project.status]})
+                </span>
+              ))}
             </p>
           )}
         </div>
