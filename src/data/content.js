@@ -760,8 +760,6 @@ export const companyPage = {
     label: "Behind the Code",
     title: "Our Team",
     desc: "The developers, QA engineers, business analysts, project managers and content creators behind every Ciigus project.",
-    previous: "Previous team member",
-    next: "Next team member",
     pause: "Pause",
     play: "Play",
   },
