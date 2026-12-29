@@ -407,8 +407,10 @@ export const workItems = [
     status: "live",
     desc: "A restaurant website with branding and a QR-based digital menu that replaces printed menus and can be updated anytime.",
     tech: [],
-    link: "",
-    image: "",
+    link: "https://wildcafesl.com/",
+    image: "/assets/work/wild-cafe-01-home.webp",
+    thumb: "/assets/work/wild-cafe-01-home-800w.webp",
+    imageAlt: "Screenshot of the Wild Cafe website",
     featured: false,
   },
   {
