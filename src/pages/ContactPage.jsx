@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { contact, socialLinks, contactServices, officeHours, contactPageCopy } from '../data/content'
+import { contact, socialLinks, contactServices, contactPageCopy } from '../data/content'
 import { enquiryPrefill, whatsappUrl } from '../lib/contact'
 import useEnquiryForm from '../hooks/useEnquiryForm'
 import FadeUp from '../components/FadeUp'
@@ -176,21 +176,6 @@ export default function ContactPage() {
         </div>
       </FadeUp>
 
-      <FadeUp as="section" delay={0.15} className="bg-gray-50 border-t border-gray-200 py-10 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="text-[0.72rem] uppercase tracking-[0.12em] text-accent2-d font-medium mb-6">
-            {contactPageCopy.officeHoursLabel}
-          </div>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-14">
-            {officeHours.map((oh) => (
-              <div key={oh.day} className="flex flex-col items-center">
-                <div className="font-semibold text-gray-900 text-[0.9rem]">{oh.day}</div>
-                <div className="text-gray-600 text-[0.82rem]">{oh.hours}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </FadeUp>
     </div>
   )
 }

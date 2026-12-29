@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Logo from './Logo'
 import BrandIcon from './BrandIcon'
 import Icon from './Icon'
-import { contact, site, socialLinks, footerServiceLinks, footerPlatformLinks, footerCompanyLinks, footerLegalLinks, footerAbout, officeHours } from '../data/content'
+import { contact, site, socialLinks, footerServiceLinks, footerPlatformLinks, footerCompanyLinks, footerLegalLinks, footerAbout } from '../data/content'
 import { whatsappUrl } from '../lib/contact'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -165,14 +165,6 @@ export default function Footer() {
               <div className="flex items-start gap-2" style={{ color: MUTED, fontSize: '0.875rem' }}>
                 <Icon name="pin" className="mt-[3px] h-4 w-4 shrink-0" />
                 {contact.location}
-              </div>
-              <div className="flex items-start gap-2" style={{ color: MUTED, fontSize: '0.875rem' }}>
-                <Icon name="clock" className="mt-[3px] h-4 w-4 shrink-0" />
-                <div>
-                  {officeHours.map((oh) => (
-                    <div key={oh.day}>{oh.day}: {oh.hours}</div>
-                  ))}
-                </div>
               </div>
             </div>
           </div>

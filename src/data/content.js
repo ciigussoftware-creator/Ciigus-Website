@@ -1035,7 +1035,6 @@ export const contactPageCopy = {
   label: "Get In Touch",
   heading: "Let's build something great together.",
   desc: "Tell us about your project, and we'll figure out the path forward.",
-  officeHoursLabel: "Office Hours",
 };
 
 export const floatingWhatsApp = {
@@ -1247,10 +1246,3 @@ export const notFound = {
   secondaryCta: { label: "Contact Us", to: "/contact" },
 };
 
-// days/opens/closes feed the LocalBusiness opening hours; keep them in step
-// with the text. A day with no opens/closes is closed.
-export const officeHours = [
-  { day: "Monday – Friday", hours: "9:00 AM – 6:00 PM (Sri Lanka Time)", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
-  { day: "Saturday", hours: "10:00 AM – 2:00 PM", days: ["Saturday"], opens: "10:00", closes: "14:00" },
-  { day: "Sunday", hours: "Closed", days: ["Sunday"] },
-];
