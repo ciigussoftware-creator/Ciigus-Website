@@ -112,7 +112,7 @@ export const services = [
     title: "Restaurant & Hospitality Systems",
     desc: "Restaurant websites, QR digital menus you can update anytime, and ordering systems that cut printing costs and keep prices current.",
     features: ["Restaurant websites", "QR digital menus", "Online ordering"],
-    proof: "Ella restaurant website + QR menu",
+    proof: "Wild Cafe website + QR menu (Ella), Seylanis restaurant website (Canada)",
     image: "/assets/Services/restaurant-digital-menu-ordering-system.webp",
   },
   {
@@ -136,7 +136,7 @@ export const services = [
     title: "Branding, Content & Marketing",
     desc: "Brand identities, graphic design, social media campaigns and AI-produced promo videos, so your launch looks as strong as the product behind it.",
     features: ["Brand identity", "Graphic design", "Social media", "AI video"],
-    proof: "Ella restaurant branding",
+    proof: "Wild Cafe, Ella",
     image: "/assets/Services/branding-content-marketing.webp",
   },
   {
@@ -189,7 +189,7 @@ export const serviceDetails = {
   },
   "restaurant-hospitality": {
     faqName: "restaurant systems",
-    answer: "Ciigus Software builds restaurant websites, QR digital menus you can update anytime, and online ordering systems. They are for restaurants and hospitality businesses that want to cut printing costs and keep prices current, like the restaurant in Ella whose website and QR menu we delivered. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
+    answer: "Ciigus Software builds restaurant websites, QR digital menus you can update anytime, and online ordering systems. They are for restaurants and hospitality businesses that want to cut printing costs and keep prices current, like Wild Cafe in Ella, whose website and QR menu we delivered, and Seylanis in Mississauga, Canada, whose website we built. We are based in Colombo and work with businesses in Sri Lanka and worldwide.",
     faqs: [
       { q: "Can I change the QR menu myself?", a: "Yes. A QR digital menu can be updated anytime, so prices stay current without reprinting." },
     ],
@@ -292,14 +292,16 @@ export const workStatuses = {
 
 // Each project: category is one of workCategories, status a key of workStatuses.
 // tech: list of technologies (the popup's Tech Stack section appears once filled).
-// link: live URL (adds a "Visit Live Site" button). image: screenshot path that
-// replaces the designed cover, e.g. "/assets/work/logmaster-01-dashboard.webp"
-// (optimized WebP, about 1600px wide; PNG originals stay out of git).
+// link: live URL (optional; adds a "Visit website" button to the popup, opening
+// in a new tab). image: screenshot path that replaces the designed cover, e.g.
+// "/assets/work/logmaster-01-dashboard.webp" (optimized WebP, about 1600px wide;
+// PNG originals stay out of git).
 // thumb: the same screenshot 800px wide, used on cards (optional).
+// imageAlt: the screenshot's alt text (optional; defaults to "Screenshot of <title>").
 // services: ids from `services` this project is proof for (drives /work?service=).
 // industry: used for the "industries served" count (delivered projects only).
 // featured: shown first in the home page Recent Work carousel.
-// No client names.
+// No client names, except clients also listed in `partners`.
 export const workItems = [
   {
     id: "construction-erp",
@@ -400,14 +402,30 @@ export const workItems = [
     id: "restaurant-ella",
     services: ["restaurant-hospitality", "branding-content-marketing"],
     industry: "Hospitality",
-    title: "Restaurant Website + QR Digital Menu — Ella",
+    title: "Wild Cafe, Ella: Restaurant Website + QR Digital Menu",
     category: "E-commerce & Web",
     status: "live",
     desc: "A restaurant website with branding and a QR-based digital menu that replaces printed menus and can be updated anytime.",
     tech: [],
-    link: "",
-    image: "/assets/work/restaurant-ella-01-website.webp",
-    thumb: "/assets/work/restaurant-ella-01-website-800w.webp",
+    link: "https://wildcafesl.com/",
+    image: "/assets/work/wild-cafe-01-home.webp",
+    thumb: "/assets/work/wild-cafe-01-home-800w.webp",
+    imageAlt: "Screenshot of the Wild Cafe website",
+    featured: false,
+  },
+  {
+    id: "seylanis",
+    services: ["restaurant-hospitality"],
+    industry: "Hospitality",
+    title: "Seylanis: Restaurant Website, Canada",
+    category: "E-commerce & Web",
+    status: "live",
+    desc: "A website for a halal Sri Lankan restaurant in Mississauga, Canada, with an online menu, a catering request form and links to order through Uber Eats, DoorDash and SkipTheDishes.",
+    tech: [],
+    link: "https://seylanis.ca/",
+    image: "/assets/work/seylanis-01-home.webp",
+    thumb: "/assets/work/seylanis-01-home-800w.webp",
+    imageAlt: "Screenshot of the Seylanis website",
     featured: false,
   },
   {

@@ -36,7 +36,7 @@ export default function WorkCover({ item, size = 'sm', natural = false, sizes })
         />
         <img
           {...source}
-          alt={`Screenshot of ${item.title}`}
+          alt={item.imageAlt ?? `Screenshot of ${item.title}`}
           loading="lazy"
           decoding="async"
           className={natural ? 'mx-auto block h-auto max-h-[60vh] w-auto max-w-full object-contain' : 'h-full w-full object-contain'}
