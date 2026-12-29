@@ -118,7 +118,7 @@ export const services = [
   {
     id: "seo-search-visibility",
     title: "SEO & Search Visibility",
-    desc: "Technical audits, on-page SEO and site structure that lift your Google rankings for the searches your customers actually make.",
+    desc: "Technical audits, on-page SEO and site structure to help your pages show up for the searches your customers make.",
     features: ["On-page SEO", "Technical audits", "Google rankings"],
     proof: "Plywood company website + SEO",
     image: "/assets/Services/seo-search-visibility-service-sri-lanka.webp",
@@ -285,7 +285,7 @@ export const serviceDetails = {
       "Website + SEO": { text: "A company website with SEO, made to bring in enquiries, like the one we built for a plywood manufacturer. It helps timber and plywood companies reach buyers.", link: { to: "/services/seo-search-visibility", label: "SEO services" } },
     },
     faqs: [
-      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
+      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you its progress." },
     ],
     metaTitle: "Software for Timber & Plywood Businesses | Ciigus Software",
     metaDescription: "Software for timber and plywood businesses: LogMaster for the log yard (in development), inventory, AI defect detection and websites with SEO.",
@@ -447,7 +447,7 @@ export const workItems = [
     title: "Plywood Company Website + SEO",
     category: "E-commerce & Web",
     status: "completed",
-    desc: "A company website for a plywood manufacturer, with search engine optimisation to improve Google rankings and bring in enquiries.",
+    desc: "A company website for a plywood manufacturer, with search engine optimisation to help it show up in Google searches and bring in enquiries.",
     tech: [],
     link: "",
     image: "/assets/work/plywood-website-01-home.webp",
@@ -569,7 +569,7 @@ export const platforms = [
     answer: "LogMaster is timber log tracking software that Ciigus Software is building for Sri Lankan timber and plywood businesses. It replaces pen-and-paper with digital workflows for log measurement, log tracking, supplier management and billing. It is in development, and you can ask us for a demo.",
     featuresTitle: "What will LogMaster do for timber log tracking?",
     faqs: [
-      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you where it is up to." },
+      { q: "Is LogMaster available now?", a: "LogMaster is in development. Request a demo and we'll show you its progress." },
       { q: "Who is LogMaster for?", a: "Timber and plywood businesses in Sri Lanka that track logs, suppliers and billing on paper today." },
     ],
     features: ["Log measurement records", "Log tracking", "Supplier management", "Billing"],
@@ -640,7 +640,7 @@ export const industryFocus = {
     { projectId: "logmaster", title: "LogMaster platform", desc: "Log tracking, supplier management and billing in one system." },
     { projectId: "plywood-inventory", title: "Inventory management", desc: "Raw materials, production stock and sales, tracked in one place." },
     { projectId: "plywood-defect-detection", title: "AI defect detection", desc: "Computer vision that spots cracks, knots and holes in plywood sheets." },
-    { projectId: "plywood-website-seo", title: "Website + SEO", desc: "A company website built to rank on Google and bring in enquiries." },
+    { projectId: "plywood-website-seo", title: "Website + SEO", desc: "A company website with SEO, made to bring in enquiries." },
   ],
   viewLabel: "View project",
   demoLabel: "Request a LogMaster demo",
@@ -816,7 +816,7 @@ export const companyPage = {
     items: [
       {
         title: "Our Mission",
-        text: "We replace paper and spreadsheets in Sri Lankan factories, sites and shops with software that pays for itself.",
+        text: "We replace paper and spreadsheets in Sri Lankan factories, sites and shops with software built around how they work.",
         image: "/assets/company/company-mission.webp",
         imageAlt: "Paper records and spreadsheets turning into a digital dashboard",
       },
