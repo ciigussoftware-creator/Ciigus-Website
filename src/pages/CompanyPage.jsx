@@ -19,19 +19,6 @@ const showCulturePhotos = culturePhotos.length >= 3
 const frameClasses =
   'bg-surface border border-border rounded-lg overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.3)]'
 
-// Desktop ring: 8 points on an ellipse, clockwise from top left (two top, two
-// per side, two bottom). Each point is the centre of that member's photo.
-const ringPositions = [
-  'lg:left-[36%] lg:top-[9%]',
-  'lg:left-[64%] lg:top-[9%]',
-  'lg:left-[89%] lg:top-[33%]',
-  'lg:left-[89%] lg:top-[67%]',
-  'lg:left-[64%] lg:top-[91%]',
-  'lg:left-[36%] lg:top-[91%]',
-  'lg:left-[11%] lg:top-[67%]',
-  'lg:left-[11%] lg:top-[33%]',
-]
-
 // "8" or "5+" -> [8, "+"]; anything else is shown as it is, not counted.
 function parseCount(value) {
   const match = /^(\d+)(\D*)$/.exec(value)
@@ -210,19 +197,20 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Our Team: a ring of round photos on desktop, a 2-column grid below lg */}
-      <section className="section-alt py-20 px-6 md:px-10 md:py-24">
-        <div className="mx-auto max-w-5xl lg:relative lg:aspect-16/11 lg:my-10">
-          <FadeUp className="mx-auto mb-12 max-w-md text-center lg:absolute lg:inset-x-0 lg:top-[54%] lg:mb-0 lg:max-w-sm lg:-translate-y-1/2">
+      {/* Our Team: a 2-column grid below lg, centred rows of up to 5 from lg.
+          A last row that isn't full is centred. */}
+      <section className="section-alt py-20 md:py-24 lg:py-20">
+        <div className="section-container">
+          <FadeUp className="mx-auto mb-12 max-w-md text-center lg:mb-10 lg:max-w-xl">
             <div className="section-label">{companyPage.team.label}</div>
             <h2 className="section-title">{companyPage.team.title}</h2>
             <p className="section-sub mx-auto">{companyPage.team.desc}</p>
           </FadeUp>
-          <ul data-company-team className="grid grid-cols-2 gap-x-5 gap-y-10 lg:block">
-            {team.map((member, i) => (
+          <ul data-company-team className="grid grid-cols-2 gap-x-5 gap-y-10 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-0 lg:gap-y-6">
+            {team.map((member) => (
               <li
                 key={member.name}
-                className={`lg:absolute lg:w-44 lg:-translate-x-1/2 lg:-translate-y-18 ${ringPositions[i]}`}
+                className="max-lg:odd:last:col-span-2 max-lg:odd:last:mx-auto max-lg:odd:last:w-1/2 lg:w-1/5 lg:px-2"
               >
                 <div data-company-member>
                   <div className="group flex flex-col items-center text-center">
