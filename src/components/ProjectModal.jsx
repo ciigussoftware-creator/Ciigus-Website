@@ -137,8 +137,8 @@ export default function ProjectModal({ item, onClose }) {
           {(item.link || item.cta || platform) && (
             <div className="flex flex-col sm:flex-row gap-3">
               {item.link && (
-                <a href={item.link} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1">
-                  Visit Live Site
+                <a href={item.link} target="_blank" rel="noopener" className="btn-primary flex-1">
+                  Visit website
                   <Icon name="external" className="ml-1.5 inline-block h-4 w-4 align-[-3px]" />
                 </a>
               )}
