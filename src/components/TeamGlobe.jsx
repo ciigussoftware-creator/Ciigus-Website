@@ -16,11 +16,11 @@ gsap.registerPlugin(ScrollTrigger)
 // mirrored left and right, at least 24px clear of it (worked out from the
 // labels' size at 0.82rem, plus 4px to spare).
 const SPOTS = [
-  'left-1/2 top-(--dev-y) lg:top-[20.91%]',
-  'left-[calc(100%-var(--side-up))] top-(--row-y) lg:left-[87.05%] lg:top-[37.96%]',
-  'left-[calc(100%-var(--side-low))] top-(--low-y) lg:left-[70.51%] lg:top-[78.23%]',
-  'left-(--side-low) top-(--low-y) lg:left-[29.49%] lg:top-[78.23%]',
-  'left-(--side-up) top-(--row-y) lg:left-[12.95%] lg:top-[37.96%]',
+  '[--lx:50cqw] [--ly:var(--dev-y)] lg:[--ly:20.91cqw]',
+  '[--lx:calc(100cqw-var(--side-up))] [--ly:var(--row-y)] lg:[--lx:87.05cqw] lg:[--ly:37.96cqw]',
+  '[--lx:calc(100cqw-var(--side-low))] [--ly:var(--low-y)] lg:[--lx:70.51cqw] lg:[--ly:78.23cqw]',
+  '[--lx:var(--side-low)] [--ly:var(--low-y)] lg:[--lx:29.49cqw] lg:[--ly:78.23cqw]',
+  '[--lx:var(--side-up)] [--ly:var(--row-y)] lg:[--lx:12.95cqw] lg:[--ly:37.96cqw]',
 ]
 const STAGE =
   '[--h:calc(1.375em+10px)] [--dev-y:calc(var(--h)/2+2px)] [--row-y:calc(var(--dev-y)+var(--h)+6px)] ' +
@@ -28,11 +28,13 @@ const STAGE =
   '[--low-y:calc(var(--cy)+var(--r)+var(--gap)+var(--h)/2)] ' +
   '[--side-up:max(calc(4em+0.75rem),18cqw)] [--side-low:max(calc(4.4em+0.75rem),18cqw)] ' +
   'md:[--h:calc(1.375em+14px)] md:[--r:6.875rem] md:[--side-up:max(calc(4em+1rem),18cqw)] md:[--side-low:max(calc(4.4em+1rem),18cqw)] ' +
-  'h-[calc(var(--low-y)+var(--h)/2+3px)] lg:h-auto lg:aspect-square'
+  'lg:[--r:21cqw] lg:[--cy:50cqw] h-[calc(var(--low-y)+var(--h)/2+3px)] lg:h-auto lg:aspect-square'
 // Gap between the globe's outline and the start of each line
 const LINE_START_GAP = 3
 const LINE_WIDTH = 1.5
 const DASH = [2, 5]
+// The still view fades out once the canvas has drawn (data-live on the stage)
+const STILL = 'transition-opacity duration-500 group-data-[live]/globe:opacity-0'
 const FRAME_MS = 1000 / 30
 const TURN_S = 40
 const TILT = 0.38
@@ -48,6 +50,17 @@ function spherePoints(count) {
   }
   return points
 }
+
+// The still globe for no JavaScript and reduced motion: the outline and a few
+// dots at the animated globe's starting angle, in units of its radius
+const STILL_DOTS = spherePoints(90).map(([px, py, pz, accent]) => {
+  const [sinA, cosA, sinT, cosT] = [Math.sin(0.6), Math.cos(0.6), Math.sin(TILT), Math.cos(TILT)]
+  const x = px * cosA + pz * sinA
+  const z1 = -px * sinA + pz * cosA
+  const y = py * cosT - z1 * sinT
+  const z = py * sinT + z1 * cosT
+  return { x: x.toFixed(3), y: y.toFixed(3), front: z > 0, accent }
+})
 
 export default function TeamGlobe({ roles }) {
   const stageRef = useRef(null)
@@ -76,6 +89,7 @@ export default function TeamGlobe({ roles }) {
       reveal: revealRef.current,
       time: 0,
     }
+    if (scene.reduced) return
     sceneRef.current = scene
 
     const layout = () => {
@@ -101,6 +115,7 @@ export default function TeamGlobe({ roles }) {
       // box is where the label sits once the entrance has finished
       scene.anchors = labelsRef.current.map((li) => lineTo(li.getBoundingClientRect(), box, scene))
       draw(scene)
+      if (!('live' in stage.dataset)) stage.dataset.live = ''
     }
     layout()
     // Again on resize, when a label changes size (the web font arriving) and
@@ -165,15 +180,30 @@ export default function TeamGlobe({ roles }) {
     <div className="mx-auto mt-10 w-full max-w-[34rem] [container-type:inline-size] lg:mt-0">
       <div
         ref={stageRef}
-        className={`relative [font-size:clamp(0.75rem,calc(0.75rem+(100vw-20rem)*0.02857),0.875rem)] leading-[1.375] md:text-[0.9375rem] lg:text-[0.82rem] lg:leading-[1.7] ${STAGE}`}
+        className={`group/globe relative [font-size:clamp(0.75rem,calc(0.75rem+(100vw-20rem)*0.02857),0.875rem)] leading-[1.375] md:text-[0.9375rem] lg:text-[0.82rem] lg:leading-[1.7] ${STAGE}`}
       >
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block size-full" />
-        {/* Marks where the globe is drawn; the canvas reads it */}
+        {/* Where the globe is drawn (the canvas reads it), holding the still
+            globe until the canvas has drawn */}
         <div
           ref={globeRef}
           aria-hidden="true"
-          className="pointer-events-none absolute top-[calc(var(--cy)-var(--r))] left-[calc(50%-var(--r))] size-[calc(var(--r)*2)] lg:top-[29%] lg:left-[29%] lg:size-[42%]"
-        />
+          className="pointer-events-none absolute top-[calc(var(--cy)-var(--r))] left-[calc(50%-var(--r))] size-[calc(var(--r)*2)]"
+        >
+          <svg viewBox="-1 -1 2 2" className={`size-full overflow-visible ${STILL}`}>
+            <circle r="1" fill="none" stroke="var(--color-accent2)" strokeOpacity="0.28" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            {STILL_DOTS.map((d, i) => (
+              <circle
+                key={i}
+                cx={d.x}
+                cy={d.y}
+                r={d.front ? 0.024 : 0.016}
+                fill={d.accent ? 'var(--color-accent-d)' : 'var(--color-accent2-d)'}
+                fillOpacity={d.front ? 0.8 : 0.2}
+              />
+            ))}
+          </svg>
+        </div>
         <ul className="absolute inset-0">
           {roles.map((role, i) => (
             // Centring stays on the <li>, which nothing animates: GSAP once took
@@ -181,9 +211,16 @@ export default function TeamGlobe({ roles }) {
             <li
               key={role}
               ref={(el) => (labelsRef.current[i] = el)}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap ${SPOTS[i]}`}
+              className={`absolute top-(--ly) left-(--lx) -translate-x-1/2 -translate-y-1/2 whitespace-nowrap ${SPOTS[i]}`}
             >
-              <div ref={(el) => (revealsRef.current[i] = el)}>
+              {/* Still line: from the label's centre to the globe's edge, its
+                  length and angle worked out in CSS; the label covers the
+                  part under it, so it meets the label at any size */}
+              <span
+                aria-hidden="true"
+                className={`absolute top-1/2 left-1/2 h-[1.5px] origin-left -translate-y-1/2 bg-[repeating-linear-gradient(90deg,var(--color-accent-d)_0_2px,transparent_2px_5px)] opacity-60 [--dx:calc(50cqw-var(--lx))] [--dy:calc(var(--cy)-var(--ly))] [rotate:atan2(var(--dy),var(--dx))] [width:calc(hypot(var(--dx),var(--dy))-var(--r)-3px)] ${STILL}`}
+              />
+              <div ref={(el) => (revealsRef.current[i] = el)} className="relative">
                 <div className="rounded-full border border-border bg-faint px-2.5 py-1 text-muted transition-all duration-200 ease-in-out hover:-translate-y-0.5 hover:border-accent2/50 hover:text-text md:px-3.5 md:py-1.5 lg:px-4 lg:py-[0.35rem]">
                   {role}
                 </div>
