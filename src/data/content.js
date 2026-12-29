@@ -31,7 +31,7 @@ export const pageMeta = {
   },
   "/company": {
     title: "Company | Ciigus Software",
-    description: "Ciigus Software is a Sri Lankan team of developers, QA engineers, business analysts and project managers building clean, scalable software.",
+    description: "Ciigus Software is a Sri Lankan team of developers, QA engineers, business analysts, project managers and content creators building clean, scalable software.",
   },
   "/packages": {
     title: "Industry Software Packages | Ciigus Software",
@@ -647,7 +647,7 @@ export const values = [
 export const homeAbout = {
   label: "About Ciigus",
   titleLines: ["A versatile team.", "Ready for anything."],
-  desc: `Ciigus brings together developers, QA engineers, business analysts and project managers. Together we've delivered ${workStats.delivered} projects across ${workStats.industries} industries.`,
+  desc: `Ciigus brings together developers, QA engineers, business analysts, project managers and content creators. Together we've delivered ${workStats.delivered} projects across ${workStats.industries} industries.`,
 };
 
 export const homePartners = {
@@ -709,7 +709,7 @@ export const companyPage = {
   // To show a photo beside the text, add image (a 1600x900 .webp) and imageAlt.
   story: {
     title: "Our Story",
-    text: "Ciigus Software is a Colombo-based team of developers, QA engineers, business analysts, project managers and UI/UX designers. We've built ERP and inventory systems for construction and plywood businesses, AI that checks plywood sheets for defects and identifies tea clones, and websites and online stores for growing businesses. Now we're also building our own platforms: LogMaster for the timber industry and a payroll system for Sri Lankan businesses.",
+    text: "Ciigus Software is a Colombo-based team of developers, QA engineers, business analysts, project managers, UI/UX designers and content creators. We've built ERP and inventory systems for construction and plywood businesses, AI that checks plywood sheets for defects and identifies tea clones, and websites and online stores for growing businesses. Now we're also building our own platforms: LogMaster for the timber industry and a payroll system for Sri Lankan businesses.",
     statsLabel: "Ciigus in numbers",
   },
   // value is a string: a number with an optional suffix ("8", "5+") counts up
